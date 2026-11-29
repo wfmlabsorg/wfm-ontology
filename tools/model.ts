@@ -22,6 +22,16 @@ export function load(dir = "ontology") {
     fail(s, `${short(p)} must point to a term, not the text "${o.value}"`);
     return false;
   }).map(o => o.value);
+  const XSD = "http://www.w3.org/2001/XMLSchema#";
+  // True only for a real boolean true ("true" or "1" typed xsd:boolean). Text that spells true is reported.
+  const isTrue = (s: string, p: string) => store.getObjects(s, p, null).some(o => {
+    if (o.termType === "Literal" && o.datatype.value === XSD + "boolean") return o.value === "true" || o.value === "1";
+    fail(s, `${short(p)} must be a boolean, not "${o.value}"`);
+    return false;
+  });
+  // A literal typed xsd:date that is a real calendar date.
+  const isDate = (s: string, p: string) => { const o = store.getObjects(s, p, null);
+    return o.length === 1 && o[0].termType === "Literal" && o[0].datatype.value === XSD + "date" && /^\d{4}-\d{2}-\d{2}$/.test(o[0].value) && new Date(o[0].value + "T00:00:00Z").toISOString().slice(0, 10) === o[0].value; };
   const ofType = (t: string) => store.getSubjects(RDF_TYPE, WFM + t, null).map(s => s.value).sort();
   const label = (s: string) => values(s, SKOS + "prefLabel")[0] ?? short(s);
 
@@ -63,7 +73,7 @@ export function load(dir = "ontology") {
     return out;
   };
 
-  return { store, problems, fail, values, refs, ofType, label, components, counts, quantities, isComponent, isCount, kind, parent, children, ancestors, within, root, leaves, quantity };
+  return { store, problems, fail, values, refs, isTrue, isDate, ofType, label, components, counts, quantities, isComponent, isCount, kind, parent, children, ancestors, within, root, leaves, quantity };
 }
 export type Model = ReturnType<typeof load>;
 

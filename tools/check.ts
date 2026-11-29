@@ -69,7 +69,7 @@ for (const v of variants) {
   const of = refs(v, WFM + "variantOf");
   if (of.length !== 1 || !isMeasure.has(of[0])) { fail(v, "must be a variant of exactly one measure"); continue; }
   variantCount.set(of[0], (variantCount.get(of[0]) ?? 0) + 1);
-  if (values(v, WFM + "recommended").includes("true")) recommended.set(of[0], [...(recommended.get(of[0]) ?? []), v]);
+  if (m.isTrue(v, WFM + "recommended")) recommended.set(of[0], [...(recommended.get(of[0]) ?? []), v]);
   const roll = refs(v, WFM + "rollUp"), counting = refs(v, WFM + "countingRule");
   const s = sides(m, v), structured = s.num.inc.length + s.num.exc.length + s.den.inc.length + s.den.exc.length > 0;
   if (s.formula.length > 1) fail(v, "has more than one formula");
@@ -125,11 +125,11 @@ for (const d of definitions) {
     const v = values(d, WFM + p);
     if (v.length !== 1 || !v[0].trim()) fail(d, `needs exactly one ${p}`);
   }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(values(d, WFM + "accessed")[0] ?? "")) fail(d, "accessed must be a date, yyyy-mm-dd");
+  if (!m.isDate(d, WFM + "accessed")) fail(d, "accessed must be a real date typed xsd:date, yyyy-mm-dd");
   const src = m.store.getObjects(d, "http://purl.org/dc/terms/source", null);
   if (src.length !== 1 || src[0].termType !== "NamedNode") fail(d, "needs exactly one source, as a link");
   const exact = refs(d, WFM + "matchesExactly"), close = refs(d, WFM + "matchesClosely"), cand = refs(d, WFM + "candidate");
-  const un = values(d, WFM + "unmatched").includes("true");
+  const un = m.isTrue(d, WFM + "unmatched");
   const modes = [exact.length > 0, close.length > 0, cand.length > 0, un].filter(Boolean).length;
   if (modes !== 1) fail(d, `must have exactly one of: matches exactly, matches closely, candidates, unmatched (has ${modes})`);
   if (exact.length > 1 || close.length > 1) fail(d, "matches more than one variant; use candidates if the source does not settle it");

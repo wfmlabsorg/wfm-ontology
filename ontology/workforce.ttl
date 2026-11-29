@@ -110,7 +110,7 @@ wfm:WFM-0098 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     skos:prefLabel "Schedule conformance: total time, not capped"@en ;
     skos:definition "Total actual working time divided by total scheduled time. It exceeds 100 percent when more time is worked than was scheduled."@en ;
     wfm:formula "sum over a of R(a) divided by sum over a of S(a); S is scheduled time and R is actual time in the activity" ;
-    dct:source <https://help.genesys.cloud/206739/> .
+    dct:source <https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm> .
 
 # ---- Forecast accuracy ----------------------------------------------------
 

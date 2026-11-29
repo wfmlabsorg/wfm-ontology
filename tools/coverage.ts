@@ -13,13 +13,13 @@ for (const me of m.ofType("Measure")) {
   const mine = defs.filter(d => m.refs(d, WFM + "defines").includes(me));
   console.log(`${m.label(me)}  [${short(me)}]  ${mine.length} published definition(s)`);
   for (const v of m.ofType("MeasureVariant").filter(v => m.refs(v, WFM + "variantOf").includes(me))) {
-    const rec = m.values(v, WFM + "recommended").includes("true") ? "  (recommended)" : "";
+    const rec = m.isTrue(v, WFM + "recommended") ? "  (recommended)" : "";
     console.log(`  ${short(v)}  ${m.label(v)}${rec}`);
     for (const [p, word] of [["matchesExactly", "exactly"], ["matchesClosely", "closely"], ["candidate", "possibly"]] as const) {
       const l = by(p, v); if (l.length) console.log(`      ${word}: ${l.join("; ")}`);
     }
   }
-  const un = mine.filter(d => m.values(d, WFM + "unmatched").includes("true"));
+  const un = mine.filter(d => m.isTrue(d, WFM + "unmatched"));
   for (const d of un) {
     const ar = m.refs(d, WFM + "arithmeticOf");
     console.log(`  matches no variant: ${who(d)}${ar.length ? `, which computes ${ar.map(short).join(", ")} (${ar.map(x => m.label(x)).join(", ")})` : ""}`);

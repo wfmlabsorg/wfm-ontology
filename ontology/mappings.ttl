@@ -32,8 +32,8 @@ wfm:DEF-0004 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
     wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Service Level" ;
     wfm:quote "The percentage of contacts answered within a target time threshold (e.g., 80% in 20 seconds)." ;
     dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
-    wfm:candidate wfm:WFM-0065 , wfm:WFM-0066 ;
-    skos:note "The entry does not say whether the percentage is of offered or of answered contacts."@en .
+    wfm:candidate wfm:WFM-0065 , wfm:WFM-0066 , wfm:WFM-0095 ;
+    skos:note "The entry does not say whether the percentage is of offered contacts, of answered contacts, or of offered contacts less short abandons."@en .
 
 wfm:DEF-0005 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0068 ;
     wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Abandonment Rate" ;
@@ -53,8 +53,8 @@ wfm:DEF-0007 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0079 ;
     wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Conformance" ;
     wfm:quote "A measure of whether an agent worked the total number of scheduled hours, regardless of timing." ;
     dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
-    wfm:matchesClosely wfm:WFM-0081 ;
-    skos:note "Total hours against total scheduled hours. The entry does not say whether the result is capped."@en .
+    wfm:candidate wfm:WFM-0081 , wfm:WFM-0098 ;
+    skos:note "Total hours against total scheduled hours. The entry does not say whether the result is capped at 100 percent."@en .
 
 wfm:DEF-0008 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0075 ;
     wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Attrition" ;
@@ -219,13 +219,15 @@ wfm:DEF-0031 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
     wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Occupancy" ;
     wfm:quote "Occupancy (%) = (Total Contact Handling Time ÷ Total Logged Time) x100" ;
     dct:source <https://www.callcentrehelper.com/difference-occupancy-utilisation-132518.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
-    wfm:matchesExactly wfm:WFM-0092 .
+    wfm:matchesClosely wfm:WFM-0092 ;
+    skos:note "The formula says total logged time. The prose on the page narrows the base to time logged in and expected to be taking calls, which would be occupancy over productive time."@en .
 
 wfm:DEF-0032 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0038 ;
     wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Utilisation" ;
     wfm:quote "Utilisation (%) = (Total Logged-in Time ÷ Total Shift Time) x100" ;
     dct:source <https://www.callcentrehelper.com/difference-occupancy-utilisation-132518.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
-    wfm:matchesExactly wfm:WFM-0044 .
+    wfm:matchesClosely wfm:WFM-0044 ;
+    skos:note "Logged-in time over shift time. The source leaves paid breaks, absence and lateness out of shift time, so its base is narrower than scheduled time."@en .
 
 wfm:DEF-0033 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0038 ;
     wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Agent Utilisation" ;
@@ -301,8 +303,8 @@ wfm:DEF-0043 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
     wfm:publisher "Genesys Cloud Resource Center" ; wfm:sourceTerm "Service level %" ;
     wfm:quote "Service Level = (tAnswered - nOverSla) [÷] (tAnswered + Eligible Abandons + Eligible Flowouts)" ;
     dct:source <https://help.genesys.cloud/articles/metric-definitions/> ; wfm:accessed "2026-11-29"^^xsd:date ;
-    wfm:candidate wfm:WFM-0065 , wfm:WFM-0095 ;
-    skos:note "Which abandons and flow-outs are in the denominator is an administrator setting."@en .
+    wfm:candidate wfm:WFM-0065 , wfm:WFM-0066 , wfm:WFM-0095 ;
+    skos:note "Which abandons and flow-outs are in the denominator is an administrator setting. With both left out, the base is answered contacts only."@en .
 
 wfm:DEF-0044 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
     wfm:publisher "Genesys Cloud Resource Center" ; wfm:sourceTerm "Service level" ;
@@ -321,7 +323,8 @@ wfm:DEF-0046 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0079 ;
     wfm:publisher "Genesys Cloud Resource Center" ; wfm:sourceTerm "Conformance" ;
     wfm:quote "Conformance is the measure of time worked compared to the scheduled working time. [...] return (conformanceActualSeconds / conformanceScheduleSeconds * 100)" ;
     dct:source <https://help.genesys.cloud/206739/> ; wfm:accessed "2026-11-29"^^xsd:date ;
-    wfm:matchesExactly wfm:WFM-0098 .
+    wfm:matchesClosely wfm:WFM-0098 ;
+    skos:note "Not capped, but both parts are on-queue time only: work time on queue over scheduled on-queue time. Scheduled off-queue activity is in neither part."@en .
 
 wfm:DEF-0047 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
     wfm:publisher "NICE CXone help" ; wfm:sourceTerm "Service Level" ;
@@ -402,7 +405,8 @@ wfm:DEF-0058 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
     wfm:publisher "Twilio Flex docs" ; wfm:sourceTerm "SLA" ;
     wfm:quote "SLA is the ratio of connected conversations within a set SLA threshold out of all waiting customers in the queue. Short abandoned are not included and have no negative impact on SLA." ;
     dct:source <https://www.twilio.com/docs/flex/end-user-guide/real-time-reporting/real-time-queues-view> ; wfm:accessed "2026-11-29"^^xsd:date ;
-    wfm:matchesExactly wfm:WFM-0095 .
+    wfm:matchesClosely wfm:WFM-0095 ;
+    skos:note "The source treats waits below the short-abandon threshold as short abandons. This variant counts waits at or below it."@en .
 
 wfm:DEF-0059 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0068 ;
     wfm:publisher "Twilio Flex docs" ; wfm:sourceTerm "% abandoned" ;
@@ -436,7 +440,8 @@ wfm:DEF-0063 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
     wfm:publisher "Talkdesk Data Dictionary" ; wfm:sourceTerm "% Service Level" ;
     wfm:quote "Percentage of Contacts answered in Business Hours within the defined threshold for Service Level sumAnswered in BS Hours (Within Service Level) / (sum(Inbound in BS Hours)-sum(short abandoned in BS Hours))" ;
     dct:source <https://data-dictionary.talkdesk.com/docs/contacts-service-level> ; wfm:accessed "2026-11-29"^^xsd:date ;
-    wfm:matchesExactly wfm:WFM-0095 .
+    wfm:matchesClosely wfm:WFM-0095 ;
+    skos:note "Both parts are limited to contacts in business hours."@en .
 
 wfm:DEF-0064 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
     wfm:publisher "Talkdesk Data Dictionary" ; wfm:sourceTerm "Service Level" ;
@@ -491,8 +496,8 @@ wfm:DEF-0071 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
     wfm:publisher "Google Cloud Contact Center as a Service (CCAI Platform) docs" ; wfm:sourceTerm "SLA %" ;
     wfm:quote "Of all the interactions that entered the queue, the percentage of interactions that started an active conversation with an agent within the configured SLA threshold. If short abandons are excluded in your SLA configuration, interactions that abandon within the configuration abandon threshold aren't counted." ;
     dct:source <https://docs.cloud.google.com/contact-center/ccai-platform/docs/data-dictionary> ; wfm:accessed "2026-11-29"^^xsd:date ;
-    wfm:candidate wfm:WFM-0065 , wfm:WFM-0095 ;
-    skos:note "Whether short abandons are excluded is a setting. Recovered calls are taken out of the denominator."@en .
+    wfm:unmatched true ;
+    skos:note "In SLA over in SLA plus out of SLA less recovered calls, with short abandons left out if so configured. No recorded variant takes recovered calls out of the denominator."@en .
 
 wfm:DEF-0072 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0045 ;
     wfm:publisher "Calabrio ONE help" ; wfm:sourceTerm "Shrinkage" ;
@@ -548,7 +553,8 @@ wfm:DEF-0079 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0075 ;
     wfm:publisher "Assembled (WFM glossary)" ; wfm:sourceTerm "Attrition / Annual Attrition Rate" ;
     wfm:quote "\"Annual Attrition Rate\" is commonly used to measure attrition and is calculated by dividing the number of employees who've left the team by the average number of employees throughout the year." ;
     dct:source <https://www.assembled.com/wfm-glossary/attrition> ; wfm:accessed "2026-11-29"^^xsd:date ;
-    wfm:matchesExactly wfm:WFM-0076 .
+    wfm:matchesClosely wfm:WFM-0076 ;
+    skos:note "The source counts moves to another team as attrition, as well as leaving the company. This variant counts only employees who left the organization."@en .
 
 wfm:DEF-0080 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0045 ;
     wfm:publisher "ICMI" ; wfm:sourceTerm "Shrinkage" ;
