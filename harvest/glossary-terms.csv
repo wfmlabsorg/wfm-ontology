@@ -1,0 +1,73 @@
+term,abbreviation_or_alternative,definition_as_published,wiki_page
+Abandonment Rate,,The percentage of contacts where the customer disconnects before being answered by an agent. Abandonment correlates inversely with service level.,https://wiki.wfmlabs.org/wiki/Abandonment
+Absenteeism,,Unplanned absence from scheduled work. A component of unplanned shrinkage.,
+Automatic Call Distributor,ACD,The telephony system that routes incoming contacts to available agents. ACDs capture the interval-level data that feeds WFM forecasting and real-time monitoring.,https://wiki.wfmlabs.org/wiki/Automatic_Call_Distributor
+Adherence,,A measure of whether an agent is performing the scheduled activity at the scheduled time. Expressed as a percentage of time in the correct state.,https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance
+After-Call Work,ACW,"Activities completed by an agent immediately after a contact ends, including notes, disposition coding, and follow-up scheduling. A component of AHT.",
+Agent,,An employee who handles customer interactions in a contact center.,
+Average Handle Time,AHT,The mean duration of a customer interaction: talk time + hold time + after-call work. A critical input to Erlang C staffing calculations.,https://wiki.wfmlabs.org/wiki/Average_Handle_Time
+ARIMA,,AutoRegressive Integrated Moving Average. A statistical forecasting method that models temporal autocorrelation in time series data.,https://wiki.wfmlabs.org/wiki/ARIMA_Models
+Average Speed of Answer,ASA,The average time a caller waits in queue before being connected to an agent. Derivable from the Erlang C model.,
+Attrition,,The rate at which employees leave the organization (voluntary or involuntary). A key input to workforce planning and capacity planning.,
+Base Staff,,"The number of agents required to be in a ready state to meet a service level target, as calculated by Erlang C (before adding shrinkage).",
+Blended Agent,,"An agent handling contacts across multiple channels (e.g., voice and chat) or both inbound and outbound. See Multi-Channel and Blended Operations.",
+Business Process Outsourcing,BPO,Contracting contact center operations to a third-party provider. Introduces contractual and governance complexity to WFM.,https://wiki.wfmlabs.org/wiki/Business_Process_Outsourcing
+Capacity Planning,,"The process of translating long-range demand forecasts into hiring plans, budget allocations, and resource strategies.",https://wiki.wfmlabs.org/wiki/Capacity_Planning_Methods
+Coaching,,Structured feedback and development interactions between supervisors and agents. A component of planned shrinkage.,https://wiki.wfmlabs.org/wiki/Coaching_and_Agent_Development
+Concurrency,,The number of contacts an agent handles simultaneously (primarily relevant to chat). Affects how AHT and occupancy are measured.,
+Conformance,,"A measure of whether an agent worked the total number of scheduled hours, regardless of timing. Distinct from adherence.",
+Contact Center,,A centralized operation managing customer interactions across multiple communication channels.,https://wiki.wfmlabs.org/wiki/Contact_Center
+Customer Satisfaction Score,CSAT,A survey-based metric measuring customer satisfaction with a specific interaction or overall experience.,
+Demand Calculation,,The mathematical process of converting forecast volume and AHT into staffing requirements (Erlangs of offered load).,https://wiki.wfmlabs.org/wiki/Demand_Calculation
+Discrete-Event Simulation,,"A modeling technique that simulates individual events (calls, arrivals, service completions) to predict system behavior. An alternative to Erlang C for complex environments.",https://wiki.wfmlabs.org/wiki/Discrete-Event_vs._Monte_Carlo_Simulation_Models
+Employee Scheduling,,"The process of assigning workers to shifts, tasks, and time slots to meet operational demand.",https://wiki.wfmlabs.org/wiki/Employee_Scheduling
+Erlang,,A unit of telecommunications traffic. One Erlang represents one hour of continuous server utilization. Named after A.K. Erlang.,
+Erlang C,,"A queueing theory formula that calculates the probability of waiting in queue, used to determine staffing requirements for a service level target.",https://wiki.wfmlabs.org/wiki/Erlang_C
+Exponential Smoothing,ETS,A family of time-series forecasting methods that apply exponentially decreasing weights to older observations.,https://wiki.wfmlabs.org/wiki/Exponential_Smoothing
+First Contact Resolution,FCR,The percentage of contacts resolved during the initial interaction without requiring a follow-up.,https://wiki.wfmlabs.org/wiki/First_Contact_Resolution
+Forecast Accuracy,,"The degree to which predicted values match actual values. Common metrics: MAPE, WAPE, MASE, bias.",https://wiki.wfmlabs.org/wiki/Forecast_Accuracy_Metrics
+Forecasting,,Predicting future workload (volume and AHT) to drive staffing and scheduling decisions.,https://wiki.wfmlabs.org/wiki/Forecasting_Methods
+Full-Time Equivalent,FTE,A standardized measure of workforce capacity. One FTE = the hours of a full-time employee (typically 40 hours/week).,
+Grade of Service,,"In telecommunications, the probability that a call is blocked (Erlang B) or delayed (Erlang C). In WFM, often used interchangeably with Service Level.",
+Handle Time,,The total time an agent spends on a single contact. See AHT.,
+Hierarchical Forecasting,,"Forecasting at multiple levels of aggregation (e.g., queue, site, enterprise) and reconciling the forecasts for consistency.",https://wiki.wfmlabs.org/wiki/Hierarchical_Forecasting
+Hold Time,,Time during which a customer is placed on hold while the agent researches or consults. A component of AHT.,
+Idle Time,,Time an agent spends in a ready state waiting for the next contact. The inverse of occupancy.,
+Intelligent Automation,,"The application of AI, RPA, and advanced analytics to automate workforce management and operational processes.",https://wiki.wfmlabs.org/wiki/Intelligent_Automation
+Interval,,"The time granularity used for WFM planning, typically 15 or 30 minutes. Volume, AHT, staffing, and service level are all calculated at the interval level.",
+Interactive Voice Response,IVR,An automated telephony system that routes callers through menus before connecting to an agent. IVR containment rate affects contact volume.,https://wiki.wfmlabs.org/wiki/Interactive_Voice_Response
+Knowledge Management,,"The systems and practices for capturing, organizing, and delivering information to agents and customers.",https://wiki.wfmlabs.org/wiki/Knowledge_Management
+Long-Run Workforce Sizing,,Strategic workforce planning at the 1-3 year horizon. Distinct from operational capacity planning.,https://wiki.wfmlabs.org/wiki/Long-Run_Workforce_Sizing
+Mean Absolute Percentage Error,MAPE,A forecast accuracy metric expressing average error as a percentage of actual values.,
+Multi-Channel and Blended Operations,,"Managing workforce across voice, chat, email, social, and other channels simultaneously.",https://wiki.wfmlabs.org/wiki/Multi-Channel_and_Blended_Operations
+Multi-Objective Optimization,,"Simultaneously optimizing multiple competing objectives (cost, CX, EX) rather than a single target.",https://wiki.wfmlabs.org/wiki/Multi-Objective_Optimization_in_Contact_Center
+Net Staffing,,The difference between scheduled staff and required staff per interval. Positive = overstaffed; negative = understaffed.,
+Net Promoter Score,NPS,A customer loyalty metric based on likelihood to recommend. Used as a strategic outcome measure.,
+Occupancy,,The percentage of available time agents spend handling contacts. Calculated as handle time divided by available time.,https://wiki.wfmlabs.org/wiki/Occupancy
+Offered Load,,"The total workload presented to a system, measured in Erlangs. Calculated as arrival rate multiplied by average handle time.",
+Overtime,,Hours worked beyond the standard schedule. An intraday lever for managing understaffing.,
+Performance Management,,"The systematic process of measuring, evaluating, and improving individual and team performance.",https://wiki.wfmlabs.org/wiki/Performance_Management
+Pooling Theory,,The mathematical principle showing that larger agent pools achieve higher efficiency (lower occupancy at the same service level) due to statistical smoothing.,https://wiki.wfmlabs.org/wiki/Pooling_Theory
+Probabilistic Forecasting,,Forecasting methods that produce prediction intervals or distributions rather than point estimates.,https://wiki.wfmlabs.org/wiki/Probabilistic_Forecasting
+Probabilistic Scheduling,,Scheduling approaches that account for uncertainty in both demand and attendance.,https://wiki.wfmlabs.org/wiki/Probabilistic_Scheduling
+Quality Management,,"The evaluation of agent interactions against quality standards. Includes monitoring, scoring, calibration, and feedback.",https://wiki.wfmlabs.org/wiki/Quality_Management
+Queue,,A waiting line of contacts awaiting agent availability. Queue behavior is modeled by Erlang C and queueing theory.,
+Real-Time Management,,Monitoring and adjusting operations within the current day based on actual conditions versus the plan.,https://wiki.wfmlabs.org/wiki/Real-Time_Operations
+Resource Optimization Center,ROC,The operational hub for real-time WFM decision-making.,https://wiki.wfmlabs.org/wiki/Resource_Optimization_Center_(ROC)
+Rostering,,"Assigning specific employees to generated shifts based on skills, preferences, and constraints.",https://wiki.wfmlabs.org/wiki/Rostering
+Schedule Generation,,The optimization process of creating shift assignments that cover demand at minimum cost.,https://wiki.wfmlabs.org/wiki/Schedule_Generation
+Service Level,,"The percentage of contacts answered within a target time threshold (e.g., 80% in 20 seconds).",https://wiki.wfmlabs.org/wiki/Service_Level
+Shift Design,,"Defining available shift types (start times, durations, breaks) that form the schedule catalog.",https://wiki.wfmlabs.org/wiki/Shift_Design
+Shrinkage,,"The percentage of paid time agents are not available for contact handling (breaks, training, absence, etc.).",https://wiki.wfmlabs.org/wiki/Shrinkage
+Skill-Based Routing,,Routing contacts to agents based on skill proficiency rather than simple availability.,https://wiki.wfmlabs.org/wiki/Skill-Based_Routing
+Service Level Agreement,SLA,"A contractual commitment for service delivery, often expressed as a service level target.",
+Talk Time,,The duration of active conversation between agent and customer. A component of AHT.,
+Time and Attendance,,"Systems tracking when employees work, break, and are absent. Feeds adherence, shrinkage, and payroll.",https://wiki.wfmlabs.org/wiki/Time_and_Attendance
+Traffic Intensity,,Workload measured in Erlangs. The ratio of arrival rate to service rate.,
+Variance Harvesting,,An operating principle where the gap between plan and actual is treated as an opportunity for productive action rather than a failure.,https://wiki.wfmlabs.org/wiki/Variance_Harvesting
+Voluntary Time Off,VTO,Offering agents the option to leave early during overstaffed periods. An intraday lever for reducing labor cost.,
+Weighted Absolute Percentage Error,WAPE,"A forecast accuracy metric that weights errors by the magnitude of actual values, reducing sensitivity to small-denominator intervals.",
+WFM Labs Maturity Model™,,A five-level framework assessing organizational maturity in workforce management practices.,https://wiki.wfmlabs.org/wiki/WFM_Labs_Maturity_Model%E2%84%A2
+Workforce Management,,"The institutional process of aligning labor supply with demand through forecasting, scheduling, real-time management, and performance optimization.",https://wiki.wfmlabs.org/wiki/Workforce_Management
+Workforce Optimization,,"A strategy integrating WFM, quality, analytics, and engagement into a unified approach to workforce effectiveness.",https://wiki.wfmlabs.org/wiki/Workforce_Optimization
+Workforce Planning,,Strategic analysis and planning of workforce supply and demand at the 1-5 year horizon.,https://wiki.wfmlabs.org/wiki/Workforce_Planning
