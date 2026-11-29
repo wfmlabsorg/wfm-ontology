@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "check": "bun tools/check.ts",
+    "compare": "bun tools/compare.ts",
     "harvest": "bun tools/harvest-wiki.ts"
   },
   "dependencies": {

@@ -30,14 +30,18 @@ The ontology does not pick one winning definition per term. It records the varia
 
 | Path | What |
 |---|---|
-| `ontology/` | The ontology, as Turtle files. `schema.ttl` holds the kinds of thing and relationships; `time.ttl` holds the time components |
+| `ontology/` | The ontology, as Turtle files. `schema.ttl` holds the kinds of thing and relationships; `time.ttl` holds the time components; `measures.ttl` holds the measures and their variants |
 | `docs/` | Competency questions and design notes |
 | `harvest/` | Raw material gathered from public sources. Not the ontology |
 | `tools/` | Scripts, run with [bun](https://bun.sh) |
 
 ## Checking
 
-`bun install`, then `bun run check`. The check runs on every pull request. It confirms that each term has one identifier, one preferred label and one definition, that no name points to two terms, and that the time components form a single nested partition of paid time.
+`bun install`, then `bun run check`. The check runs on every pull request. It confirms that each term has one identifier, one preferred label and one definition, that no name points to two terms, and that the time components form a single nested partition of paid time. For measures it confirms that each variant has a source and a roll-up rule, that its parts do not overlap, that a share of time cannot exceed one, and that no two variants of a measure compute the same thing.
+
+## Comparing two variants
+
+`bun tools/compare.ts WFM-0036 WFM-0037` says whether two variants are comparable and, if not, which time components or rules differ. `bun tools/compare.ts --measure WFM-0038` compares every pair of one measure's variants.
 
 ## Licence
 
