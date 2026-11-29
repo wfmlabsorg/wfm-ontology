@@ -46,6 +46,25 @@ wfm:WFM-0037 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     skos:scopeNote "Voice only. The source defines handling as talk time plus after-call work and does not mention hold; this may be loose wording, not a deliberate rule."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Agent_Utilization_vs_Occupancy_Definitions_and_Tradeoffs> .
 
+wfm:WFM-0092 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:variantOf wfm:WFM-0035 ;
+    skos:prefLabel "Occupancy: in-work time over logged-in time"@en ;
+    skos:altLabel "Logon-time occupancy"@en ;
+    skos:definition "In-work time divided by logged-in time. Breaks, training, meetings and every other not-ready state while signed in are in the denominator, so the figure is lower than occupancy over productive time."@en ;
+    wfm:numeratorIncludes wfm:WFM-0027 ;
+    wfm:denominatorIncludes wfm:WFM-0012 ;
+    wfm:rollUp wfm:RatioOfSums ;
+    dct:source <https://www.callcentrehelper.com/difference-occupancy-utilisation-132518.htm> .
+
+wfm:WFM-0093 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:variantOf wfm:WFM-0035 ;
+    skos:prefLabel "Occupancy: in-work time over scheduled time"@en ;
+    skos:definition "In-work time divided by scheduled time. Absence, lateness and every not-ready state are in the denominator."@en ;
+    wfm:numeratorIncludes wfm:WFM-0027 ;
+    wfm:denominatorIncludes wfm:WFM-0007 ;
+    wfm:rollUp wfm:RatioOfSums ;
+    dct:source <https://help.nicecxone.com/content/metrics/iex%20wfm%20metrics.htm> .
+
 # ---- Utilization ----------------------------------------------------------
 
 wfm:WFM-0038 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
@@ -112,8 +131,17 @@ wfm:WFM-0044 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:numeratorIncludes wfm:WFM-0012 ;
     wfm:denominatorIncludes wfm:WFM-0007 ;
     wfm:rollUp wfm:RatioOfSums ;
-    skos:scopeNote "Recorded from the wiki page's citation of a Call Centre Helper article, which states it as logged-in time over shift time. The article itself has not been read for this entry."@en ;
+    skos:scopeNote "Sources call the denominator shift time. It is read here as scheduled time."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Occupancy_and_the_Three_Utilizations> .
+
+wfm:WFM-0094 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:variantOf wfm:WFM-0038 ;
+    skos:prefLabel "Utilization: logged-in time over paid time"@en ;
+    skos:definition "Logged-in time divided by paid time. Waiting, breaks and training while signed in all count as utilized; leave and absence do not."@en ;
+    wfm:numeratorIncludes wfm:WFM-0012 ;
+    wfm:denominatorIncludes wfm:WFM-0001 ;
+    wfm:rollUp wfm:RatioOfSums ;
+    dct:source <https://support.zendesk.com/hc/en-us/articles/6443376913818-Custom-report-metrics> .
 
 # ---- Shrinkage ------------------------------------------------------------
 

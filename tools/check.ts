@@ -113,6 +113,37 @@ for (const me of measures) {
   if ((recommended.get(me)?.length ?? 0) > 1) fail(me, `has more than one recommended variant: ${recommended.get(me)!.map(short).join(", ")}`);
 }
 
+// Published definitions: complete evidence, and exactly one kind of mapping onto variants of the measure defined.
+const definitions = m.ofType("PublishedDefinition");
+const variantsOf = new Map<string, string>();
+for (const v of variants) { const of = refs(v, WFM + "variantOf"); if (of.length === 1) variantsOf.set(v, of[0]); }
+for (const d of definitions) {
+  if (!/^DEF-\d{4}$/.test(d.replace(WFM, ""))) fail(d, "identifier is not of the form DEF-nnnn");
+  const me = refs(d, WFM + "defines");
+  if (me.length !== 1 || !isMeasure.has(me[0])) { fail(d, "must define exactly one measure"); continue; }
+  for (const p of ["publisher", "sourceTerm", "quote", "accessed"]) {
+    const v = values(d, WFM + p);
+    if (v.length !== 1 || !v[0].trim()) fail(d, `needs exactly one ${p}`);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(values(d, WFM + "accessed")[0] ?? "")) fail(d, "accessed must be a date, yyyy-mm-dd");
+  const src = m.store.getObjects(d, "http://purl.org/dc/terms/source", null);
+  if (src.length !== 1 || src[0].termType !== "NamedNode") fail(d, "needs exactly one source, as a link");
+  const exact = refs(d, WFM + "matchesExactly"), close = refs(d, WFM + "matchesClosely"), cand = refs(d, WFM + "candidate");
+  const un = values(d, WFM + "unmatched").includes("true");
+  const modes = [exact.length > 0, close.length > 0, cand.length > 0, un].filter(Boolean).length;
+  if (modes !== 1) fail(d, `must have exactly one of: matches exactly, matches closely, candidates, unmatched (has ${modes})`);
+  if (exact.length > 1 || close.length > 1) fail(d, "matches more than one variant; use candidates if the source does not settle it");
+  if (cand.length === 1) fail(d, "has one candidate; a lone candidate is a close match");
+  if ((close.length || cand.length || un) && !values(d, SKOS + "note").some(n => n.trim())) fail(d, "needs a note saying what is unstated or different");
+  const arith = refs(d, WFM + "arithmeticOf");
+  if (arith.length && !un) fail(d, "arithmetic-of is only for an unmatched definition");
+  for (const t of arith) if (!variantsOf.has(t) || variantsOf.get(t) === me[0]) fail(d, `arithmetic-of ${short(t)} must be a variant of a different measure`);
+  for (const t of [...exact, ...close, ...cand]) {
+    if (!variantsOf.has(t)) fail(d, `maps to ${short(t)}, which is not a measure variant`);
+    else if (variantsOf.get(t) !== me[0]) fail(d, `maps to ${short(t)}, which is a variant of a different measure`);
+  }
+}
+
 const leafCount = components.filter(c => !children.has(c)).length;
 if (errors.length) { console.error(errors.map(e => "✗ " + e).join("\n")); console.error(`\n${errors.length} problem(s)`); process.exit(1); }
-console.log(`✓ ${m.store.size} statements · ${components.length} time components (${leafCount} leaves) · ${counts.length} counts · ${parameters.length} parameters · ${measures.length} measures · ${variants.length} variants · ${labelOwner.size} distinct labels · 0 problems`);
+console.log(`✓ ${m.store.size} statements · ${components.length} time components (${leafCount} leaves) · ${counts.length} counts · ${parameters.length} parameters · ${measures.length} measures · ${variants.length} variants · ${definitions.length} published definitions · ${labelOwner.size} distinct labels · 0 problems`);

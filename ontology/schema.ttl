@@ -143,3 +143,46 @@ wfm:recommended a rdf:Property ;
     rdfs:domain wfm:MeasureVariant ; rdfs:range xsd:boolean ;
     rdfs:label "recommended"@en ;
     rdfs:comment "True on the variant WFM Labs recommends for a measure. At most one per measure."@en .
+
+# ---- Published definitions and how they map -------------------------------
+
+wfm:PublishedDefinition a rdfs:Class ;
+    rdfs:label "Published definition"@en ;
+    rdfs:comment "A definition of a measure as one source publishes it, with its wording and where it was read. It is evidence of usage, not a ruling. Identified as DEF-nnnn."@en .
+
+wfm:defines a rdf:Property ;
+    rdfs:domain wfm:PublishedDefinition ; rdfs:range wfm:Measure ;
+    rdfs:label "defines"@en ;
+    rdfs:comment "The measure the source is defining, whatever name the source gives it."@en .
+
+wfm:publisher a rdf:Property ; rdfs:domain wfm:PublishedDefinition ; rdfs:label "publisher"@en .
+wfm:sourceTerm a rdf:Property ; rdfs:domain wfm:PublishedDefinition ; rdfs:label "source term"@en ;
+    rdfs:comment "The name the source uses."@en .
+wfm:quote a rdf:Property ; rdfs:domain wfm:PublishedDefinition ; rdfs:label "quote"@en ;
+    rdfs:comment "The source's own words or formula, kept short."@en .
+wfm:accessed a rdf:Property ; rdfs:domain wfm:PublishedDefinition ; rdfs:range xsd:date ; rdfs:label "accessed"@en .
+
+wfm:matchesExactly a rdf:Property ;
+    rdfs:domain wfm:PublishedDefinition ; rdfs:range wfm:MeasureVariant ;
+    rdfs:label "matches exactly"@en ;
+    rdfs:comment "The source states both parts of the computation and they are those of this variant."@en .
+
+wfm:matchesClosely a rdf:Property ;
+    rdfs:domain wfm:PublishedDefinition ; rdfs:range wfm:MeasureVariant ;
+    rdfs:label "matches closely"@en ;
+    rdfs:comment "The source is best read as this variant, but leaves something unstated or differs in a detail. A note must say what."@en .
+
+wfm:candidate a rdf:Property ;
+    rdfs:domain wfm:PublishedDefinition ; rdfs:range wfm:MeasureVariant ;
+    rdfs:label "candidate"@en ;
+    rdfs:comment "The source does not say enough to choose. Each variant it could mean is listed; there must be at least two."@en .
+
+wfm:unmatched a rdf:Property ;
+    rdfs:domain wfm:PublishedDefinition ; rdfs:range xsd:boolean ;
+    rdfs:label "unmatched"@en ;
+    rdfs:comment "True when the source defines a computation that no recorded variant has. A note must say what it is."@en .
+
+wfm:arithmeticOf a rdf:Property ;
+    rdfs:domain wfm:PublishedDefinition ; rdfs:range wfm:MeasureVariant ;
+    rdfs:label "arithmetic of"@en ;
+    rdfs:comment "The source names one measure but its computation is a variant of a different measure. Used only on an unmatched definition."@en .

@@ -1,0 +1,638 @@
+@prefix wfm:  <https://wfmlabs.org/ontology/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Published definitions and the variant each corresponds to.
+# A published definition is evidence of how a source uses a term. It is not a ruling.
+
+# ---- WFM Labs wiki: WFM Glossary -----------------------------------------
+
+wfm:DEF-0001 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0050 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "AHT (Average Handle Time)" ;
+    wfm:quote "The mean duration of a customer interaction: talk time + hold time + after-call work." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0051 ;
+    skos:note "The parts match. The source says per interaction and does not say whether that means handled, answered or offered."@en .
+
+wfm:DEF-0002 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Occupancy" ;
+    wfm:quote "The percentage of available time agents spend handling contacts. Calculated as handle time divided by available time." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0036 ;
+    skos:note "Available time is not defined in the entry. It is read here as handling plus waiting, as the wiki's Occupancy page defines it."@en .
+
+wfm:DEF-0003 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0045 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Shrinkage" ;
+    wfm:quote "The percentage of paid time agents are not available for contact handling (breaks, training, absence, etc.)." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0046 .
+
+wfm:DEF-0004 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Service Level" ;
+    wfm:quote "The percentage of contacts answered within a target time threshold (e.g., 80% in 20 seconds)." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:candidate wfm:WFM-0065 , wfm:WFM-0066 ;
+    skos:note "The entry does not say whether the percentage is of offered or of answered contacts."@en .
+
+wfm:DEF-0005 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0068 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Abandonment Rate" ;
+    wfm:quote "The percentage of contacts where the customer disconnects before being answered by an agent." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0069 ;
+    skos:note "Contacts is read as offered contacts. Short abandons are not mentioned."@en .
+
+wfm:DEF-0006 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0077 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Adherence" ;
+    wfm:quote "A measure of whether an agent is performing the scheduled activity at the scheduled time. Expressed as a percentage of time in the correct state." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0078 ;
+    skos:note "The entry says percentage of time and does not name the base that time is a percentage of."@en .
+
+wfm:DEF-0007 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0079 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Conformance" ;
+    wfm:quote "A measure of whether an agent worked the total number of scheduled hours, regardless of timing." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0081 ;
+    skos:note "Total hours against total scheduled hours. The entry does not say whether the result is capped."@en .
+
+wfm:DEF-0008 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0075 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Attrition" ;
+    wfm:quote "The rate at which employees leave the organization (voluntary or involuntary)." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:candidate wfm:WFM-0076 , wfm:WFM-0091 ;
+    skos:note "No denominator is given."@en .
+# ---- Occupancy and utilization: outside sources ----------------------------
+
+wfm:DEF-0009 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "Amazon Connect (AWS)" ; wfm:sourceTerm "Occupancy" ;
+    wfm:quote "This metric provides the percentage of time that agents were active on contacts. [...] Calculate percentage: (contact time / contact time + idle time))." ;
+    dct:source <https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0036 ;
+    skos:note "Contact time over contact time plus idle time. The quote does not say what contact time is made of."@en .
+
+wfm:DEF-0010 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "Genesys Cloud Resource Center" ; wfm:sourceTerm "Occupancy" ;
+    wfm:quote "Actual calculation is the total time in Interacting routing status / total actual on-queue time (Interacting + Communicating + Idle routing status time) in interval." ;
+    dct:source <https://help.genesys.cloud/articles/workforce-management-metric-definitions/> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0036 ;
+    skos:note "The denominator is on-queue time: interacting, communicating and idle. Communicating time is in the denominator and not the numerator, so the figure runs lower than this variant."@en .
+
+wfm:DEF-0011 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "NICE CXone help" ; wfm:sourceTerm "Occupancy (OCC)" ;
+    wfm:quote "The percentage of total wait and handle time agents spent handling contacts. [...] [Handle Time] / ([Handle Time] + [Available Time] )" ;
+    dct:source <https://help.nicecxone.com/content/reporting/datadictionary/datadictionary.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0036 .
+
+wfm:DEF-0012 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "NICE CXone help" ; wfm:sourceTerm "% Handle Time" ;
+    wfm:quote "The percentage Handle Time metric is the percentage of time an agent spends handling contacts during their Agent Session Duration time." ;
+    dct:source <https://help.nicecxone.com/Content/metrics/suitemetrics.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0092 ;
+    skos:note "The source calls this percentage handle time, not occupancy. Treating it as an occupancy definition is this project's reading."@en .
+
+wfm:DEF-0013 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "NICE CXone help" ; wfm:sourceTerm "Occupancy %" ;
+    wfm:quote "The percentage of time agents were occupied handling work. Provided by IEX as a calculated value. [...] Calculation: [Occupancy Time] / [Scheduled Adh. Time]" ;
+    dct:source <https://help.nicecxone.com/content/metrics/iex%20wfm%20metrics.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0093 ;
+    skos:note "Occupancy time over scheduled adherence time. What occupancy time is made of is given only as time handling work."@en .
+
+wfm:DEF-0014 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "NICE CXone help" ; wfm:sourceTerm "Logon-Time Occupancy" ;
+    wfm:quote "The percentage of logon time spent handling or talking on contacts. [...] Calculation: sum(Talk + Work) / Logon Time" ;
+    dct:source <https://help.nicecxone.com/content/metrics/iex%20wfm%20metrics.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0092 ;
+    skos:note "Talk plus work time over logon time. Hold time is not mentioned."@en .
+
+wfm:DEF-0015 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "NICE CXone help" ; wfm:sourceTerm "Occupancy" ;
+    wfm:quote "Occupancy: The percentage of time that agents spend handling customer interactions (or work) compared to the total time they are logged in and available to work." ;
+    dct:source <https://help.nicecxone.com/content/workforcemanagement/glossarywfm.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:candidate wfm:WFM-0036 , wfm:WFM-0092 ;
+    skos:note "Logged in and available to work can be read as handling plus waiting, or as all logged-in time."@en .
+
+wfm:DEF-0016 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "NICE (nice.com glossary)" ; wfm:sourceTerm "Agent Occupancy" ;
+    wfm:quote "Occupancy is a workforce management metric for the percentage of time call center agents are actively engaged in interaction handling activities compared to their total time logged in." ;
+    dct:source <https://www.nice.com/glossary/what-is-agent-occupancy> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0092 ;
+    skos:note "The parts of interaction handling are not listed. The publisher's own product documentation uses handle time over handle plus available time."@en .
+
+wfm:DEF-0017 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0038 ;
+    wfm:publisher "NICE (nice.com glossary)" ; wfm:sourceTerm "Call center agent utilization" ;
+    wfm:quote "Typically, call center agent utilization rate will be a variation of this formula: The average amount of time spent handling inbound or outbound calls per month, in minutes, divided by the sum of time the agent spends handling customer interactions and waiting for contacts to arrive" ;
+    dct:source <https://www.nice.com/glossary/call-center-agent-utilization> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:unmatched true ;
+    wfm:arithmeticOf wfm:WFM-0036 ;
+    skos:note "Named utilization. The formula is handling time over handling plus waiting time, which is occupancy over productive time, and the page says utilization is not occupancy."@en .
+
+wfm:DEF-0018 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "Zendesk help (WFM)" ; wfm:sourceTerm "Occupancy rate" ;
+    wfm:quote "(Ticket time + Productive general task time) / (Ticket time + Productive general task time + Untracked time + Unproductive general task time)" ;
+    dct:source <https://support.zendesk.com/hc/en-us/articles/6443331680538-WFM-system-report-metrics> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "Ticket time plus productive general tasks, over those plus untracked and unproductive task time. Configurable productive tasks such as meetings can count as occupied, and unproductive time is in the denominator."@en .
+
+wfm:DEF-0019 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "Zendesk help (WFM)" ; wfm:sourceTerm "Occupancy rate (with unified agent status synchronization)" ;
+    wfm:quote "Ticket time + Productive status time) / (Ticket time + Idle time - Unpaid status time) Only the productive portion is used in the Occupancy numerator; all idle time is used in the denominator." ;
+    dct:source <https://support.zendesk.com/hc/en-us/articles/6443331680538-WFM-system-report-metrics> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "Ticket time plus productive status time, over ticket time plus idle time less unpaid status time. A second formula on the same page as the first, with a different denominator."@en .
+
+wfm:DEF-0020 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0038 ;
+    wfm:publisher "Zendesk help (WFM)" ; wfm:sourceTerm "Utilization rate" ;
+    wfm:quote "Percentage of paid agent time in which agents are actually logged in and assisting or available to assist customers. [...] time + Productive general task time + Untracked time ) / (Total time - Unpaid general task time)" ;
+    dct:source <https://support.zendesk.com/hc/en-us/articles/6443376913818-Custom-report-metrics> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0041 ;
+    skos:note "Ticket time, productive general tasks and untracked time over paid time. Which tasks are productive is configurable."@en .
+
+wfm:DEF-0021 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0038 ;
+    wfm:publisher "Zendesk help (WFM)" ; wfm:sourceTerm "Utilization (with unified agent status synchronization)" ;
+    wfm:quote "Numerator: (Ticket time + Idle time - Unpaid status time) = Logged paid time Denominator: (Total time - Unpaid status time) = Paid time" ;
+    dct:source <https://support.zendesk.com/hc/en-us/articles/6443376913818-Custom-report-metrics> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0094 .
+
+wfm:DEF-0022 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "Zendesk help (WFM)" ; wfm:sourceTerm "Occupancy" ;
+    wfm:quote "Occupancy: The time agents are actively engaged in handling customer interactions and performing work-related tasks divided by their total working time." ;
+    dct:source <https://support.zendesk.com/hc/en-us/articles/6443345024538-Workforce-management-glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "Handling plus work-related tasks over total working time. Neither work-related tasks nor total working time is defined."@en .
+
+wfm:DEF-0023 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "Google Cloud Contact Center as a Service (CCAI Platform) docs" ; wfm:sourceTerm "Occupancy" ;
+    wfm:quote "Calculation [Total time Agent status = In-Call or In-Chat] / [Total time Agent status = In-Call or In-Chat or Available]" ;
+    dct:source <https://docs.cloud.google.com/contact-center/ccai-platform/docs/data-dictionary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0036 ;
+    skos:note "In-call or in-chat time over that plus available time. Wrap-up is a separate status and appears in neither part."@en .
+
+wfm:DEF-0024 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0038 ;
+    wfm:publisher "Google Cloud Contact Center as a Service (CCAI Platform) docs" ; wfm:sourceTerm "Utilization" ;
+    wfm:quote "Measures how much of the time the agent spent ready to take a call, chat, or interaction. This is divided by the total shift time. [...] Calculation: 5 hours (total logged in time) ÷ 8 hours (total shift)" ;
+    dct:source <https://docs.cloud.google.com/contact-center/ccai-platform/docs/data-dictionary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0044 .
+
+wfm:DEF-0025 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "Calabrio ONE help" ; wfm:sourceTerm "Occupancy" ;
+    wfm:quote "Calculation: Occupancy = (Talk time + After call work time) ÷ Ready time [...] Calculation: Occupancy = (Ready time - Idle time) ÷ Ready time" ;
+    dct:source <https://help.calabrio.com/doc/Content/glossaries/wfm-concepts/occupancy.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0036 ;
+    skos:note "Two calculations with ready time as the denominator: talk plus after-call work, and ready time less idle time. They agree only if hold time is nil."@en .
+
+wfm:DEF-0026 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "Assembled (WFM glossary)" ; wfm:sourceTerm "Occupancy rate" ;
+    wfm:quote "The proportion of time that an agent is actively working on a customer contact, either directly engaged with a customer or completing any follow-up work associated with the contact." ;
+    dct:source <https://www.assembled.com/wfm-glossary/occupancy-rate> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:candidate wfm:WFM-0036 , wfm:WFM-0092 , wfm:WFM-0093 ;
+    skos:note "No denominator is given."@en .
+
+wfm:DEF-0027 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0038 ;
+    wfm:publisher "Assembled (WFM glossary)" ; wfm:sourceTerm "Utilization rate" ;
+    wfm:quote "The amount of time that an agent is either productive (e.g. occupied) or available to handle incoming contacts as a proportion of their total paid hours." ;
+    dct:source <https://www.assembled.com/wfm-glossary/utilization-rate> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0040 .
+
+wfm:DEF-0028 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "Five9 (FAQ)" ; wfm:sourceTerm "Occupancy" ;
+    wfm:quote "Occupancy measures the percentage of an agent’s time that is spent handling calls and completing related tasks, compared to their total available time." ;
+    dct:source <https://www.five9.com/faq/what-is-occupancy-in-call-centers> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:candidate wfm:WFM-0036 , wfm:WFM-0092 ;
+    skos:note "Total available time is not defined."@en .
+
+wfm:DEF-0029 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "ICMI" ; wfm:sourceTerm "Occupancy" ;
+    wfm:quote "Occupancy defines the time the agent is occupied. This includes the time talking, being in after-call work, performing scheduled off-phone activity, handling work in-between calls, attending meetings, on a paid break, getting trained, or having a review. [...] But exclude any idle time when an agent is waiting on their next call." ;
+    dct:source <https://www.icmi.com/Resources/2012/Constructive-Use-of-Occupancy> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "Meetings, paid breaks, training and reviews count as occupied, and only idle waiting does not, over working hours with vacation and sick time removed. No recorded variant counts enabling time as occupied."@en .
+
+wfm:DEF-0030 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0038 ;
+    wfm:publisher "ICMI" ; wfm:sourceTerm "Utilization" ;
+    wfm:quote "Utilization defines the phone time the agent is used. This includes the time talking, being in after call work, and that idle time when they’re waiting on their next call." ;
+    dct:source <https://www.icmi.com/Resources/2012/Constructive-Use-of-Occupancy> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0040 ;
+    skos:note "Talk, after-call work and waiting time, which is productive time. No denominator is given, and hold is not mentioned."@en .
+
+wfm:DEF-0031 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Occupancy" ;
+    wfm:quote "Occupancy (%) = (Total Contact Handling Time ÷ Total Logged Time) x100" ;
+    dct:source <https://www.callcentrehelper.com/difference-occupancy-utilisation-132518.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0092 .
+
+wfm:DEF-0032 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0038 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Utilisation" ;
+    wfm:quote "Utilisation (%) = (Total Logged-in Time ÷ Total Shift Time) x100" ;
+    dct:source <https://www.callcentrehelper.com/difference-occupancy-utilisation-132518.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0044 .
+
+wfm:DEF-0033 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0038 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Agent Utilisation" ;
+    wfm:quote "Agent Utilisation (%) = (Total Logged In Time ÷ Total Shift Time) × 100." ;
+    dct:source <https://www.callcentrehelper.com/calculate-utilisation-140027.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0044 ;
+    skos:note "Logged-in time over shift time. The prose on the page calls the denominator total paid time, which is a different base."@en .
+
+wfm:DEF-0034 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Agent Occupancy Rate" ;
+    wfm:quote "Agent Occupancy Rate (%) = Total handling time ÷ Total logged time × 100" ;
+    dct:source <https://www.callcentrehelper.com/agent-occupancy-89603.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0092 .
+
+wfm:DEF-0035 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0038 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Agent Utilisation Rate" ;
+    wfm:quote "Formula: (Total handle time ÷ Total logged-in time) × 100" ;
+    dct:source <https://www.callcentrehelper.com/measure-call-centre-productivity-269187.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:unmatched true ;
+    wfm:arithmeticOf wfm:WFM-0092 ;
+    skos:note "Named utilisation. The formula is handle time over logged-in time, which the same publisher's own articles call occupancy. A guest post."@en .
+
+wfm:DEF-0036 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Occupancy Rate" ;
+    wfm:quote "Formula: (Total time on calls + After-call work) ÷ Total logged-in time × 100" ;
+    dct:source <https://www.callcentrehelper.com/measure-call-centre-productivity-269187.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0092 ;
+    skos:note "Time on calls plus after-call work over logged-in time. The page's summary table gives total available time as the denominator instead. A guest post."@en .
+
+# ---- Other measures: outside sources ---------------------------------------
+
+wfm:DEF-0037 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0050 ;
+    wfm:publisher "Amazon Connect (AWS)" ; wfm:sourceTerm "Average handle time" ;
+    wfm:quote "It includes talk time, hold time, After Contact Work (ACW) time, and agent pause duration (which applies only to tasks). [...] Return final_result = sum of all the result values / total number of all contact records (excluding skipped records)." ;
+    dct:source <https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0051 ;
+    skos:note "Adds agent pause time, which applies only to tasks. Divided by contact records that carry at least one of the durations."@en .
+
+wfm:DEF-0038 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "Amazon Connect (AWS)" ; wfm:sourceTerm "Service level X" ;
+    wfm:quote "This metric provides the percentage of contacts removed from the queue between 0 and X after being added to it. [...] (Contacts removed from queue in X seconds / Contacts queued) * 100" ;
+    dct:source <https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0067 ;
+    skos:note "Contacts removed from the queue within the threshold over contacts queued. Removal includes a customer requesting a callback as well as an answer or an abandon."@en .
+
+wfm:DEF-0039 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0068 ;
+    wfm:publisher "Amazon Connect (AWS)" ; wfm:sourceTerm "Abandonment rate" ;
+    wfm:quote "An abandoned contact refers to a contact that was disconnected by the customer while in queue. [...] Contacts queued for callback are not counted as abandoned. [...] (Contacts abandoned / Contacts queues ) * 100.0" ;
+    dct:source <https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0069 ;
+    skos:note "Contacts queued for a callback are not counted as abandoned."@en .
+
+wfm:DEF-0040 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0077 ;
+    wfm:publisher "Amazon Connect (AWS)" ; wfm:sourceTerm "Adherence" ;
+    wfm:quote "Adherence is calculated as Adherent time divided by the sum of Adherent time and Non-adherent time. Scheduled time is not used in this calculation." ;
+    dct:source <https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0097 .
+
+wfm:DEF-0041 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0050 ;
+    wfm:publisher "Genesys Cloud Resource Center" ; wfm:sourceTerm "Average handle time (AHT)" ;
+    wfm:quote "Calculated by: (cumulative talk time + cumulative hold time + cumulative after-call work + cumulative dialing time + cumulative contacting time) / Number of interactions handled" ;
+    dct:source <https://help.genesys.cloud/articles/metric-definitions/> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0051 ;
+    skos:note "Adds dialing time and contacting time to talk, hold and after-call work."@en .
+
+wfm:DEF-0042 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0068 ;
+    wfm:publisher "Genesys Cloud Resource Center" ; wfm:sourceTerm "Abandon %" ;
+    wfm:quote "The percentage of offered interactions in which the customer disconnected before connecting with an agent. [...] Calculated by: (Abandoned Count / Offered Count) * 100" ;
+    dct:source <https://help.genesys.cloud/articles/metric-definitions/> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0069 .
+
+wfm:DEF-0043 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "Genesys Cloud Resource Center" ; wfm:sourceTerm "Service level %" ;
+    wfm:quote "Service Level = (tAnswered - nOverSla) [÷] (tAnswered + Eligible Abandons + Eligible Flowouts)" ;
+    dct:source <https://help.genesys.cloud/articles/metric-definitions/> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:candidate wfm:WFM-0065 , wfm:WFM-0095 ;
+    skos:note "Which abandons and flow-outs are in the denominator is an administrator setting."@en .
+
+wfm:DEF-0044 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "Genesys Cloud Resource Center" ; wfm:sourceTerm "Service level" ;
+    wfm:quote "Disabled: Short abandons are subtracted from total abandons (tAbandon − tShortAbandon). [...] Service Level = (tAnswered - nOverSla) [÷] (tAnswered + tAbandon − tShortAbandon)" ;
+    dct:source <https://help.genesys.cloud/articles/workforce-management-metric-definitions/> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0095 .
+
+wfm:DEF-0045 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0077 ;
+    wfm:publisher "Genesys Cloud Resource Center" ; wfm:sourceTerm "Adherence" ;
+    wfm:quote "adherence = (1 - (adherenceExceptionDurationSeconds / adherenceScheduleSeconds)) * 100" ;
+    dct:source <https://help.genesys.cloud/206739/> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0078 ;
+    skos:note "One minus out-of-adherence seconds over scheduled seconds: counted by the second against scheduled time."@en .
+
+wfm:DEF-0046 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0079 ;
+    wfm:publisher "Genesys Cloud Resource Center" ; wfm:sourceTerm "Conformance" ;
+    wfm:quote "Conformance is the measure of time worked compared to the scheduled working time. [...] return (conformanceActualSeconds / conformanceScheduleSeconds * 100)" ;
+    dct:source <https://help.genesys.cloud/206739/> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0098 .
+
+wfm:DEF-0047 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "NICE CXone help" ; wfm:sourceTerm "Service Level" ;
+    wfm:quote "The percentage of total contacts that the system offered to an agent within the defined service level threshold while taking abandonment impact into account. [...] [In SLA] / ([In SLA] + [Out SLA])" ;
+    dct:source <https://help.nicecxone.com/content/reporting/datadictionary/datadictionary.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:candidate wfm:WFM-0065 , wfm:WFM-0095 ;
+    skos:note "In SLA over in SLA plus out of SLA. Whether short abandons count as out of SLA is configured elsewhere."@en .
+
+wfm:DEF-0048 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "NICE CXone help" ; wfm:sourceTerm "Percent In SLA (%INSLA)" ;
+    wfm:quote "The percentage of total contacts that agents handled within the defined service level agreement threshold. [...] [In SLA] / [Queued]" ;
+    dct:source <https://help.nicecxone.com/content/reporting/datadictionary/datadictionary.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0065 ;
+    skos:note "In SLA over queued. Disagrees with the Service Level entry on the same page, which divides by in SLA plus out of SLA."@en .
+
+wfm:DEF-0049 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0050 ;
+    wfm:publisher "NICE CXone help" ; wfm:sourceTerm "Avg Handle Time (AHT)" ;
+    wfm:quote "The average amount of time an agent spent handling a contact. [...] [Handle Time] / [Handled]" ;
+    dct:source <https://help.nicecxone.com/content/reporting/datadictionary/datadictionary.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0051 ;
+    skos:note "Handle time also includes conference time."@en .
+
+wfm:DEF-0050 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0068 ;
+    wfm:publisher "NICE CXone help" ; wfm:sourceTerm "Percent Abandons (%ABN)" ;
+    wfm:quote "The percentage of total contacts queued that abandoned prior to reaching an agent. [...] [Abandons] / [Queued]" ;
+    dct:source <https://help.nicecxone.com/content/reporting/datadictionary/datadictionary.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0069 ;
+    skos:note "Abandons over queued. Whether short abandons are inside abandons is not said in this entry."@en .
+
+wfm:DEF-0051 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0068 ;
+    wfm:publisher "NICE CXone help" ; wfm:sourceTerm "% Abandoned" ;
+    wfm:quote "It is calculated by dividing the total number of abandoned contacts (short and long) by the total number of unique contacts received, then multiplying by 100." ;
+    dct:source <https://help.nicecxone.com/Content/metrics/suitemetrics.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0069 .
+
+wfm:DEF-0052 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "NICE CXone help" ; wfm:sourceTerm "% Service Level" ;
+    wfm:quote "It is calculated by dividing the number of calls answered within the SLA by the total number of calls." ;
+    dct:source <https://help.nicecxone.com/Content/metrics/suitemetrics.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0065 ;
+    skos:note "Total number of calls is read as offered contacts."@en .
+
+wfm:DEF-0053 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0050 ;
+    wfm:publisher "NICE CXone help" ; wfm:sourceTerm "Avg Handle Time" ;
+    wfm:quote "The Average Handle Time metric is the average amount of time agents spend actively working a contact. It includes ACTIVE(or FOCUS), HOLD, CONFERENCE, and ACW time, for handled contacts." ;
+    dct:source <https://help.nicecxone.com/Content/metrics/suitemetrics.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0051 ;
+    skos:note "Active or focus time, hold, conference and after-contact work for handled contacts. Covers channels other than voice in one definition."@en .
+
+wfm:DEF-0054 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0077 ;
+    wfm:publisher "NICE CXone help" ; wfm:sourceTerm "Adherence %" ;
+    wfm:quote "Shows how much of an agent's scheduled time was spent following the schedule, according to IEX. [...] Calculation: [In Adherence Time] / [Total Adherence Time]" ;
+    dct:source <https://help.nicecxone.com/content/metrics/iex%20wfm%20metrics.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0097 ;
+    skos:note "In-adherence time over total adherence time. Total adherence time is taken to be in- plus out-of-adherence time."@en .
+
+wfm:DEF-0055 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0077 ;
+    wfm:publisher "NICE CXone help" ; wfm:sourceTerm "Agent Adherence %" ;
+    wfm:quote "The percentage of scheduled time that an agent actually spent in adherence. [...] Calculation: sum(Total_In_Adh) / sum(Total_Sched)" ;
+    dct:source <https://help.nicecxone.com/content/metrics/iex%20wfm%20metrics.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0078 ;
+    skos:note "Time in adherence over scheduled time, counted as time, not intervals."@en .
+
+wfm:DEF-0056 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0079 ;
+    wfm:publisher "NICE CXone help" ; wfm:sourceTerm "Agent Conformance %" ;
+    wfm:quote "The percentage of scheduled time that an agent was actually logged in. [...] Calculation: sum(Total_Act) / sum(Total_Sched)" ;
+    dct:source <https://help.nicecxone.com/content/metrics/iex%20wfm%20metrics.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0098 ;
+    skos:note "Actual time is logged-in time."@en .
+
+wfm:DEF-0057 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0045 ;
+    wfm:publisher "NICE (nice.com glossary)" ; wfm:sourceTerm "Shrinkage" ;
+    wfm:quote "Shrinkage % = (Hours Lost to Non-Productive Activities ÷ Total Scheduled Hours) × 100." ;
+    dct:source <https://www.nice.com/glossary/shrinkage> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0047 .
+
+wfm:DEF-0058 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "Twilio Flex docs" ; wfm:sourceTerm "SLA" ;
+    wfm:quote "SLA is the ratio of connected conversations within a set SLA threshold out of all waiting customers in the queue. Short abandoned are not included and have no negative impact on SLA." ;
+    dct:source <https://www.twilio.com/docs/flex/end-user-guide/real-time-reporting/real-time-queues-view> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0095 .
+
+wfm:DEF-0059 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0068 ;
+    wfm:publisher "Twilio Flex docs" ; wfm:sourceTerm "% abandoned" ;
+    wfm:quote "The percentage of tasks abandoned by customer before agent could answer out of the total number of tasks that entered the queue." ;
+    dct:source <https://www.twilio.com/docs/flex/end-user-guide/real-time-reporting/real-time-queues-view> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:candidate wfm:WFM-0069 , wfm:WFM-0070 ;
+    skos:note "Whether the abandoned count leaves out short abandons is not said; a separate short-abandoned measure exists."@en .
+
+wfm:DEF-0060 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0050 ;
+    wfm:publisher "Twilio Flex docs" ; wfm:sourceTerm "Average Handle Time (AHT)" ;
+    wfm:quote "The average time, from start to finish, that a task was connected with an agent. This includes talk time, hold time, and wrap-up time." ;
+    dct:source <https://www.twilio.com/docs/flex/end-user-guide/real-time-reporting/real-time-queues-view> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0051 ;
+    skos:note "Talk, hold and wrap-up per task connected with an agent. The denominator is implied, not stated."@en .
+
+wfm:DEF-0061 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "Twilio Flex docs" ; wfm:sourceTerm "SLA (Flex Insights Historical Reporting)" ;
+    wfm:quote "SLA Threshold | 60 | All conversations handled within this threshold are considered to be within SLA. [...] Short Abandoned Threshold | 5 | Abandoned calls under this threshold do not negatively impact SLA." ;
+    dct:source <https://www.twilio.com/docs/flex/end-user-guide/insights/metrics/sla> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0095 ;
+    skos:note "Taken from the thresholds table. The formula itself is not printed."@en .
+
+wfm:DEF-0062 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0068 ;
+    wfm:publisher "Twilio Flex docs" ; wfm:sourceTerm "Abandoned Conversations %" ;
+    wfm:quote "`Abandoned Conversations %` is the ratio of `Abandoned Conversations` to total offered conversations: [...] SELECT Abandoned Conversations / Conversations including Abandoned" ;
+    dct:source <https://www.twilio.com/docs/flex/end-user-guide/insights/abandoned-conversations> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0069 ;
+    skos:note "Abandons in the voicemail phase are not counted as abandoned."@en .
+
+wfm:DEF-0063 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "Talkdesk Data Dictionary" ; wfm:sourceTerm "% Service Level" ;
+    wfm:quote "Percentage of Contacts answered in Business Hours within the defined threshold for Service Level sumAnswered in BS Hours (Within Service Level) / (sum(Inbound in BS Hours)-sum(short abandoned in BS Hours))" ;
+    dct:source <https://data-dictionary.talkdesk.com/docs/contacts-service-level> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0095 .
+
+wfm:DEF-0064 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "Talkdesk Data Dictionary" ; wfm:sourceTerm "Service Level" ;
+    wfm:quote "Percentage of calls Missed or Answered before the pre-defined threshold for the selected time frame. It is only calculated for events during business hours. | = inbound + missed within threshold in business hours / inbound + missed in business hours" ;
+    dct:source <https://data-dictionary.talkdesk.com/docs/service-level> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0067 ;
+    skos:note "Missed calls within the threshold are in the numerator. Disagrees with the same publisher's contacts model, where only answered contacts are."@en .
+
+wfm:DEF-0065 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0068 ;
+    wfm:publisher "Talkdesk Data Dictionary" ; wfm:sourceTerm "% Abandoned Contacts" ;
+    wfm:quote "The percentage of contacts with type is abandoned calculated based on the number of total inbound contacts" ;
+    dct:source <https://data-dictionary.talkdesk.com/docs/contacts-service-level> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0069 ;
+    skos:note "Total inbound contacts is read as offered contacts."@en .
+
+wfm:DEF-0066 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0077 ;
+    wfm:publisher "Zendesk help (WFM)" ; wfm:sourceTerm "Adherence rate" ;
+    wfm:quote "Percentage of time the agent activities complied with the schedule. | (Time in adherence / Total scheduled time) x 100" ;
+    dct:source <https://support.zendesk.com/hc/en-us/articles/6443331680538-WFM-system-report-metrics> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0078 ;
+    skos:note "Time in adherence over total scheduled time, counted as time, not intervals."@en .
+
+wfm:DEF-0067 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0050 ;
+    wfm:publisher "Zendesk help (WFM)" ; wfm:sourceTerm "Average handle time (AHT)" ;
+    wfm:quote "Represents the average amount of time an agent spends on each ticket they worked on. AHT doesn't include new tickets created by the agent. | Total ticket time / Number of unique tickets with time spent" ;
+    dct:source <https://support.zendesk.com/hc/en-us/articles/6443376913818-Custom-report-metrics> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0053 ;
+    skos:note "Total ticket time over unique tickets with time spent. Tickets the agent created are left out."@en .
+
+wfm:DEF-0068 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0045 ;
+    wfm:publisher "Zendesk help (WFM)" ; wfm:sourceTerm "Shrinkage" ;
+    wfm:quote "Shrinkage: Limitations to agents' availability to take work. Internal factors that can cause shrinkage include lunch breaks, training sessions, scheduled meetings, and work done between calls. External shrinkage factors include absenteeism, holiday, vacation, sick days, lateness, and leaving early." ;
+    dct:source <https://support.zendesk.com/hc/en-us/articles/6443345024538-Workforce-management-glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0046 ;
+    skos:note "No formula. Holiday and vacation are listed, which points to a paid base. Work done between calls is counted as shrinkage, which no recorded variant does."@en .
+
+wfm:DEF-0069 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0050 ;
+    wfm:publisher "Google Cloud Contact Center as a Service (CCAI Platform) docs" ; wfm:sourceTerm "Average handle time: Call" ;
+    wfm:quote "AHT starts when the call is assigned to the agent, not when the call is connected to the agent. Calculation: Sum of (BCW Duration + Call Duration + ACW Duration) / Total Handled Calls" ;
+    dct:source <https://docs.cloud.google.com/contact-center/ccai-platform/docs/data-dictionary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "Before-call work plus call duration plus after-call work over handled calls, with the clock starting when the call is assigned, not when it connects. No recorded variant includes time before connection."@en .
+
+wfm:DEF-0070 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0068 ;
+    wfm:publisher "Google Cloud Contact Center as a Service (CCAI Platform) docs" ; wfm:sourceTerm "Abandoned % call" ;
+    wfm:quote "Calculation: Count of Calls Abandoned / (Count of Inbound Calls Handled + Count of Calls Abandoned)" ;
+    dct:source <https://docs.cloud.google.com/contact-center/ccai-platform/docs/data-dictionary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0096 ;
+    skos:note "The denominator is handled calls plus abandoned calls. In-menu abandons are left out as well as short ones."@en .
+
+wfm:DEF-0071 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "Google Cloud Contact Center as a Service (CCAI Platform) docs" ; wfm:sourceTerm "SLA %" ;
+    wfm:quote "Of all the interactions that entered the queue, the percentage of interactions that started an active conversation with an agent within the configured SLA threshold. If short abandons are excluded in your SLA configuration, interactions that abandon within the configuration abandon threshold aren't counted." ;
+    dct:source <https://docs.cloud.google.com/contact-center/ccai-platform/docs/data-dictionary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:candidate wfm:WFM-0065 , wfm:WFM-0095 ;
+    skos:note "Whether short abandons are excluded is a setting. Recovered calls are taken out of the denominator."@en .
+
+wfm:DEF-0072 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0045 ;
+    wfm:publisher "Calabrio ONE help" ; wfm:sourceTerm "Shrinkage" ;
+    wfm:quote "Shrinkage is the loss of resources due to things that are not known at the time of scheduling. This can be absences, like paid time off and sick leave, and activities which are not related to a skill, like trainings and meetings." ;
+    dct:source <https://help.calabrio.com/doc/Content/glossaries/wfm-concepts/shrinkage.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "Shrinkage is only what is not known at the time of scheduling. No formula is given."@en .
+
+wfm:DEF-0073 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0068 ;
+    wfm:publisher "Calabrio ONE help" ; wfm:sourceTerm "Abandon rate" ;
+    wfm:quote "The abandon rate is the percentage of the total volume that is abandoned." ;
+    dct:source <https://help.calabrio.com/doc/Content/glossaries/wfm-concepts/abandon-rate.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0069 ;
+    skos:note "Total volume is read as offered contacts."@en .
+
+wfm:DEF-0074 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0077 ;
+    wfm:publisher "Calabrio ONE help" ; wfm:sourceTerm "Ready-time adherence" ;
+    wfm:quote "It compares the agent's total scheduled ready time to the total actual ready time for each interval. [...] Adherence = (Scheduled ready-time - Deviation) ÷ Scheduled ready-time" ;
+    dct:source <https://help.calabrio.com/doc/Content/user-guides/adherence/about-ready-time-adherence.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "Scheduled ready time less deviation, over scheduled ready time, per interval. It compares totals within an interval, not the activity at each moment."@en .
+
+wfm:DEF-0075 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0045 ;
+    wfm:publisher "Verint (blog)" ; wfm:sourceTerm "Shrinkage" ;
+    wfm:quote "Shrinkage can be defined as the time for which people are paid during which they are not available to handle calls." ;
+    dct:source <https://www.verint.com/blog/what-is-call-center-shrinkage-and-how-to-minimize-it/> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0046 ;
+    skos:note "Paid time not available to handle calls. The denominator is implied, and the same page sizes shrinkage against scheduled capacity."@en .
+
+wfm:DEF-0076 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0045 ;
+    wfm:publisher "Assembled (WFM glossary)" ; wfm:sourceTerm "Shrinkage" ;
+    wfm:quote "The reduction in productivity associated with managing a real-life workforce instead of theoretical FTEs. This number accounts for breaks, trainings, meetings, vacation time and absences." ;
+    dct:source <https://www.assembled.com/wfm-glossary/shrinkage> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0046 ;
+    skos:note "No formula. Vacation is listed, which points to a paid base."@en .
+
+wfm:DEF-0077 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0077 ;
+    wfm:publisher "Assembled (WFM glossary)" ; wfm:sourceTerm "Schedule adherence" ;
+    wfm:quote "Schedule adherence = total minutes worked/total minutes scheduled x 100" ;
+    dct:source <https://www.assembled.com/wfm-glossary/schedule-adherence> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:unmatched true ;
+    wfm:arithmeticOf wfm:WFM-0098 ;
+    skos:note "Named schedule adherence. The formula is total minutes worked over total minutes scheduled, which the same page describes as conformance."@en .
+
+wfm:DEF-0078 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0079 ;
+    wfm:publisher "Assembled (WFM glossary)" ; wfm:sourceTerm "Schedule conformance" ;
+    wfm:quote "The amount of agent time actually spent working as a proportion of their total time scheduled to work, regardless of their adherence." ;
+    dct:source <https://www.assembled.com/wfm-glossary/schedule-conformance> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0098 ;
+    skos:note "No formula; whether it is capped is not said."@en .
+
+wfm:DEF-0079 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0075 ;
+    wfm:publisher "Assembled (WFM glossary)" ; wfm:sourceTerm "Attrition / Annual Attrition Rate" ;
+    wfm:quote "\"Annual Attrition Rate\" is commonly used to measure attrition and is calculated by dividing the number of employees who've left the team by the average number of employees throughout the year." ;
+    dct:source <https://www.assembled.com/wfm-glossary/attrition> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0076 .
+
+wfm:DEF-0080 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0045 ;
+    wfm:publisher "ICMI" ; wfm:sourceTerm "Shrinkage" ;
+    wfm:quote "The second Human Factor is Shrinkage, which counts quality, training, meetings, and schedule adherence." ;
+    dct:source <https://www.icmi.com/Resources/2012/Constructive-Use-of-Occupancy> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0047 ;
+    skos:note "Quality, training, meetings and schedule adherence. No denominator is given; leave is treated separately, which points to a scheduled base."@en .
+
+wfm:DEF-0081 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0050 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Average Handle Time (AHT)" ;
+    wfm:quote "Formula: (Talk time + Hold time + After-call work) ÷ Total number of calls" ;
+    dct:source <https://www.callcentrehelper.com/measure-call-centre-productivity-269187.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0051 ;
+    skos:note "Divided by total number of calls, without saying handled, answered or offered. A guest post."@en .
+
+wfm:DEF-0082 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Service Level" ;
+    wfm:quote "Formula: (Number of calls answered within target time ÷ Total calls answered) × 100" ;
+    dct:source <https://www.callcentrehelper.com/measure-call-centre-productivity-269187.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0066 .
+
+wfm:DEF-0083 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0068 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Call Abandonment Rate" ;
+    wfm:quote "Formula: (Number of abandoned calls ÷ Total inbound calls) × 100" ;
+    dct:source <https://www.callcentrehelper.com/measure-call-centre-productivity-269187.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0069 ;
+    skos:note "Total inbound calls is read as offered contacts. A guest post."@en .
+
+wfm:DEF-0084 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0045 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Shrinkage" ;
+    wfm:quote "Shrinkage (%) = (Total Hours of External Shrinkage + Total Hours of Internal Shrinkage ) ÷ Total Hours Available × 100" ;
+    dct:source <https://www.callcentrehelper.com/how-to-calculate-contact-centre-shrinkage-90353.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0046 ;
+    skos:note "External plus internal shrinkage over total hours available. Hours available is not defined; holiday and sickness are listed, which points to a paid base."@en .
+
+wfm:DEF-0085 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0045 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Shrinkage" ;
+    wfm:quote "Shrinkage % = Number of agents needed to take calls ÷ Number of agents available" ;
+    dct:source <https://www.callcentrehelper.com/what-is-shrinkage-reduce-it-143128.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "The page prints agents needed over agents available, and its prose says something different again. No computation can be taken from it."@en .
+
+wfm:DEF-0086 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0050 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Average Handling Time (AHT)" ;
+    wfm:quote "Average Handling Time (AHT) = (Total Talk Time + Total Hold Time + Total Wrap Time) ÷ Number of Calls Handled" ;
+    dct:source <https://www.callcentrehelper.com/how-to-measure-average-handling-time-52403.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0051 .
+
+wfm:DEF-0087 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0050 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Average Handling Time (AHT)" ;
+    wfm:quote "Average Handling Time (AHT) = (Total Call Durations + Total Wrap Times) ÷ Number of Calls Handled" ;
+    dct:source <https://www.callcentrehelper.com/how-to-work-out-how-many-staff-you-need-in-a-contact-centre-96591.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0051 ;
+    skos:note "Call durations plus wrap times. Hold is not named and is taken to be inside call duration."@en .
+
+wfm:DEF-0088 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Service Level" ;
+    wfm:quote "Service Level = (Number of Calls Answered Within the Service Level Threshold ÷ Number of Calls Offered) x 100" ;
+    dct:source <https://www.callcentrehelper.com/how-to-calculate-service-level-71275.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0065 .
+
+wfm:DEF-0089 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0077 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Schedule Adherence" ;
+    wfm:quote "Adherence = (Minutes in Adherence ÷ Total Scheduled Minutes) x100" ;
+    dct:source <https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0078 ;
+    skos:note "Minutes in adherence over total scheduled minutes."@en .
+
+wfm:DEF-0090 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0079 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Conformance" ;
+    wfm:quote "Conformance = (Working Minutes ÷ Scheduled Minutes) x100" ;
+    dct:source <https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0098 .
+
+wfm:DEF-0091 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0079 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Conformance" ;
+    wfm:quote "Conformance = (Time Worked by the Advisor ÷ Time the Advisor Was Paid to Work) x 100" ;
+    dct:source <https://www.callcentrehelper.com/how-to-calculate-conformance-174185.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0098 ;
+    skos:note "The denominator is time the advisor was paid to work, not scheduled time. Disagrees with the same site's adherence article."@en .
+
+wfm:DEF-0092 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0075 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Attrition Rate" ;
+    wfm:quote "Attrition Rate % = (Number of employees that left during period) ÷ (Average number of employees for period) × 100." ;
+    dct:source <https://www.callcentrehelper.com/attrition-89611.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0076 .
+

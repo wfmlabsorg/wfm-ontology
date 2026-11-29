@@ -1,0 +1,104 @@
+[
+ {
+  "source": "SWPP (Society of Workforce Planning Professionals)",
+  "url_or_item": "https://swpp.org/glossary/occupancy/ (and /shrinkage/, /adherence/, /schedule-adherence/, /conformance/, /average-handle-time/, /service-level/, /utilization/, /wrap-up-time/, /abandoned-call/)",
+  "reason": "Member-gated: each term page returns 'This page requires a paid SWPP membership.' The public archive at https://swpp.org/glossary/ does print some definition text without term headings, but I did not harvest gated content or guess which term each paragraph belongs to.",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "SWPP",
+  "url_or_item": "https://swpp.org/library/glossary-of-call-center-terms/",
+  "reason": "Public page contains only 'Lorem ipsum' placeholder text.",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "Talkdesk Knowledge Base",
+  "url_or_item": "https://support.talkdesk.com/hc/en-us/articles/4409690831259-Service-Level",
+  "reason": "HTTP 403 to automated access (direct fetch and fetch tool). The public Talkdesk Data Dictionary (data-dictionary.talkdesk.com) was used instead.",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "Assembled support centre",
+  "url_or_item": "https://support.assembled.com/hc/en-us/articles/9945313474061 ; https://support.assembled.com/hc/en-us/articles/4414683908365-The-Assembled-glossary",
+  "reason": "HTTP 403 to automated access. These are the pages that hold Assembled's product formulas (productive adherence, scheduled vs actual utilization, in-office shrinkage). The marketing glossary at assembled.com/wfm-glossary was used instead; it is less precise.",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "Dialpad help",
+  "url_or_item": "https://help.dialpad.com/docs/wfm-metrics ; https://help.dialpad.com/docs/analytics-glossary",
+  "reason": "HTTP 403 to automated access.",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "Twilio Flex Insights",
+  "url_or_item": "https://www.twilio.com/docs/flex/end-user-guide/insights/metrics",
+  "reason": "Readable, but defines no metrics in text: it points to in-product tooltips and a screenshot. Sibling pages (SLA metrics, abandoned conversations, real-time queues view) were used. No Twilio page defining occupancy was found.",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "NICE CXone help",
+  "url_or_item": "https://help.nice-incontact.com/Content/metrics/acdmetrics.htm ; https://help.nicecxone.com/Content/metrics/acdmetrics.htm ; https://help.nicecxone.com/content/hosted integrations/cxoneacdintegrationwithverint.htm",
+  "reason": "HTTP 404 (search-index URLs are stale). Data Dictionary, Suite Metrics, WFM IEX Integration Metrics and WFM Glossary were read instead.",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "NICE CXone help",
+  "url_or_item": "https://help.nicecxone.com/Content/metrics/voiceacdmetrics.htm",
+  "reason": "Readable; contains hold/consult/callback metrics only, none of the target terms.",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "Genesys Cloud Resource Center",
+  "url_or_item": "https://help.mypurecloud.com/articles/about-schedule-adherence/",
+  "reason": "HTTP 404 (old URL). The current pages at help.genesys.cloud were read instead.",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "Google CCAI Platform docs",
+  "url_or_item": "https://docs.cloud.google.com/contact-center/ccai-platform/docs/Real-time_Dashboards_and_Monitoring_Pages ; https://docs.cloud.google.com/contact-center/ccai-platform/docs/alvaria-wfm-metrics",
+  "reason": "HTTP 404. A search result suggested these give a different AHT wording ('[handle time] + [hold time]'); not verified, so not recorded. The Data dictionary page was read.",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "Five9",
+  "url_or_item": "reporting glossary / data dictionary",
+  "reason": "No public Five9 reporting glossary located by search. Only the marketing FAQ https://www.five9.com/faq/what-is-occupancy-in-call-centers was read (one low-confidence entry).",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "Verint",
+  "url_or_item": "glossary",
+  "reason": "No public Verint metric glossary located. One blog post was read (shrinkage only).",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "Playvox",
+  "url_or_item": "help centre",
+  "reason": "No Playvox help page defining these metrics was surfaced by search; nothing fetched.",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "COPC",
+  "url_or_item": "CX Standard",
+  "reason": "No publicly readable COPC definition found. Zendesk's WFM pages assert their occupancy and utilization formulas 'follow COPC standards' (recorded in notes as Zendesk's claim only). A Call Centre Helper forum thread asking for the COPC attrition formula has no answer.",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "ICMI",
+  "url_or_item": "glossary",
+  "reason": "No public ICMI glossary page located; one ICMI article (2012, updated 2018) was read instead.",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "ISO (e.g. ISO 18295)",
+  "url_or_item": "standard text",
+  "reason": "Not attempted: paywalled, per the brief.",
+  "tried": "2026-11-29"
+ },
+ {
+  "source": "Calabrio ONE help",
+  "url_or_item": "https://help.calabrio.com/doc/Content/glossaries/wfm-concepts/service-level.htm ; .../real-time-adherence.htm",
+  "reason": "Readable, but define a target setting and a feature rather than a measure with numerator/denominator; not recorded.",
+  "tried": "2026-11-29"
+ }
+]

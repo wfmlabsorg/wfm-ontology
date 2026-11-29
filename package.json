@@ -5,6 +5,7 @@
   "scripts": {
     "check": "bun tools/check.ts",
     "compare": "bun tools/compare.ts",
+    "coverage": "bun tools/coverage.ts",
     "harvest": "bun tools/harvest-wiki.ts"
   },
   "dependencies": {
