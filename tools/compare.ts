@@ -22,12 +22,18 @@ function compare(a: string, b: string) {
     if (x !== y) out.push(`  ${what}: ${x} against ${y}`);
   }
   console.log(`${short(a)}  ${m.label(a)}\n${short(b)}  ${m.label(b)}`);
-  console.log(out.length ? `Not comparable:\n${out.join("\n")}\n` : "Comparable: same components and same rules.\n");
+  const unstated = !m.refs(a, WFM + "countingRule").length && !m.refs(b, WFM + "countingRule").length;
+  console.log(out.length ? `Not comparable:\n${out.join("\n")}\n`
+    : unstated ? "Same components and roll-up rule. Neither states a counting rule, so comparability is not confirmed.\n"
+    : "Comparable: same components and same rules.\n");
 }
 
 const args = process.argv.slice(2);
+const isVariant = new Set(m.ofType("MeasureVariant")), isMeasure = new Set(m.ofType("Measure"));
+const need = (id: string, set: Set<string>, kind: string) => { if (!set.has(iri(id))) { console.error(`${id} is not a ${kind} in the ontology`); process.exit(2); } return iri(id); };
 if (args[0] === "--measure" && args[1]) {
-  const vs = m.ofType("MeasureVariant").filter(v => m.refs(v, WFM + "variantOf").includes(iri(args[1])));
+  const me = need(args[1], isMeasure, "measure");
+  const vs = m.ofType("MeasureVariant").filter(v => m.refs(v, WFM + "variantOf").includes(me));
   for (let i = 0; i < vs.length; i++) for (let j = i + 1; j < vs.length; j++) compare(vs[i], vs[j]);
-} else if (args.length === 2) compare(iri(args[0]), iri(args[1]));
+} else if (args.length === 2) compare(need(args[0], isVariant, "measure variant"), need(args[1], isVariant, "measure variant"));
 else { console.error("Usage: bun tools/compare.ts <id> <id>  |  --measure <id>"); process.exit(2); }

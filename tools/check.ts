@@ -60,6 +60,7 @@ for (const c of components) {
 
 // Measure variants.
 const isMeasure = new Set(measures), isCount = new Set(counts);
+const rollUpRules = new Set(m.ofType("RollUpRule")), countingRules = new Set(m.ofType("CountingRule"));
 const recommended = new Map<string, string[]>(), variantCount = new Map<string, number>();
 const signature = new Map<string, string>();
 for (const v of variants) {
@@ -67,8 +68,11 @@ for (const v of variants) {
   if (of.length !== 1 || !isMeasure.has(of[0])) { fail(v, "must be a variant of exactly one measure"); continue; }
   variantCount.set(of[0], (variantCount.get(of[0]) ?? 0) + 1);
   if (values(v, WFM + "recommended").includes("true")) recommended.set(of[0], [...(recommended.get(of[0]) ?? []), v]);
-  if (refs(v, WFM + "rollUp").length !== 1) fail(v, "needs exactly one roll-up rule");
-  if (refs(v, WFM + "countingRule").length > 1) fail(v, "has more than one counting rule");
+  const roll = refs(v, WFM + "rollUp"), counting = refs(v, WFM + "countingRule");
+  if (roll.length !== 1) fail(v, "needs exactly one roll-up rule");
+  if (counting.length > 1) fail(v, "has more than one counting rule");
+  for (const r of roll) if (!rollUpRules.has(r)) fail(v, `roll-up rule ${short(r)} is not a roll-up rule`);
+  for (const r of counting) if (!countingRules.has(r)) fail(v, `counting rule ${short(r)} is not a counting rule`);
   if (!m.store.getObjects(v, "http://purl.org/dc/terms/source", null).length) fail(v, "needs at least one source");
 
   const s = sides(m, v);
@@ -88,8 +92,8 @@ for (const v of variants) {
     const outside = [...s.numLeaves].filter(l => !s.denLeaves.has(l));
     if (outside.length) fail(v, `numerator holds time that is not in the denominator: ${outside.map(short).join(", ")}`);
   }
-  // Two variants of one measure with the same arithmetic are one variant.
-  const key = [of[0], [...s.numLeaves].sort().join(" "), s.count.join(" ") || [...s.denLeaves].sort().join(" ")].join(" | ");
+  // Two variants of one measure with the same arithmetic and the same rules are one variant.
+  const key = [of[0], [...s.numLeaves].sort().join(" "), s.count.join(" ") || [...s.denLeaves].sort().join(" "), roll.sort().join(" "), counting.sort().join(" ")].join(" | ");
   if (signature.has(key)) fail(v, `computes the same thing as ${short(signature.get(key)!)}`);
   signature.set(key, v);
 }
