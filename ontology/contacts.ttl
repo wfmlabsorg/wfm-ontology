@@ -18,7 +18,7 @@ wfm:WFM-0062 a wfm:Parameter ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
 
 wfm:WFM-0063 a wfm:Parameter ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
     skos:prefLabel "Short-abandon threshold"@en ;
-    skos:definition "The wait below which an abandoned contact is treated as a misdial or accidental disconnect, in seconds."@en ;
+    skos:definition "The wait at or below which an abandoned contact is treated as a misdial or accidental disconnect, in seconds."@en ;
     skos:scopeNote "Assumed to be no longer than the service threshold."@en .
 
 # ---- Offered contacts and their parts ------------------------------------

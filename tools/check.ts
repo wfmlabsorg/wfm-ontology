@@ -73,8 +73,9 @@ for (const v of variants) {
   const roll = refs(v, WFM + "rollUp"), counting = refs(v, WFM + "countingRule");
   const s = sides(m, v), structured = s.num.inc.length + s.num.exc.length + s.den.inc.length + s.den.exc.length > 0;
   if (s.formula.length > 1) fail(v, "has more than one formula");
+  if (s.formula.some(f => !f)) fail(v, "has a blank formula");
   if (structured && s.formula.length) fail(v, "has both a formula and a numerator or denominator; use one");
-  if (!structured && !s.formula.length) fail(v, "needs a numerator and denominator, or a formula");
+  if (!structured && !s.formula.some(f => f)) fail(v, "needs a numerator and denominator, or a formula");
   if (structured && roll.length !== 1) fail(v, "needs exactly one roll-up rule");
   if (roll.length > 1) fail(v, "has more than one roll-up rule");
   if (counting.length > 1) fail(v, "has more than one counting rule");

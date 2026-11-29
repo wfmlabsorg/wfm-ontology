@@ -76,5 +76,5 @@ export function sides(m: Model, v: string) {
   // Parameters the variant's result depends on. Stated on the variant, not derived: a total can be
   // independent of a threshold even though the parts it is made of are split by one.
   const params = new Set(g("dependsOn"));
-  return { num, den, numLeaves, denLeaves, params, formula: m.values(v, WFM + "formula") };
+  return { num, den, numLeaves, denLeaves, params, formula: m.values(v, WFM + "formula").map(f => f.trim()) };
 }

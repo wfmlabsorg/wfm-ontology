@@ -114,6 +114,10 @@ wfm:RatioOfSums a wfm:RollUpRule ;
     skos:prefLabel "Ratio of sums"@en ;
     skos:definition "Sum the numerator, sum the denominator, then divide. Never average the ratios."@en .
 
+wfm:RecomputeOverPeriods a wfm:RollUpRule ;
+    skos:prefLabel "Ratio of sums across groups, recomputed across periods"@en ;
+    skos:definition "Across sites or teams in one period, sum the numerator, sum the denominator, then divide. Across periods, do not sum the denominator: it is a level, not a flow, and must be worked out again for the longer period."@en .
+
 wfm:rollUp a rdf:Property ;
     rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:RollUpRule ; rdfs:label "roll-up rule"@en .
 
