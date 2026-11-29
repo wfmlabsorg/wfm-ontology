@@ -1,0 +1,64 @@
+@prefix wfm:  <https://wfmlabs.org/ontology/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Published definitions and the variant each corresponds to.
+# A published definition is evidence of how a source uses a term. It is not a ruling.
+
+# ---- WFM Labs wiki: WFM Glossary -----------------------------------------
+
+wfm:DEF-0001 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0050 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "AHT (Average Handle Time)" ;
+    wfm:quote "The mean duration of a customer interaction: talk time + hold time + after-call work." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0051 ;
+    skos:note "The parts match. The source says per interaction and does not say whether that means handled, answered or offered."@en .
+
+wfm:DEF-0002 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Occupancy" ;
+    wfm:quote "The percentage of available time agents spend handling contacts. Calculated as handle time divided by available time." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0036 ;
+    skos:note "Available time is not defined in the entry. It is read here as handling plus waiting, as the wiki's Occupancy page defines it."@en .
+
+wfm:DEF-0003 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0045 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Shrinkage" ;
+    wfm:quote "The percentage of paid time agents are not available for contact handling (breaks, training, absence, etc.)." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0046 .
+
+wfm:DEF-0004 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Service Level" ;
+    wfm:quote "The percentage of contacts answered within a target time threshold (e.g., 80% in 20 seconds)." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:candidate wfm:WFM-0065 , wfm:WFM-0066 ;
+    skos:note "The entry does not say whether the percentage is of offered or of answered contacts."@en .
+
+wfm:DEF-0005 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0068 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Abandonment Rate" ;
+    wfm:quote "The percentage of contacts where the customer disconnects before being answered by an agent." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0069 ;
+    skos:note "Contacts is read as offered contacts. Short abandons are not mentioned."@en .
+
+wfm:DEF-0006 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0077 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Adherence" ;
+    wfm:quote "A measure of whether an agent is performing the scheduled activity at the scheduled time. Expressed as a percentage of time in the correct state." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0078 ;
+    skos:note "The entry says percentage of time and does not name the base that time is a percentage of."@en .
+
+wfm:DEF-0007 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0079 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Conformance" ;
+    wfm:quote "A measure of whether an agent worked the total number of scheduled hours, regardless of timing." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0081 ;
+    skos:note "Total hours against total scheduled hours. The entry does not say whether the result is capped."@en .
+
+wfm:DEF-0008 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0075 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Attrition" ;
+    wfm:quote "The rate at which employees leave the organization (voluntary or involuntary)." ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-11-29"^^xsd:date ;
+    wfm:candidate wfm:WFM-0076 , wfm:WFM-0091 ;
+    skos:note "No denominator is given."@en .
