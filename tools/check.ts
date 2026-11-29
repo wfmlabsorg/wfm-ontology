@@ -135,6 +135,9 @@ for (const d of definitions) {
   if (exact.length > 1 || close.length > 1) fail(d, "matches more than one variant; use candidates if the source does not settle it");
   if (cand.length === 1) fail(d, "has one candidate; a lone candidate is a close match");
   if ((close.length || cand.length || un) && !values(d, SKOS + "note").some(n => n.trim())) fail(d, "needs a note saying what is unstated or different");
+  const arith = refs(d, WFM + "arithmeticOf");
+  if (arith.length && !un) fail(d, "arithmetic-of is only for an unmatched definition");
+  for (const t of arith) if (!variantsOf.has(t) || variantsOf.get(t) === me[0]) fail(d, `arithmetic-of ${short(t)} must be a variant of a different measure`);
   for (const t of [...exact, ...close, ...cand]) {
     if (!variantsOf.has(t)) fail(d, `maps to ${short(t)}, which is not a measure variant`);
     else if (variantsOf.get(t) !== me[0]) fail(d, `maps to ${short(t)}, which is a variant of a different measure`);

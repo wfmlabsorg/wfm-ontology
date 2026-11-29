@@ -79,6 +79,13 @@ wfm:WFM-0078 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     skos:scopeNote "The size of the time unit is not fixed by the source, which speaks both of intervals and of minutes. Counting by minute and counting by interval give different results."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance> .
 
+wfm:WFM-0097 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:variantOf wfm:WFM-0077 ;
+    skos:prefLabel "Schedule adherence: in-adherence time over in- and out-of-adherence time"@en ;
+    skos:definition "Time in adherence divided by time in adherence plus time out of adherence. Scheduled time is not the base, so time that is neither does not count."@en ;
+    wfm:formula "A divided by (A + N); A is time in adherence and N is time out of adherence" ;
+    dct:source <https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html> .
+
 wfm:WFM-0079 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     skos:prefLabel "Schedule conformance"@en ;
     skos:altLabel "Conformance"@en ;
@@ -97,6 +104,13 @@ wfm:WFM-0081 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     skos:definition "Total actual time divided by total scheduled time, capped at one. Extra time in one activity can make up for a shortfall in another."@en ;
     wfm:formula "min(1, sum over a of R(a) divided by sum over a of S(a)); S is scheduled time and R is actual time in the activity" ;
     dct:source <https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance> .
+
+wfm:WFM-0098 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:variantOf wfm:WFM-0079 ;
+    skos:prefLabel "Schedule conformance: total time, not capped"@en ;
+    skos:definition "Total actual working time divided by total scheduled time. It exceeds 100 percent when more time is worked than was scheduled."@en ;
+    wfm:formula "sum over a of R(a) divided by sum over a of S(a); S is scheduled time and R is actual time in the activity" ;
+    dct:source <https://help.genesys.cloud/206739/> .
 
 # ---- Forecast accuracy ----------------------------------------------------
 

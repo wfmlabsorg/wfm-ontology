@@ -30,7 +30,7 @@ The ontology does not pick one winning definition per term. It records the varia
 
 | Path | What |
 |---|---|
-| `ontology/` | The ontology, as Turtle files. `schema.ttl` holds the kinds of thing and relationships; `time.ttl` holds the time components; `measures.ttl` the measures built on them; `contacts.ttl` the contact counts with service level and abandonment; `workforce.ttl` attrition, adherence, conformance and forecast accuracy |
+| `ontology/` | The ontology, as Turtle files. `schema.ttl` holds the kinds of thing and relationships; `time.ttl` holds the time components; `measures.ttl` the measures built on them; `contacts.ttl` the contact counts with service level and abandonment; `workforce.ttl` attrition, adherence, conformance and forecast accuracy; `mappings.ttl` the published definitions and the variant each corresponds to |
 | `docs/` | Competency questions and design notes |
 | `harvest/` | Raw material gathered from public sources. Not the ontology |
 | `tools/` | Scripts, run with [bun](https://bun.sh) |
@@ -42,6 +42,10 @@ The ontology does not pick one winning definition per term. It records the varia
 ## Comparing two variants
 
 `bun tools/compare.ts WFM-0036 WFM-0037` says whether two variants are comparable and, if not, which time components or rules differ. `bun tools/compare.ts --measure WFM-0038` compares every pair of one measure's variants.
+
+## Seeing what sources say
+
+`bun tools/coverage.ts` lists, for each measure, the published definitions that match each variant exactly, closely or possibly, and those that match none. `bun tools/coverage.ts WFM-0035` shows one measure. A published definition is evidence of how a source uses a term. It is quoted briefly, with a link and the date it was read, and it is not a ruling.
 
 ## Licence
 

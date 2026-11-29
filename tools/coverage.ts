@@ -20,6 +20,9 @@ for (const me of m.ofType("Measure")) {
     }
   }
   const un = mine.filter(d => m.values(d, WFM + "unmatched").includes("true"));
-  if (un.length) console.log(`  matches no variant: ${un.map(who).join("; ")}`);
+  for (const d of un) {
+    const ar = m.refs(d, WFM + "arithmeticOf");
+    console.log(`  matches no variant: ${who(d)}${ar.length ? `, which computes ${ar.map(short).join(", ")} (${ar.map(x => m.label(x)).join(", ")})` : ""}`);
+  }
   console.log();
 }

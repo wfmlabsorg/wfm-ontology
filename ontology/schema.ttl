@@ -181,3 +181,8 @@ wfm:unmatched a rdf:Property ;
     rdfs:domain wfm:PublishedDefinition ; rdfs:range xsd:boolean ;
     rdfs:label "unmatched"@en ;
     rdfs:comment "True when the source defines a computation that no recorded variant has. A note must say what it is."@en .
+
+wfm:arithmeticOf a rdf:Property ;
+    rdfs:domain wfm:PublishedDefinition ; rdfs:range wfm:MeasureVariant ;
+    rdfs:label "arithmetic of"@en ;
+    rdfs:comment "The source names one measure but its computation is a variant of a different measure. Used only on an unmatched definition."@en .
