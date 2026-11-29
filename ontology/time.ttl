@@ -1,0 +1,216 @@
+@prefix wfm:  <https://wfmlabs.org/ontology/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# Time components: the partition of an agent's paid time.
+# Source: the Agent Time Accounting Model, Shrinkage, and Agent State Taxonomy and Activity Codes
+# pages of the WFM Labs wiki. All terms are draft.
+
+wfm:time a skos:ConceptScheme ;
+    skos:prefLabel "Time components"@en ;
+    skos:definition "The partition of an agent's paid time into nested components, so that every paid minute is counted once."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> ;
+    skos:hasTopConcept wfm:WFM-0001 .
+
+# ---- Tier 1 ---------------------------------------------------------------
+
+wfm:WFM-0001 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ; wfm:tier 1 ;
+    skos:prefLabel "Paid time"@en ;
+    skos:altLabel "Paid hours"@en , "Payroll hours"@en ;
+    skos:definition "The hours the employer pays for in a period, including paid absence."@en .
+
+wfm:WFM-0002 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0001 ;
+    skos:prefLabel "Off-schedule paid time"@en ;
+    skos:definition "Paid time that is not on the roster as working time."@en .
+
+wfm:WFM-0003 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0002 ; wfm:planningClass wfm:Planned ;
+    skos:prefLabel "Paid leave"@en ;
+    skos:altLabel "Paid time off"@en , "PTO"@en , "Annual leave"@en , "Vacation"@en ;
+    skos:definition "Paid absence booked in advance, such as vacation and personal days."@en .
+
+wfm:WFM-0004 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0002 ; wfm:planningClass wfm:Planned ;
+    skos:prefLabel "Paid public holiday"@en ;
+    skos:altLabel "Bank holiday"@en , "Statutory holiday"@en ;
+    skos:definition "A public holiday the agent is paid for and not rostered to work."@en .
+
+wfm:WFM-0005 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0002 ; wfm:planningClass wfm:Unplanned ;
+    skos:prefLabel "Off-schedule paid sick absence"@en ;
+    skos:definition "Paid sick absence on a day for which no shift remains on the roster."@en .
+
+wfm:WFM-0006 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0002 ; wfm:planningClass wfm:Planned ;
+    skos:prefLabel "Off-roster paid training"@en ;
+    skos:definition "Paid training days that are not on the roster."@en .
+
+# ---- Tier 2 ---------------------------------------------------------------
+
+wfm:WFM-0007 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ; wfm:tier 2 ;
+    wfm:partOf wfm:WFM-0001 ;
+    skos:prefLabel "Scheduled time"@en ;
+    skos:altLabel "Scheduled hours"@en , "Rostered time"@en , "Rostered hours"@en ;
+    skos:definition "The hours the agent is rostered to work, across all scheduled activities."@en .
+
+wfm:WFM-0008 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0007 ;
+    skos:prefLabel "Scheduled-not-logged time"@en ;
+    skos:definition "Scheduled time during which the agent was not signed in to a work platform."@en .
+
+wfm:WFM-0009 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0008 ; wfm:planningClass wfm:Unplanned ;
+    skos:prefLabel "Absence against a scheduled shift"@en ;
+    skos:altLabel "Absenteeism"@en , "Unplanned absence"@en , "No-show"@en ;
+    skos:definition "A whole scheduled shift, or the remainder of one, that the agent did not work."@en .
+
+wfm:WFM-0010 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0008 ; wfm:planningClass wfm:Unplanned ;
+    skos:prefLabel "Late start"@en ;
+    skos:altLabel "Tardiness"@en , "Lateness"@en ;
+    skos:definition "Scheduled time between the start of a shift and the agent signing in."@en .
+
+wfm:WFM-0011 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0008 ; wfm:planningClass wfm:Unplanned ;
+    skos:prefLabel "Early finish"@en ;
+    skos:altLabel "Early departure"@en ;
+    skos:definition "Scheduled time between the agent signing out and the end of the shift."@en .
+
+# ---- Tier 3 ---------------------------------------------------------------
+
+wfm:WFM-0012 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ; wfm:tier 3 ;
+    wfm:partOf wfm:WFM-0007 ;
+    skos:prefLabel "Logged-in time"@en ;
+    skos:altLabel "Login time"@en , "Signed-in time"@en , "Staffed time"@en ;
+    skos:definition "The hours the agent was signed in to a work platform."@en .
+
+wfm:WFM-0013 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0012 ; wfm:planningClass wfm:Unplanned ;
+    skos:prefLabel "Unaccounted state time"@en ;
+    skos:altLabel "Residual"@en ;
+    skos:definition "Logged-in time that carries no state, or a state that is not in the activity-code dictionary."@en ;
+    skos:scopeNote "Published as its own figure, never absorbed into a neighbouring component."@en .
+
+# ---- Tier 4 ---------------------------------------------------------------
+
+wfm:WFM-0014 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ; wfm:tier 4 ;
+    wfm:partOf wfm:WFM-0012 ;
+    skos:prefLabel "State time"@en ;
+    skos:altLabel "State time by code"@en ;
+    skos:definition "Logged-in time that carries a recognised activity code."@en .
+
+wfm:WFM-0015 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0014 ;
+    skos:prefLabel "Non-productive state time"@en ;
+    skos:altLabel "Auxiliary time"@en , "Aux time"@en , "Not-ready time"@en ;
+    skos:definition "State time in activity codes that are not available and not in-work."@en .
+
+wfm:WFM-0016 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0015 ; wfm:planningClass wfm:Planned ;
+    skos:prefLabel "Break"@en ;
+    skos:altLabel "Rest break"@en ;
+    skos:definition "A scheduled short rest period within a shift."@en .
+
+wfm:WFM-0017 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0015 ; wfm:planningClass wfm:Planned ;
+    skos:prefLabel "Meal"@en ;
+    skos:altLabel "Lunch"@en , "Meal break"@en ;
+    skos:definition "A scheduled meal period within a shift, where it is paid."@en ;
+    skos:scopeNote "An unpaid meal period is not paid time and is outside this scheme."@en .
+
+wfm:WFM-0018 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0015 ; wfm:planningClass wfm:Planned ;
+    skos:prefLabel "Training"@en ;
+    skos:definition "Scheduled learning time within a rostered shift."@en .
+
+wfm:WFM-0019 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0015 ; wfm:planningClass wfm:Planned ;
+    skos:prefLabel "Coaching"@en ;
+    skos:altLabel "One-to-one"@en ;
+    skos:definition "Scheduled feedback and development time between an agent and a supervisor or coach."@en .
+
+wfm:WFM-0020 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0015 ; wfm:planningClass wfm:Planned ;
+    skos:prefLabel "Meeting"@en ;
+    skos:altLabel "Team meeting"@en , "Huddle"@en ;
+    skos:definition "Scheduled group time, such as a team meeting or huddle."@en .
+
+wfm:WFM-0021 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0015 ; wfm:planningClass wfm:Planned ;
+    skos:prefLabel "Scheduled system downtime"@en ;
+    skos:definition "Time agents cannot work because of planned maintenance."@en .
+
+wfm:WFM-0022 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0015 ; wfm:planningClass wfm:Unplanned ;
+    skos:prefLabel "Unscheduled system outage"@en ;
+    skos:altLabel "System issues"@en ;
+    skos:definition "Time agents cannot work because of an outage, slow systems or sign-in problems that were not planned."@en .
+
+wfm:WFM-0023 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0015 ; wfm:planningClass wfm:Unplanned ;
+    skos:prefLabel "Break overrun"@en ;
+    skos:altLabel "Extended break"@en ;
+    skos:definition "Time in a break or meal state beyond the scheduled duration."@en .
+
+wfm:WFM-0024 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0015 ; wfm:planningClass wfm:Unplanned ;
+    skos:prefLabel "Unscheduled auxiliary time"@en ;
+    skos:altLabel "Unproductive aux time"@en , "Personal time"@en ;
+    skos:definition "Time in a non-productive state that matches no scheduled activity."@en .
+
+# ---- Tier 5 ---------------------------------------------------------------
+
+wfm:WFM-0025 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ; wfm:tier 5 ;
+    wfm:partOf wfm:WFM-0014 ;
+    skos:prefLabel "Productive time"@en ;
+    skos:definition "State time in which the agent is either waiting for work or working: available-idle time plus in-work time."@en ;
+    skos:scopeNote "Some sources call this available time. Others use available time for the waiting part only. The phrase is ambiguous and is not recorded as a label here."@en .
+
+wfm:WFM-0026 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0025 ;
+    skos:prefLabel "Available-idle time"@en ;
+    skos:altLabel "Idle time"@en , "Ready time"@en , "Wait time"@en ;
+    skos:definition "Productive time in which the agent is ready and has no contact, session or item in hand."@en .
+
+# ---- Tier 6 ---------------------------------------------------------------
+
+wfm:WFM-0027 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ; wfm:tier 6 ;
+    wfm:partOf wfm:WFM-0025 ;
+    skos:prefLabel "In-work time"@en ;
+    skos:altLabel "Handling time"@en ;
+    skos:definition "Time attributable to a unit of work on any channel."@en .
+
+wfm:WFM-0028 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0027 ;
+    skos:prefLabel "Voice in-work time"@en ;
+    skos:definition "In-work time on voice contacts: talk time, hold time and after-contact work."@en .
+
+wfm:WFM-0029 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0028 ;
+    skos:prefLabel "Talk time"@en ;
+    skos:altLabel "Conversation time"@en ;
+    skos:definition "Time the agent and the customer are connected and not on hold."@en .
+
+wfm:WFM-0030 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0028 ;
+    skos:prefLabel "Hold time"@en ;
+    skos:definition "Time the customer is on hold during a contact while the agent researches or consults."@en .
+
+wfm:WFM-0031 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0028 ;
+    skos:prefLabel "After-contact work"@en ;
+    skos:altLabel "After-call work"@en , "ACW"@en , "Wrap-up"@en , "Wrap time"@en , "Post-call work"@en ;
+    skos:definition "Work the agent completes immediately after a contact ends, before becoming available again."@en .
+
+wfm:WFM-0032 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0027 ;
+    skos:prefLabel "Chat in-work time"@en ;
+    skos:altLabel "Chat focus time"@en ;
+    skos:definition "In-work time on chat sessions, measured as the time the agent's attention is on a session."@en .
+
+wfm:WFM-0033 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0027 ;
+    skos:prefLabel "Asynchronous in-work time"@en ;
+    skos:altLabel "Touch time"@en ;
+    skos:definition "In-work time on items that are not live conversations, such as email and cases, counted while the agent is working the item."@en .
