@@ -7,38 +7,26 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Occupancy",
-    "quote": "This metric provides the percentage of time that agents were active on contacts. [...] Calculate percentage: (contact time / contact time + idle time)).",
     "numerator": "Total contact time (time agents were active on contacts)",
     "denominator": "Contact time plus idle time",
     "answers": {
       "hold_in_numerator": {
-        "answer": "not stated",
-        "evidence": "The Occupancy entry says only 'contact time'. The separate 'Agent contact time' entry reads 'including Customer Hold Time and After Contact Work Time', but the Occupancy entry does not say it uses that metric.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "acw_in_numerator": {
-        "answer": "not stated",
-        "evidence": "Same as hold: only inferable from the separate 'Agent contact time' entry.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "denominator_type": {
-        "answer": "handle plus idle",
-        "evidence": "(contact time / contact time + idle time))",
-        "evidence_is_verbatim": true
+        "answer": "handle plus idle"
       },
       "breaks_aux_in_denominator": {
-        "answer": "no (by construction)",
-        "evidence": "Denominator is contact time + idle time only; 'Agent idle time' is measured 'After the agent sets their status in the CCP to Available'.",
-        "evidence_is_verbatim": false
+        "answer": "no (by construction)"
       },
       "concurrency": {
-        "answer": "not weighted",
-        "evidence": "Occupancy doesn't account for concurrency. That is, an agent is considered 100% occupied for a given interval if they are handling at least one contact for that entire duration.",
-        "evidence_is_verbatim": true
+        "answer": "not weighted"
       }
     },
-    "confidence": "high",
-    "notes": "Unbalanced parentheses are as printed on the page. Page also states 'This metric uses AVG statistic for aggregation.' Category: 'Agent activity-driven metric'. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Amazon Connect (AWS)",
@@ -48,48 +36,32 @@
     "accessed": "2026-11-29",
     "term": "aht",
     "source_term": "Average handle time",
-    "quote": "It includes talk time, hold time, After Contact Work (ACW) time, and agent pause duration (which applies only to tasks). [...] Return final_result = sum of all the result values / total number of all contact records (excluding skipped records).",
     "numerator": "Sum over contact records of agent interaction + customer hold + after contact work + agent pause durations",
     "denominator": "Number of contact records with at least one of those durations present (records with all four null are skipped)",
     "answers": {
       "talk_included": {
-        "answer": "yes",
-        "evidence": "It includes talk time, hold time, After Contact Work (ACW) time, and agent pause duration",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "hold_included": {
-        "answer": "yes",
-        "evidence": "same sentence",
-        "evidence_is_verbatim": false
+        "answer": "yes"
       },
       "acw_included": {
-        "answer": "yes",
-        "evidence": "same sentence",
-        "evidence_is_verbatim": false
+        "answer": "yes"
       },
       "divided_by": {
-        "answer": "contact records that have agent time (roughly handled)",
-        "evidence": "total number of all contact records (excluding skipped records)",
-        "evidence_is_verbatim": true
+        "answer": "contact records that have agent time (roughly handled)"
       },
       "transfer_rule": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "chat_email_rule": {
-        "answer": "partly",
-        "evidence": "agent pause duration (which applies only to tasks). It applies to both inbound and outbound calls.",
-        "evidence_is_verbatim": true
+        "answer": "partly"
       },
       "interval_crediting": {
-        "answer": "completion (disconnect) for the related count",
-        "evidence": "Under 'Contacts handled': 'This metric gets incremented when a contact disconnects.' The AHT entry itself is a 'Contact record-driven metric' and gives no explicit interval rule.",
-        "evidence_is_verbatim": false
+        "answer": "completion (disconnect) for the related count"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Amazon Connect (AWS)",
@@ -99,28 +71,20 @@
     "accessed": "2026-11-29",
     "term": "service_level",
     "source_term": "Service level X",
-    "quote": "This metric provides the percentage of contacts removed from the queue between 0 and X after being added to it. [...] (Contacts removed from queue in X seconds / Contacts queued) * 100",
     "numerator": "Contacts removed from queue within X seconds, where removal = agent answers, customer abandons, or customer requests a callback",
     "denominator": "Contacts queued",
     "answers": {
       "denominator": {
-        "answer": "offered (contacts queued)",
-        "evidence": "(Contacts removed from queue in X seconds / Contacts queued) * 100",
-        "evidence_is_verbatim": true
+        "answer": "offered (contacts queued)"
       },
       "abandons_within_threshold": {
-        "answer": "counted as met",
-        "evidence": "A contact is removed from a queue when the following occurs: an agent answers the contact, the customer abandons the contact, or the customer requests a call back.",
-        "evidence_is_verbatim": true
+        "answer": "counted as met"
       },
       "short_abandon_threshold": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Abandons inside the threshold raise service level here; this is the opposite of the Call Centre Helper 'correct method'. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Amazon Connect (AWS)",
@@ -130,23 +94,17 @@
     "accessed": "2026-11-29",
     "term": "abandonment_rate",
     "source_term": "Abandonment rate",
-    "quote": "An abandoned contact refers to a contact that was disconnected by the customer while in queue. [...] Contacts queued for callback are not counted as abandoned. [...] (Contacts abandoned / Contacts queues ) * 100.0",
     "numerator": "Contacts abandoned (disconnected by the customer while in queue; callbacks excluded)",
     "denominator": "Contacts queued",
     "answers": {
       "denominator": {
-        "answer": "contacts queued",
-        "evidence": "(Contacts abandoned / Contacts queues ) * 100.0",
-        "evidence_is_verbatim": true
+        "answer": "contacts queued"
       },
       "short_abandons_excluded": {
-        "answer": "not stated",
-        "evidence": "No short-abandon rule in the entry.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "'Contacts queues' is the page's own spelling. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Amazon Connect (AWS)",
@@ -156,28 +114,20 @@
     "accessed": "2026-11-29",
     "term": "schedule_adherence",
     "source_term": "Adherence",
-    "quote": "Adherence is calculated as Adherent time divided by the sum of Adherent time and Non-adherent time. Scheduled time is not used in this calculation.",
     "numerator": "Adherent time",
     "denominator": "Adherent time + Non-adherent time",
     "answers": {
       "minutes_or_interval": {
-        "answer": "time in state",
-        "evidence": "Adherent time divided by the sum of Adherent time and Non-adherent time",
-        "evidence_is_verbatim": true
+        "answer": "time in state"
       },
       "denominator": {
-        "answer": "adherent + non-adherent time, explicitly not scheduled time",
-        "evidence": "Scheduled time is not used in this calculation.",
-        "evidence_is_verbatim": true
+        "answer": "adherent + non-adherent time, explicitly not scheduled time"
       },
       "exceptions_excluded": {
-        "answer": "not stated",
-        "evidence": "Page says only: 'When adherence thresholds are configured, time that an agent is adherent outside their scheduled shift counts toward Adherent time.'",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Page: 'Adherent time plus Non-adherent time can be greater than Scheduled time.' Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Amazon Connect (AWS)",
@@ -187,18 +137,14 @@
     "accessed": "2026-11-29",
     "term": "acw_wrap",
     "source_term": "After contact work time",
-    "quote": "This metric measures the total time that an agent spent doing ACW for a contact. In some businesses, also known as Call Wrap Up time.",
     "numerator": "",
     "denominator": "",
     "answers": {
       "acw_same_as_wrap": {
-        "answer": "yes",
-        "evidence": "In some businesses, also known as Call Wrap Up time.",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       }
     },
-    "confidence": "medium",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Genesys Cloud Resource Center",
@@ -208,48 +154,32 @@
     "accessed": "2026-11-29",
     "term": "aht",
     "source_term": "Average handle time (AHT)",
-    "quote": "Calculated by: (cumulative talk time + cumulative hold time + cumulative after-call work + cumulative dialing time + cumulative contacting time) / Number of interactions handled",
     "numerator": "Cumulative talk + hold + after-call work + dialing + contacting time",
     "denominator": "Number of interactions handled",
     "answers": {
       "talk_included": {
-        "answer": "yes",
-        "evidence": "This calculation includes talk time, hold time, and after-call work.",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "hold_included": {
-        "answer": "yes",
-        "evidence": "same",
-        "evidence_is_verbatim": false
+        "answer": "yes"
       },
       "acw_included": {
-        "answer": "yes",
-        "evidence": "same",
-        "evidence_is_verbatim": false
+        "answer": "yes"
       },
       "divided_by": {
-        "answer": "handled",
-        "evidence": "/ Number of interactions handled",
-        "evidence_is_verbatim": true
+        "answer": "handled"
       },
       "transfer_rule": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "chat_email_rule": {
-        "answer": "not stated",
-        "evidence": "Only an outbound rule: 'For outbound calls it also includes dialing and contacting time.'",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "interval_crediting": {
-        "answer": "completion (ACW end)",
-        "evidence": "metrics are assigned a single timestamp and reported in the interval into which this timestamp falls. [...] handle time will use the timestamp of after call work completion.",
-        "evidence_is_verbatim": true
+        "answer": "completion (ACW end)"
       }
     },
-    "confidence": "high",
-    "notes": "Page read from the server-rendered payload embedded in the HTML (the visible body is client-rendered). Same text appears on the 'Workforce management metric definitions' page. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Genesys Cloud Resource Center",
@@ -259,23 +189,17 @@
     "accessed": "2026-11-29",
     "term": "abandonment_rate",
     "source_term": "Abandon %",
-    "quote": "The percentage of offered interactions in which the customer disconnected before connecting with an agent. [...] Calculated by: (Abandoned Count / Offered Count) * 100",
     "numerator": "Abandoned count",
     "denominator": "Offered count",
     "answers": {
       "denominator": {
-        "answer": "offered",
-        "evidence": "(Abandoned Count / Offered Count) * 100",
-        "evidence_is_verbatim": true
+        "answer": "offered"
       },
       "short_abandons_excluded": {
-        "answer": "not stated",
-        "evidence": "The Abandon % entry has no short-abandon rule; short abandons are discussed only under Service level %.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Genesys Cloud Resource Center",
@@ -285,33 +209,23 @@
     "accessed": "2026-11-29",
     "term": "service_level",
     "source_term": "Service level %",
-    "quote": "Service Level = (tAnswered - nOverSla) [÷] (tAnswered + Eligible Abandons + Eligible Flowouts)",
     "numerator": "Answered conversations minus those answered over the target",
     "denominator": "Answered + eligible abandons + eligible flowouts; which abandons/flowouts are eligible is an admin setting",
     "answers": {
       "denominator": {
-        "answer": "configurable: answered, plus abandons and flowouts by option",
-        "evidence": "Denominator: Represents the interaction volume you choose to hold your contact center accountable for. By default, it includes all answered conversations. You can configure admin options to include or exclude non-answered outcomes such as abandons and flowouts.",
-        "evidence_is_verbatim": true
+        "answer": "configurable: answered, plus abandons and flowouts by option"
       },
       "abandons_within_threshold": {
-        "answer": "counted as misses when included",
-        "evidence": "Enabled (Default): Abandoned conversations are added to the denominator. Because they were not answered within the target time, they count against your service level.",
-        "evidence_is_verbatim": true
+        "answer": "counted as misses when included"
       },
       "short_abandon_threshold": {
-        "answer": "yes, configurable; removed when option disabled",
-        "evidence": "Disabled: Short abandons are subtracted from total abandons (tAbandon − tShortAbandon).",
-        "evidence_is_verbatim": true
+        "answer": "yes, configurable; removed when option disabled"
       },
       "interval_crediting": {
-        "answer": "not stated on this page",
-        "evidence": "See the Workforce management metric definitions entry.",
-        "evidence_is_verbatim": false
+        "answer": "not stated on this page"
       }
     },
-    "confidence": "high",
-    "notes": "[÷] marks a fraction bar: the page draws numerator over denominator. The page is internally inconsistent on the default: 'By default, it includes all answered conversations' versus 'Include abandons ... Enabled (Default)'. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Genesys Cloud Resource Center",
@@ -321,18 +235,14 @@
     "accessed": "2026-11-29",
     "term": "acw_wrap",
     "source_term": "After-call work (ACW)",
-    "quote": "After-call work is the work that an agent performs immediately following an interaction. [...] If an agent must complete work before the agent can handle the next contact, then ACW is factored into the average handle time.",
     "numerator": "",
     "denominator": "",
     "answers": {
       "acw_same_as_wrap": {
-        "answer": "not stated",
-        "evidence": "The page lists 'Wrap-Up' separately as 'The number of wrap-ups added.' (a count of wrap-up codes), and never equates the two.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "medium",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Genesys Cloud Resource Center",
@@ -342,38 +252,26 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Occupancy",
-    "quote": "Actual calculation is the total time in Interacting routing status / total actual on-queue time (Interacting + Communicating + Idle routing status time) in interval.",
     "numerator": "Total time in Interacting routing status",
     "denominator": "Total actual on-queue time = Interacting + Communicating + Idle routing status time, per interval",
     "answers": {
       "hold_in_numerator": {
-        "answer": "not stated",
-        "evidence": "Only 'Interacting routing status' is named.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "acw_in_numerator": {
-        "answer": "not stated",
-        "evidence": "Only 'Interacting routing status' is named.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "denominator_type": {
-        "answer": "on-queue time (interacting + communicating + idle)",
-        "evidence": "total actual on-queue time (Interacting + Communicating + Idle routing status time)",
-        "evidence_is_verbatim": true
+        "answer": "on-queue time (interacting + communicating + idle)"
       },
       "breaks_aux_in_denominator": {
-        "answer": "no (by construction)",
-        "evidence": "Denominator is on-queue routing statuses only.",
-        "evidence_is_verbatim": false
+        "answer": "no (by construction)"
       },
       "planned_variant": {
-        "answer": "yes",
-        "evidence": "Predicted calculation is the total time predicted to be in Interacting routing status / total scheduled on-queue time in interval.",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       }
     },
-    "confidence": "high",
-    "notes": "Two variants on one page: the predicted version divides by scheduled on-queue time, the actual by actual on-queue time. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Genesys Cloud Resource Center",
@@ -383,38 +281,26 @@
     "accessed": "2026-11-29",
     "term": "service_level",
     "source_term": "Service level",
-    "quote": "Disabled: Short abandons are subtracted from total abandons (tAbandon − tShortAbandon). [...] Service Level = (tAnswered - nOverSla) [÷] (tAnswered + tAbandon − tShortAbandon)",
     "numerator": "Answered minus answered over target",
-    "denominator": "Answered + abandons − short abandons (with 'include short abandons' disabled)",
+    "denominator": "Answered + abandons − short abandons with the option to include short abandons turned off",
     "answers": {
       "denominator": {
-        "answer": "answered plus abandons less short abandons (option-dependent)",
-        "evidence": "Service Level = (tAnswered - nOverSla) [÷] (tAnswered + tAbandon − tShortAbandon)",
-        "evidence_is_verbatim": true
+        "answer": "answered plus abandons less short abandons (option-dependent)"
       },
       "abandons_within_threshold": {
-        "answer": "counted as misses",
-        "evidence": "Enabled (Default): Short abandons remain included as regular abandons (tAbandon). They count against your service level",
-        "evidence_is_verbatim": true
+        "answer": "counted as misses"
       },
       "short_abandon_threshold": {
-        "answer": "yes",
-        "evidence": "Short abandons are conversations that disconnect within your organization's configured short abandon threshold (for example, within 5 seconds).",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "interval_crediting": {
-        "answer": "answer/outcome time, not arrival",
-        "evidence": "Service level is reported based on when the conversation was answered or reached an outcome, not when it entered the queue.",
-        "evidence_is_verbatim": true
+        "answer": "answer/outcome time, not arrival"
       },
       "aggregation": {
-        "answer": "ratio of sums",
-        "evidence": "Service level is always calculated using the ratio of sums, not by averaging percentage values across intervals",
-        "evidence_is_verbatim": true
+        "answer": "ratio of sums"
       }
     },
-    "confidence": "high",
-    "notes": "[÷] marks a fraction bar drawn on the page. An abandon inside the target is never a 'met' contact: the numerator only contains answered conversations. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Genesys Cloud Resource Center",
@@ -424,38 +310,26 @@
     "accessed": "2026-11-29",
     "term": "schedule_adherence",
     "source_term": "Adherence",
-    "quote": "adherence = (1 - (adherenceExceptionDurationSeconds / adherenceScheduleSeconds)) * 100",
     "numerator": "Scheduled adherence seconds minus adherence exception duration seconds",
     "denominator": "Scheduled (adherence) seconds",
     "answers": {
       "minutes_or_interval": {
-        "answer": "time (seconds) out of adherence",
-        "evidence": "Exception Duration (Adherence) = adherenceExceptionDurationSeconds",
-        "evidence_is_verbatim": true
+        "answer": "time (seconds) out of adherence"
       },
       "denominator": {
-        "answer": "scheduled time",
-        "evidence": "Scheduled (Adherence) = adherenceScheduleSeconds",
-        "evidence_is_verbatim": true
+        "answer": "scheduled time"
       },
       "exceptions_excluded": {
-        "answer": "ignored activities are neutral",
-        "evidence": "If you configure scheduled activity categories as ignored for adherence calculations, those activities will not have a positive or negative impact on adherence.",
-        "evidence_is_verbatim": true
+        "answer": "ignored activities are neutral"
       },
       "floor": {
-        "answer": "yes, 0",
-        "evidence": "if adherence > 0 return adherence, else 0",
-        "evidence_is_verbatim": true
+        "answer": "yes, 0"
       },
       "outside_shift": {
-        "answer": "optional",
-        "evidence": "If actual on queue presence detected outside of scheduled time has been configured to count against adherence, then the length of that time is additionally counted in both the numerator and denominator.",
-        "evidence_is_verbatim": true
+        "answer": "optional"
       }
     },
-    "confidence": "high",
-    "notes": "In Genesys 'exception' means out-of-adherence time, not an approved excuse. The page's worked example prints '1 – 10/60 = 1 – .167 = 82.4% adherence'; the arithmetic gives 83.3%. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Genesys Cloud Resource Center",
@@ -465,28 +339,20 @@
     "accessed": "2026-11-29",
     "term": "schedule_conformance",
     "source_term": "Conformance",
-    "quote": "Conformance is the measure of time worked compared to the scheduled working time. [...] return (conformanceActualSeconds / conformanceScheduleSeconds * 100)",
     "numerator": "Work time on queue (conformanceActualSeconds)",
     "denominator": "Scheduled on-queue time (conformanceScheduleSeconds)",
     "answers": {
       "total_actual_over_total_scheduled": {
-        "answer": "yes, on-queue only",
-        "evidence": "Scheduled On Queue = conformanceScheduleSeconds [...] Work Time On Queue = conformanceActualSeconds",
-        "evidence_is_verbatim": true
+        "answer": "yes, on-queue only"
       },
       "capped": {
-        "answer": "no",
-        "evidence": "if conformanceScheduleSeconds = 0 return Infinity",
-        "evidence_is_verbatim": true
+        "answer": "no"
       },
       "by_activity": {
-        "answer": "on-queue activity only",
-        "evidence": "Conformance is the measure of time worked compared to the scheduled working time.",
-        "evidence_is_verbatim": true
+        "answer": "on-queue activity only"
       }
     },
-    "confidence": "high",
-    "notes": "The sibling page 'Historical adherence overview' (https://help.genesys.cloud/138072/) states: 'Conformance can be greater than 100% when the time spent in queue-related activity is greater than the scheduled on queue time for the same period.' Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "NICE CXone help",
@@ -496,38 +362,26 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Occupancy (OCC)",
-    "quote": "The percentage of total wait and handle time agents spent handling contacts. [...] [Handle Time] / ([Handle Time] + [Available Time] )",
     "numerator": "Handle time",
     "denominator": "Handle time + available time",
     "answers": {
       "hold_in_numerator": {
-        "answer": "yes",
-        "evidence": "Handle Time (HT): [Active Talk Time] + [Hold Time] + [Conference Time] + [ACW Time]",
-        "evidence_is_verbatim": false
+        "answer": "yes"
       },
       "acw_in_numerator": {
-        "answer": "yes",
-        "evidence": "same Handle Time (HT) formula",
-        "evidence_is_verbatim": false
+        "answer": "yes"
       },
       "denominator_type": {
-        "answer": "handle plus available",
-        "evidence": "[Handle Time] / ([Handle Time] + [Available Time] )",
-        "evidence_is_verbatim": true
+        "answer": "handle plus available"
       },
       "breaks_aux_in_denominator": {
-        "answer": "no (by construction)",
-        "evidence": "Denominator is handle + available only.",
-        "evidence_is_verbatim": false
+        "answer": "no (by construction)"
       },
       "interval_crediting": {
-        "answer": "contact start or true to interval",
-        "evidence": "Paradigm: Contact start, true to interval",
-        "evidence_is_verbatim": false
+        "answer": "contact start or true to interval"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "NICE CXone help",
@@ -537,33 +391,23 @@
     "accessed": "2026-11-29",
     "term": "service_level",
     "source_term": "Service Level",
-    "quote": "The percentage of total contacts that the system offered to an agent within the defined service level threshold while taking abandonment impact into account. [...] [In SLA] / ([In SLA] + [Out SLA])",
     "numerator": "In SLA contacts",
     "denominator": "In SLA + Out SLA contacts",
     "answers": {
       "denominator": {
-        "answer": "in SLA plus out SLA (abandons enter per skill setting)",
-        "evidence": "[In SLA] / ([In SLA] + [Out SLA])",
-        "evidence_is_verbatim": true
+        "answer": "in SLA plus out SLA (abandons enter per skill setting)"
       },
       "abandons_within_threshold": {
-        "answer": "configurable",
-        "evidence": "You can configure the service level and abandonment impacts when you configure a skill.",
-        "evidence_is_verbatim": true
+        "answer": "configurable"
       },
       "short_abandon_threshold": {
-        "answer": "yes (see Suite Metrics entry)",
-        "evidence": "Short Abandons (SABN): The number of contacts that spent time in the agent queue and hung up before the time specified in the short abandon interval.",
-        "evidence_is_verbatim": false
+        "answer": "yes (see Suite Metrics entry)"
       },
       "interval_crediting": {
-        "answer": "contact start or true to interval",
-        "evidence": "Paradigm: Contact start, true to interval",
-        "evidence_is_verbatim": false
+        "answer": "contact start or true to interval"
       }
     },
-    "confidence": "high",
-    "notes": "Same page also defines 'Percent In SLA (%INSLA)' as [In SLA] / [Queued]: a second service-level-like ratio with a different denominator (recorded separately). Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "NICE CXone help",
@@ -573,28 +417,20 @@
     "accessed": "2026-11-29",
     "term": "service_level",
     "source_term": "Percent In SLA (%INSLA)",
-    "quote": "The percentage of total contacts that agents handled within the defined service level agreement threshold. [...] [In SLA] / [Queued]",
     "numerator": "In SLA contacts",
     "denominator": "Queued contacts",
     "answers": {
       "denominator": {
-        "answer": "queued (offered)",
-        "evidence": "[In SLA] / [Queued]",
-        "evidence_is_verbatim": true
+        "answer": "queued (offered)"
       },
       "abandons_within_threshold": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "short_abandon_threshold": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Disagrees with 'Service Level' on the same page, which divides by [In SLA] + [Out SLA]. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "NICE CXone help",
@@ -604,48 +440,32 @@
     "accessed": "2026-11-29",
     "term": "aht",
     "source_term": "Avg Handle Time (AHT)",
-    "quote": "The average amount of time an agent spent handling a contact. [...] [Handle Time] / [Handled]",
     "numerator": "Handle time = active talk + hold + conference + ACW time",
     "denominator": "Handled contacts",
     "answers": {
       "talk_included": {
-        "answer": "yes",
-        "evidence": "[Active Talk Time] + [Hold Time] + [Conference Time] + [ACW Time]",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "hold_included": {
-        "answer": "yes",
-        "evidence": "same",
-        "evidence_is_verbatim": false
+        "answer": "yes"
       },
       "acw_included": {
-        "answer": "yes",
-        "evidence": "same",
-        "evidence_is_verbatim": false
+        "answer": "yes"
       },
       "divided_by": {
-        "answer": "handled",
-        "evidence": "[Handle Time] / [Handled]",
-        "evidence_is_verbatim": true
+        "answer": "handled"
       },
       "transfer_rule": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "chat_email_rule": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "interval_crediting": {
-        "answer": "contact start or true to interval",
-        "evidence": "Paradigm: Contact start, true to interval",
-        "evidence_is_verbatim": false
+        "answer": "contact start or true to interval"
       }
     },
-    "confidence": "high",
-    "notes": "Handle Time (HT) formula is its own entry on the same page. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "NICE CXone help",
@@ -655,23 +475,17 @@
     "accessed": "2026-11-29",
     "term": "abandonment_rate",
     "source_term": "Percent Abandons (%ABN)",
-    "quote": "The percentage of total contacts queued that abandoned prior to reaching an agent. [...] [Abandons] / [Queued]",
     "numerator": "Abandons",
     "denominator": "Queued contacts",
     "answers": {
       "denominator": {
-        "answer": "queued",
-        "evidence": "[Abandons] / [Queued]",
-        "evidence_is_verbatim": true
+        "answer": "queued"
       },
       "short_abandons_excluded": {
-        "answer": "not stated",
-        "evidence": "Not stated in this entry.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "NICE CXone help",
@@ -681,23 +495,17 @@
     "accessed": "2026-11-29",
     "term": "abandonment_rate",
     "source_term": "% Abandoned",
-    "quote": "It is calculated by dividing the total number of abandoned contacts (short and long) by the total number of unique contacts received, then multiplying by 100.",
     "numerator": "Abandoned contacts, short and long",
     "denominator": "Unique contacts received",
     "answers": {
       "denominator": {
-        "answer": "contacts received",
-        "evidence": "by the total number of unique contacts received",
-        "evidence_is_verbatim": true
+        "answer": "contacts received"
       },
       "short_abandons_excluded": {
-        "answer": "no, included in numerator",
-        "evidence": "abandoned contacts (short and long)",
-        "evidence_is_verbatim": true
+        "answer": "no, included in numerator"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "NICE CXone help",
@@ -707,28 +515,20 @@
     "accessed": "2026-11-29",
     "term": "service_level",
     "source_term": "% Service Level",
-    "quote": "It is calculated by dividing the number of calls answered within the SLA by the total number of calls.",
     "numerator": "Calls answered within the SLA",
     "denominator": "Total number of calls",
     "answers": {
       "denominator": {
-        "answer": "total calls (not further defined)",
-        "evidence": "by the total number of calls",
-        "evidence_is_verbatim": true
+        "answer": "total calls (not further defined)"
       },
       "abandons_within_threshold": {
-        "answer": "never met; short abandons removed only under a condition",
-        "evidence": "An abandoned contact is never counted in In SLA. [...] A short abandon is excluded from the service level calculation only when the Short Abandon Threshold is less than or equal to the Service Level Threshold.",
-        "evidence_is_verbatim": true
+        "answer": "never met; short abandons removed only under a condition"
       },
       "short_abandon_threshold": {
-        "answer": "yes",
-        "evidence": "This metric includes short and long abandoned contacts when the corresponding abandon settings under Count Abandons Against Service Level are enabled for the skill.",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       }
     },
-    "confidence": "medium",
-    "notes": "Evidence for the abandon rules is from the 'Out SLA' entry on the same page. Wording of the denominator differs from the Data Dictionary ([In SLA] + [Out SLA]). Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "NICE CXone help",
@@ -738,43 +538,29 @@
     "accessed": "2026-11-29",
     "term": "aht",
     "source_term": "Avg Handle Time",
-    "quote": "The Average Handle Time metric is the average amount of time agents spend actively working a contact. It includes ACTIVE(or FOCUS), HOLD, CONFERENCE, and ACW time, for handled contacts.",
     "numerator": "Active (or focus) + hold + conference + ACW time",
-    "denominator": "Handled contacts (implied by 'for handled contacts')",
+    "denominator": "Handled contacts (implied)",
     "answers": {
       "talk_included": {
-        "answer": "yes",
-        "evidence": "ACTIVE(or FOCUS)",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "hold_included": {
-        "answer": "yes",
-        "evidence": "HOLD",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "acw_included": {
-        "answer": "yes",
-        "evidence": "ACW time",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "divided_by": {
-        "answer": "handled",
-        "evidence": "for handled contacts",
-        "evidence_is_verbatim": true
+        "answer": "handled"
       },
       "transfer_rule": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "chat_email_rule": {
-        "answer": "not stated",
-        "evidence": "'FOCUS' is the digital-channel state but no explicit rule is given.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "medium",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "NICE CXone help",
@@ -784,33 +570,23 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "% Handle Time",
-    "quote": "The percentage Handle Time metric is the percentage of time an agent spends handling contacts during their Agent Session Duration time.",
     "numerator": "Time handling contacts",
     "denominator": "Agent session duration (logged-in session)",
     "answers": {
       "hold_in_numerator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "acw_in_numerator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "denominator_type": {
-        "answer": "logged-in session time",
-        "evidence": "relative to their total session duration",
-        "evidence_is_verbatim": true
+        "answer": "logged-in session time"
       },
       "breaks_aux_in_denominator": {
-        "answer": "yes (implied: whole session)",
-        "evidence": "during their Agent Session Duration time",
-        "evidence_is_verbatim": true
+        "answer": "yes (implied: whole session)"
       }
     },
-    "confidence": "low",
-    "notes": "Not named 'occupancy' by the source; included because it is the logged-in-time-denominator sibling of Occupancy (OCC). Mapping to occupancy is my inference. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "low"
   },
   {
     "source": "NICE CXone help",
@@ -820,33 +596,23 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Occupancy %",
-    "quote": "The percentage of time agents were occupied handling work. Provided by IEX as a calculated value. [...] Calculation: [Occupancy Time] / [Scheduled Adh. Time]",
     "numerator": "Occupancy time (total time agents spent handling work)",
     "denominator": "Scheduled adherence time (seconds the agent was scheduled)",
     "answers": {
       "hold_in_numerator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "acw_in_numerator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "denominator_type": {
-        "answer": "scheduled time",
-        "evidence": "[Occupancy Time] / [Scheduled Adh. Time]",
-        "evidence_is_verbatim": true
+        "answer": "scheduled time"
       },
       "breaks_aux_in_denominator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Third NICE occupancy denominator: scheduled time (vs handle+available in the Data Dictionary and logon time in 'Logon-Time Occupancy'). Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "NICE CXone help",
@@ -856,33 +622,23 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Logon-Time Occupancy",
-    "quote": "The percentage of logon time spent handling or talking on contacts. [...] Calculation: sum(Talk + Work) / Logon Time",
     "numerator": "Talk + Work time",
     "denominator": "Logon time",
     "answers": {
       "hold_in_numerator": {
-        "answer": "not stated",
-        "evidence": "Only 'Talk + Work'.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "acw_in_numerator": {
-        "answer": "probably ('Work')",
-        "evidence": "sum(Talk + Work)",
-        "evidence_is_verbatim": true
+        "answer": "probably ('Work')"
       },
       "denominator_type": {
-        "answer": "logged-in time",
-        "evidence": "/ Logon Time",
-        "evidence_is_verbatim": true
+        "answer": "logged-in time"
       },
       "breaks_aux_in_denominator": {
-        "answer": "yes (implied: all logon time)",
-        "evidence": "The percentage of logon time",
-        "evidence_is_verbatim": true
+        "answer": "yes (implied: all logon time)"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "NICE CXone help",
@@ -892,28 +648,20 @@
     "accessed": "2026-11-29",
     "term": "schedule_adherence",
     "source_term": "Adherence %",
-    "quote": "Shows how much of an agent's scheduled time was spent following the schedule, according to IEX. [...] Calculation: [In Adherence Time] / [Total Adherence Time]",
     "numerator": "In-adherence time",
     "denominator": "Total adherence time",
     "answers": {
       "minutes_or_interval": {
-        "answer": "time in state",
-        "evidence": "[In Adherence Time] / [Total Adherence Time]",
-        "evidence_is_verbatim": true
+        "answer": "time in state"
       },
       "denominator": {
-        "answer": "total adherence time (in + out)",
-        "evidence": "Out of Adherence Time: The time the agent was out of adherence to the schedule.",
-        "evidence_is_verbatim": false
+        "answer": "total adherence time (in + out)"
       },
       "exceptions_excluded": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Same page has 'Agent Adherence %' = sum(Total_In_Adh) / sum(Total_Sched), i.e. scheduled-time denominator (recorded separately). Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "NICE CXone help",
@@ -923,28 +671,20 @@
     "accessed": "2026-11-29",
     "term": "schedule_adherence",
     "source_term": "Agent Adherence %",
-    "quote": "The percentage of scheduled time that an agent actually spent in adherence. [...] Calculation: sum(Total_In_Adh) / sum(Total_Sched)",
     "numerator": "Total time in adherence",
     "denominator": "Total scheduled time",
     "answers": {
       "minutes_or_interval": {
-        "answer": "time in state",
-        "evidence": "sum(Total_In_Adh) / sum(Total_Sched)",
-        "evidence_is_verbatim": true
+        "answer": "time in state"
       },
       "denominator": {
-        "answer": "scheduled time",
-        "evidence": "sum(Total_Sched)",
-        "evidence_is_verbatim": true
+        "answer": "scheduled time"
       },
       "exceptions_excluded": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "NICE CXone help",
@@ -954,28 +694,20 @@
     "accessed": "2026-11-29",
     "term": "schedule_conformance",
     "source_term": "Agent Conformance %",
-    "quote": "The percentage of scheduled time that an agent was actually logged in. [...] Calculation: sum(Total_Act) / sum(Total_Sched)",
     "numerator": "Total actual (logged-in) time",
     "denominator": "Total scheduled time",
     "answers": {
       "total_actual_over_total_scheduled": {
-        "answer": "yes",
-        "evidence": "sum(Total_Act) / sum(Total_Sched)",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "capped": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "by_activity": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "NICE CXone help",
@@ -985,33 +717,23 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Occupancy",
-    "quote": "Occupancy: The percentage of time that agents spend handling customer interactions (or work) compared to the total time they are logged in and available to work.",
     "numerator": "Time handling customer interactions (or work)",
     "denominator": "Total time logged in and available to work",
     "answers": {
       "hold_in_numerator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "acw_in_numerator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "denominator_type": {
-        "answer": "logged in and available (ambiguous)",
-        "evidence": "the total time they are logged in and available to work",
-        "evidence_is_verbatim": true
+        "answer": "logged in and available (ambiguous)"
       },
       "breaks_aux_in_denominator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "medium",
-    "notes": "This glossary has no entries for shrinkage, adherence (only 'Real Time Adherence'), conformance, utilization or attrition. It also defines 'Active True‑to‑Interval: A CXone WFM reporting method that records interaction workload only in the intervals where agent work actually occurs.' Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "NICE (nice.com glossary)",
@@ -1021,33 +743,23 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Agent Occupancy",
-    "quote": "Occupancy is a workforce management metric for the percentage of time call center agents are actively engaged in interaction handling activities compared to their total time logged in.",
     "numerator": "Time actively engaged in interaction handling (talk, hold, usually after-call work)",
     "denominator": "Total time logged in",
     "answers": {
       "hold_in_numerator": {
-        "answer": "yes",
-        "evidence": "Interaction-related activities typically include talk time, hold, and after-call work",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "acw_in_numerator": {
-        "answer": "usually, not always",
-        "evidence": "but some calculations don't include after-call work done by the customer support team",
-        "evidence_is_verbatim": true
+        "answer": "usually, not always"
       },
       "denominator_type": {
-        "answer": "logged-in time",
-        "evidence": "compared to their total time logged in",
-        "evidence_is_verbatim": true
+        "answer": "logged-in time"
       },
       "breaks_aux_in_denominator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "medium",
-    "notes": "Differs from the CXone Data Dictionary formula (handle / (handle + available)). Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "NICE (nice.com glossary)",
@@ -1057,28 +769,20 @@
     "accessed": "2026-11-29",
     "term": "utilization",
     "source_term": "Call center agent utilization",
-    "quote": "Typically, call center agent utilization rate will be a variation of this formula: The average amount of time spent handling inbound or outbound calls per month, in minutes, divided by the sum of time the agent spends handling customer interactions and waiting for contacts to arrive",
     "numerator": "Time spent handling inbound or outbound calls",
     "denominator": "Time handling customer interactions plus time waiting for contacts",
     "answers": {
       "numerator": {
-        "answer": "handle only",
-        "evidence": "The average amount of time spent handling inbound or outbound calls",
-        "evidence_is_verbatim": true
+        "answer": "handle only"
       },
       "denominator": {
-        "answer": "handle plus waiting (not paid or scheduled)",
-        "evidence": "divided by the sum of time the agent spends handling customer interactions and waiting for contacts to arrive",
-        "evidence_is_verbatim": true
+        "answer": "handle plus waiting (not paid or scheduled)"
       },
       "training_meetings": {
-        "answer": "contradictory",
-        "evidence": "it takes into account other activities and time used beyond the calls themselves and after-call work. This can include unavailable time spent in team meetings, mandatory breaks, vacation or sick time",
-        "evidence_is_verbatim": true
+        "answer": "contradictory"
       }
     },
-    "confidence": "medium",
-    "notes": "The stated formula is what most other sources call occupancy, while the same page insists 'Agent utilization is not the same metric as agent occupancy'. Page also contains unfinished template text ('Write about setting goals for agent utilization. Use keywords such as ...'). Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "NICE (nice.com glossary)",
@@ -1088,28 +792,20 @@
     "accessed": "2026-11-29",
     "term": "shrinkage",
     "source_term": "Shrinkage",
-    "quote": "Shrinkage % = (Hours Lost to Non-Productive Activities ÷ Total Scheduled Hours) × 100.",
     "numerator": "Hours lost to non-productive activities (breaks, lunches, training, team meetings, system downtime, absenteeism)",
     "denominator": "Total scheduled hours",
     "answers": {
       "denominator": {
-        "answer": "scheduled",
-        "evidence": "÷ Total Scheduled Hours",
-        "evidence_is_verbatim": true
+        "answer": "scheduled"
       },
       "paid_leave_holiday_included": {
-        "answer": "not stated",
-        "evidence": "Lists 'absenteeism' but not holiday or vacation.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "training_meetings_counted": {
-        "answer": "yes",
-        "evidence": "including breaks, lunches, training, team meetings, system downtime, and absenteeism",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       }
     },
-    "confidence": "high",
-    "notes": "Labels breaks and training 'internal' and absenteeism 'external'. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Twilio Flex docs",
@@ -1119,33 +815,23 @@
     "accessed": "2026-11-29",
     "term": "service_level",
     "source_term": "SLA",
-    "quote": "SLA is the ratio of connected conversations within a set SLA threshold out of all waiting customers in the queue. Short abandoned are not included and have no negative impact on SLA.",
     "numerator": "Conversations connected within the SLA threshold",
     "denominator": "All waiting customers in the queue, excluding short abandoned",
     "answers": {
       "denominator": {
-        "answer": "offered less short abandons",
-        "evidence": "out of all waiting customers in the queue. Short abandoned are not included",
-        "evidence_is_verbatim": true
+        "answer": "offered less short abandons"
       },
       "abandons_within_threshold": {
-        "answer": "short abandons removed; other abandons count as misses",
-        "evidence": "Short abandoned customers do not have any negative impact on the SLA.",
-        "evidence_is_verbatim": true
+        "answer": "short abandons removed; other abandons count as misses"
       },
       "short_abandon_threshold": {
-        "answer": "yes, configurable",
-        "evidence": "Short Abandoned Time: Waiting time that is considered to be too short. All customers waiting less than this threshold are considered short abandoned.",
-        "evidence_is_verbatim": true
+        "answer": "yes, configurable"
       },
       "interval_crediting": {
-        "answer": "when the customer left the queue",
-        "evidence": "Today: The metrics calculated on customers that left the queue since the start of the day.",
-        "evidence_is_verbatim": true
+        "answer": "when the customer left the queue"
       }
     },
-    "confidence": "medium",
-    "notes": "Read from the page's markdown rendering (.md). The same page defines a deprecated '% accepted within SLA' as accepted within SLA 'out of the total number of tasks that entered the queue'. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Twilio Flex docs",
@@ -1155,23 +841,17 @@
     "accessed": "2026-11-29",
     "term": "abandonment_rate",
     "source_term": "% abandoned",
-    "quote": "The percentage of tasks abandoned by customer before agent could answer out of the total number of tasks that entered the queue.",
     "numerator": "Tasks abandoned by the customer before an agent could answer",
     "denominator": "Total tasks that entered the queue",
     "answers": {
       "denominator": {
-        "answer": "offered (entered queue)",
-        "evidence": "out of the total number of tasks that entered the queue",
-        "evidence_is_verbatim": true
+        "answer": "offered (entered queue)"
       },
       "short_abandons_excluded": {
-        "answer": "from the numerator (the count); denominator not adjusted",
-        "evidence": "Abandoned: Number of customers that have not connected to an agent. [...] Short abandoned are not included in this metric.",
-        "evidence_is_verbatim": true
+        "answer": "from the numerator (the count); denominator not adjusted"
       }
     },
-    "confidence": "medium",
-    "notes": "Whether '% abandoned' uses the short-abandon-free 'Abandoned' count is not said in so many words; a separate '% short abandoned' metric exists. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Twilio Flex docs",
@@ -1181,43 +861,29 @@
     "accessed": "2026-11-29",
     "term": "aht",
     "source_term": "Average Handle Time (AHT)",
-    "quote": "The average time, from start to finish, that a task was connected with an agent. This includes talk time, hold time, and wrap-up time.",
     "numerator": "Talk + hold + wrap-up time",
     "denominator": "Tasks connected with an agent (implied)",
     "answers": {
       "talk_included": {
-        "answer": "yes",
-        "evidence": "This includes talk time, hold time, and wrap-up time.",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "hold_included": {
-        "answer": "yes",
-        "evidence": "same",
-        "evidence_is_verbatim": false
+        "answer": "yes"
       },
       "acw_included": {
-        "answer": "yes",
-        "evidence": "same",
-        "evidence_is_verbatim": false
+        "answer": "yes"
       },
       "divided_by": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "transfer_rule": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "chat_email_rule": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "medium",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Twilio Flex docs",
@@ -1227,18 +893,14 @@
     "accessed": "2026-11-29",
     "term": "acw_wrap",
     "source_term": "Average Wrap up Time",
-    "quote": "The average amount of time a task is in wrap-up (after-call work) mode.",
     "numerator": "",
     "denominator": "",
     "answers": {
       "acw_same_as_wrap": {
-        "answer": "yes",
-        "evidence": "wrap-up (after-call work) mode",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       }
     },
-    "confidence": "medium",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Twilio Flex docs",
@@ -1248,28 +910,20 @@
     "accessed": "2026-11-29",
     "term": "service_level",
     "source_term": "SLA (Flex Insights Historical Reporting)",
-    "quote": "SLA Threshold | 60 | All conversations handled within this threshold are considered to be within SLA. [...] Short Abandoned Threshold | 5 | Abandoned calls under this threshold do not negatively impact SLA.",
     "numerator": "Segments within SLA",
     "denominator": "Segments subject to SLA",
     "answers": {
       "denominator": {
-        "answer": "segments subject to SLA",
-        "evidence": "Outbound SLA = SELECT Segments within SLA / Segments Subject to SLA",
-        "evidence_is_verbatim": true
+        "answer": "segments subject to SLA"
       },
       "abandons_within_threshold": {
-        "answer": "short abandons do not count against",
-        "evidence": "Abandoned calls under this threshold do not negatively impact SLA.",
-        "evidence_is_verbatim": true
+        "answer": "short abandons do not count against"
       },
       "short_abandon_threshold": {
-        "answer": "yes, default 5 seconds",
-        "evidence": "Short Abandoned Threshold | 5",
-        "evidence_is_verbatim": true
+        "answer": "yes, default 5 seconds"
       }
     },
-    "confidence": "medium",
-    "notes": "Quote is two rows of the page's preferences table (cells separated by |). The built-in SLA formula is not printed; the numerator/denominator pattern comes from the page's custom-metric example. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Twilio Flex docs",
@@ -1279,23 +933,17 @@
     "accessed": "2026-11-29",
     "term": "abandonment_rate",
     "source_term": "Abandoned Conversations %",
-    "quote": "`Abandoned Conversations %` is the ratio of `Abandoned Conversations` to total offered conversations: [...] SELECT Abandoned Conversations / Conversations including Abandoned",
     "numerator": "Abandoned conversations (Abandoned = Yes AND Abandoned Phase <> Voicemail)",
     "denominator": "Conversations including abandoned (total offered)",
     "answers": {
       "denominator": {
-        "answer": "offered",
-        "evidence": "to total offered conversations",
-        "evidence_is_verbatim": true
+        "answer": "offered"
       },
       "short_abandons_excluded": {
-        "answer": "not stated",
-        "evidence": "The built-in metric definition shows no short-abandon filter.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Talkdesk Data Dictionary",
@@ -1305,28 +953,20 @@
     "accessed": "2026-11-29",
     "term": "service_level",
     "source_term": "% Service Level",
-    "quote": "Percentage of Contacts answered in Business Hours within the defined threshold for Service Level sumAnswered in BS Hours (Within Service Level) / (sum(Inbound in BS Hours)-sum(short abandoned in BS Hours))",
     "numerator": "Contacts answered within the threshold, in business hours",
     "denominator": "Inbound contacts in business hours minus short-abandoned contacts in business hours",
     "answers": {
       "denominator": {
-        "answer": "offered less short abandons",
-        "evidence": "(sum(Inbound in BS Hours)-sum(short abandoned in BS Hours))",
-        "evidence_is_verbatim": true
+        "answer": "offered less short abandons"
       },
       "abandons_within_threshold": {
-        "answer": "short abandons removed; other abandons count as misses",
-        "evidence": "Only answered contacts are in the numerator; only short abandoned are subtracted from the denominator.",
-        "evidence_is_verbatim": false
+        "answer": "short abandons removed; other abandons count as misses"
       },
       "short_abandon_threshold": {
-        "answer": "yes",
-        "evidence": "Short abandoned contacts - inbound contacts disconnected by the contact person within the threshold defined in the system for short abandons.",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       }
     },
-    "confidence": "high",
-    "notes": "Read from the readme.io markdown rendering. Bold markers removed from the quote. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Talkdesk Data Dictionary",
@@ -1336,28 +976,20 @@
     "accessed": "2026-11-29",
     "term": "service_level",
     "source_term": "Service Level",
-    "quote": "Percentage of calls Missed or Answered before the pre-defined threshold for the selected time frame. It is only calculated for events during business hours. | = inbound + missed within threshold in business hours / inbound + missed in business hours",
     "numerator": "Inbound (answered) plus missed calls within the threshold, in business hours",
     "denominator": "Inbound plus missed calls in business hours",
     "answers": {
       "denominator": {
-        "answer": "inbound + missed calls",
-        "evidence": "/ inbound + missed in business hours",
-        "evidence_is_verbatim": true
+        "answer": "inbound + missed calls"
       },
       "abandons_within_threshold": {
-        "answer": "counted as met (missed calls before threshold are in the numerator)",
-        "evidence": "Percentage of calls Missed or Answered before the pre-defined threshold",
-        "evidence_is_verbatim": true
+        "answer": "counted as met (missed calls before threshold are in the numerator)"
       },
       "short_abandon_threshold": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Disagrees with Talkdesk's own Contacts model page, where only answered contacts are in the numerator and short abandons are subtracted. Quote is two cells of one table row. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Talkdesk Data Dictionary",
@@ -1367,23 +999,17 @@
     "accessed": "2026-11-29",
     "term": "abandonment_rate",
     "source_term": "% Abandoned Contacts",
-    "quote": "The percentage of contacts with type is abandoned calculated based on the number of total inbound contacts",
     "numerator": "Contacts of type abandoned",
     "denominator": "Total inbound contacts",
     "answers": {
       "denominator": {
-        "answer": "total inbound contacts",
-        "evidence": "calculated based on the number of total inbound contacts",
-        "evidence_is_verbatim": true
+        "answer": "total inbound contacts"
       },
       "short_abandons_excluded": {
-        "answer": "not stated",
-        "evidence": "Short abandoned is a separate contact type from abandoned on this page, but the rate's handling is not stated.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "medium",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Zendesk help (WFM)",
@@ -1393,33 +1019,23 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Occupancy rate",
-    "quote": "(Ticket time + Productive general task time) / (Ticket time + Productive general task time + Untracked time + Unproductive general task time)",
     "numerator": "Ticket time + productive general task time",
     "denominator": "Ticket time + productive general task time + untracked time + unproductive general task time",
     "answers": {
       "hold_in_numerator": {
-        "answer": "not applicable (ticket time)",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not applicable (ticket time)"
       },
       "acw_in_numerator": {
-        "answer": "not applicable (ticket time)",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not applicable (ticket time)"
       },
       "denominator_type": {
-        "answer": "paid time",
-        "evidence": "Occupancy rate indicates the proportion of an agent's paid time spent on support-related activities versus non-support activities.",
-        "evidence_is_verbatim": true
+        "answer": "paid time"
       },
       "breaks_aux_in_denominator": {
-        "answer": "yes, if tracked as unproductive general tasks",
-        "evidence": "+ Untracked time + Unproductive general task time",
-        "evidence_is_verbatim": true
+        "answer": "yes, if tracked as unproductive general tasks"
       }
     },
-    "confidence": "high",
-    "notes": "Page claims: 'This calculation follows COPC (Customer Operations Performance Center) standards'. Productive general tasks (configurable) are in the numerator, so meetings or training can count as occupied. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Zendesk help (WFM)",
@@ -1429,23 +1045,17 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Occupancy rate (with unified agent status synchronization)",
-    "quote": "Ticket time + Productive status time) / (Ticket time + Idle time - Unpaid status time) Only the productive portion is used in the Occupancy numerator; all idle time is used in the denominator.",
     "numerator": "Ticket time + productive status time",
     "denominator": "Ticket time + idle time − unpaid status time",
     "answers": {
       "denominator_type": {
-        "answer": "paid logged-in time",
-        "evidence": "The formula measures productive time as a percentage of paid logged time (\"Login Live\").",
-        "evidence_is_verbatim": true
+        "answer": "paid logged-in time"
       },
       "breaks_aux_in_denominator": {
-        "answer": "paid statuses yes, unpaid no",
-        "evidence": "- Unpaid status time",
-        "evidence_is_verbatim": true
+        "answer": "paid statuses yes, unpaid no"
       }
     },
-    "confidence": "high",
-    "notes": "Missing opening parenthesis is as printed. Second variant on the same page with a different denominator. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Zendesk help (WFM)",
@@ -1455,28 +1065,20 @@
     "accessed": "2026-11-29",
     "term": "schedule_adherence",
     "source_term": "Adherence rate",
-    "quote": "Percentage of time the agent activities complied with the schedule. | (Time in adherence / Total scheduled time) x 100",
     "numerator": "Time in adherence",
     "denominator": "Total scheduled time",
     "answers": {
       "minutes_or_interval": {
-        "answer": "time in state",
-        "evidence": "(Time in adherence / Total scheduled time) x 100",
-        "evidence_is_verbatim": true
+        "answer": "time in state"
       },
       "denominator": {
-        "answer": "scheduled time",
-        "evidence": "Total scheduled time",
-        "evidence_is_verbatim": true
+        "answer": "scheduled time"
       },
       "exceptions_excluded": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Quote is two cells of one table row. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Zendesk help (WFM)",
@@ -1486,28 +1088,20 @@
     "accessed": "2026-11-29",
     "term": "utilization",
     "source_term": "Utilization rate",
-    "quote": "Percentage of paid agent time in which agents are actually logged in and assisting or available to assist customers. [...] time + Productive general task time + Untracked time ) / (Total time - Unpaid general task time)",
     "numerator": "Ticket time + productive general task time + untracked time",
     "denominator": "Total time − unpaid general task time (= paid time)",
     "answers": {
       "numerator": {
-        "answer": "handle plus productive tasks plus untracked (available) time",
-        "evidence": "The key difference from occupancy rate is that the utilization numerator includes untracked time, while the occupancy numerator includes only productive activities.",
-        "evidence_is_verbatim": true
+        "answer": "handle plus productive tasks plus untracked (available) time"
       },
       "denominator": {
-        "answer": "paid",
-        "evidence": "Simplified: The denominator (Total time - Unpaid general task time) = Paid time",
-        "evidence_is_verbatim": true
+        "answer": "paid"
       },
       "training_meetings": {
-        "answer": "in numerator only if configured as productive general tasks",
-        "evidence": "Productive general task time",
-        "evidence_is_verbatim": true
+        "answer": "in numerator only if configured as productive general tasks"
       }
     },
-    "confidence": "high",
-    "notes": "Formula starts '(Ticket' on the previous table line. Page claims COPC alignment. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Zendesk help (WFM)",
@@ -1517,28 +1111,20 @@
     "accessed": "2026-11-29",
     "term": "utilization",
     "source_term": "Utilization (with unified agent status synchronization)",
-    "quote": "Numerator: (Ticket time + Idle time - Unpaid status time) = Logged paid time Denominator: (Total time - Unpaid status time) = Paid time",
     "numerator": "Ticket time + idle time − unpaid status time (logged paid time)",
     "denominator": "Total time − unpaid status time (paid time)",
     "answers": {
       "numerator": {
-        "answer": "logged-in paid time (handle plus idle)",
-        "evidence": "the utilization numerator includes both productive time and idle/available time, which is why Utilization is typically higher than Occupancy for the same agent",
-        "evidence_is_verbatim": true
+        "answer": "logged-in paid time (handle plus idle)"
       },
       "denominator": {
-        "answer": "paid",
-        "evidence": "= Paid time",
-        "evidence_is_verbatim": true
+        "answer": "paid"
       },
       "training_meetings": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Zendesk help (WFM)",
@@ -1548,43 +1134,29 @@
     "accessed": "2026-11-29",
     "term": "aht",
     "source_term": "Average handle time (AHT)",
-    "quote": "Represents the average amount of time an agent spends on each ticket they worked on. AHT doesn't include new tickets created by the agent. | Total ticket time / Number of unique tickets with time spent",
     "numerator": "Total ticket time",
     "denominator": "Number of unique tickets with time spent",
     "answers": {
       "talk_included": {
-        "answer": "not applicable",
-        "evidence": "Ticket-time based.",
-        "evidence_is_verbatim": false
+        "answer": "not applicable"
       },
       "hold_included": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "acw_included": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "divided_by": {
-        "answer": "unique tickets worked",
-        "evidence": "Number of unique tickets with time spent",
-        "evidence_is_verbatim": true
+        "answer": "unique tickets worked"
       },
       "transfer_rule": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "chat_email_rule": {
-        "answer": "ticket-based for all channels",
-        "evidence": "Total ticket time / Number of unique tickets with time spent",
-        "evidence_is_verbatim": true
+        "answer": "ticket-based for all channels"
       }
     },
-    "confidence": "high",
-    "notes": "Quote is two cells of one table row. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Zendesk help (WFM)",
@@ -1594,28 +1166,20 @@
     "accessed": "2026-11-29",
     "term": "shrinkage",
     "source_term": "Shrinkage",
-    "quote": "Shrinkage: Limitations to agents' availability to take work. Internal factors that can cause shrinkage include lunch breaks, training sessions, scheduled meetings, and work done between calls. External shrinkage factors include absenteeism, holiday, vacation, sick days, lateness, and leaving early.",
     "numerator": "",
     "denominator": "",
     "answers": {
       "denominator": {
-        "answer": "not stated",
-        "evidence": "No formula.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "paid_leave_holiday_included": {
-        "answer": "yes",
-        "evidence": "External shrinkage factors include absenteeism, holiday, vacation, sick days",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "training_meetings_counted": {
-        "answer": "yes",
-        "evidence": "training sessions, scheduled meetings",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       }
     },
-    "confidence": "medium",
-    "notes": "Counts 'work done between calls' as internal shrinkage. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Zendesk help (WFM)",
@@ -1625,33 +1189,23 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Occupancy",
-    "quote": "Occupancy: The time agents are actively engaged in handling customer interactions and performing work-related tasks divided by their total working time.",
     "numerator": "Time handling customer interactions and performing work-related tasks",
     "denominator": "Total working time",
     "answers": {
       "denominator_type": {
-        "answer": "total working time",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "total working time"
       },
       "hold_in_numerator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "acw_in_numerator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "breaks_aux_in_denominator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "medium",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Google Cloud Contact Center as a Service (CCAI Platform) docs",
@@ -1661,33 +1215,23 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Occupancy",
-    "quote": "Calculation [Total time Agent status = In-Call or In-Chat] / [Total time Agent status = In-Call or In-Chat or Available]",
     "numerator": "Total time in agent status In-Call or In-Chat",
     "denominator": "Total time in status In-Call, In-Chat or Available",
     "answers": {
       "hold_in_numerator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "acw_in_numerator": {
-        "answer": "no (by construction)",
-        "evidence": "Numerator statuses are In-Call or In-Chat only; Wrap-up is a separate agent status on the same page.",
-        "evidence_is_verbatim": false
+        "answer": "no (by construction)"
       },
       "denominator_type": {
-        "answer": "handle plus available",
-        "evidence": "the total time the agent is either handling interactions or available to take calls",
-        "evidence_is_verbatim": true
+        "answer": "handle plus available"
       },
       "breaks_aux_in_denominator": {
-        "answer": "no (by construction)",
-        "evidence": "In-Call or In-Chat or Available",
-        "evidence_is_verbatim": true
+        "answer": "no (by construction)"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Google Cloud Contact Center as a Service (CCAI Platform) docs",
@@ -1697,28 +1241,20 @@
     "accessed": "2026-11-29",
     "term": "utilization",
     "source_term": "Utilization",
-    "quote": "Measures how much of the time the agent spent ready to take a call, chat, or interaction. This is divided by the total shift time. [...] Calculation: 5 hours (total logged in time) ÷ 8 hours (total shift)",
     "numerator": "Total logged-in time (time ready to take interactions)",
     "denominator": "Total shift time",
     "answers": {
       "numerator": {
-        "answer": "logged-in time",
-        "evidence": "5 hours (total logged in time)",
-        "evidence_is_verbatim": true
+        "answer": "logged-in time"
       },
       "denominator": {
-        "answer": "shift (scheduled) time",
-        "evidence": "÷ 8 hours (total shift)",
-        "evidence_is_verbatim": true
+        "answer": "shift (scheduled) time"
       },
       "training_meetings": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Google Cloud Contact Center as a Service (CCAI Platform) docs",
@@ -1728,43 +1264,29 @@
     "accessed": "2026-11-29",
     "term": "aht",
     "source_term": "Average handle time: Call",
-    "quote": "AHT starts when the call is assigned to the agent, not when the call is connected to the agent. Calculation: Sum of (BCW Duration + Call Duration + ACW Duration) / Total Handled Calls",
     "numerator": "Before-call work + call duration + ACW (wrap-up) duration",
     "denominator": "Total handled calls",
     "answers": {
       "talk_included": {
-        "answer": "yes",
-        "evidence": "Call Duration",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "hold_included": {
-        "answer": "implied inside call duration",
-        "evidence": "Handle Time = Interaction Time {including BCW} + Hold Time + Wrap-up Time",
-        "evidence_is_verbatim": true
+        "answer": "implied inside call duration"
       },
       "acw_included": {
-        "answer": "yes",
-        "evidence": "ACW Duration",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "divided_by": {
-        "answer": "handled",
-        "evidence": "/ Total Handled Calls",
-        "evidence_is_verbatim": true
+        "answer": "handled"
       },
       "transfer_rule": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "chat_email_rule": {
-        "answer": "yes, separate definitions",
-        "evidence": "Average handle time: Chat: The average amount of time that elapsed from when an agent was assigned a chat to when they ended the wrap-up phase.",
-        "evidence_is_verbatim": false
+        "answer": "yes, separate definitions"
       }
     },
-    "confidence": "high",
-    "notes": "Includes before-call work and starts at assignment, not connection. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Google Cloud Contact Center as a Service (CCAI Platform) docs",
@@ -1774,23 +1296,17 @@
     "accessed": "2026-11-29",
     "term": "abandonment_rate",
     "source_term": "Abandoned % call",
-    "quote": "Calculation: Count of Calls Abandoned / (Count of Inbound Calls Handled + Count of Calls Abandoned)",
     "numerator": "Calls abandoned (excluding in-menu and short abandons)",
     "denominator": "Inbound calls handled + calls abandoned",
     "answers": {
       "denominator": {
-        "answer": "handled plus abandoned",
-        "evidence": "(Count of Inbound Calls Handled + Count of Calls Abandoned)",
-        "evidence_is_verbatim": true
+        "answer": "handled plus abandoned"
       },
       "short_abandons_excluded": {
-        "answer": "both numerator and denominator",
-        "evidence": "Abandoned call: [...] Excludes In-menu and Short Abandons.",
-        "evidence_is_verbatim": false
+        "answer": "both numerator and denominator"
       }
     },
-    "confidence": "high",
-    "notes": "Evidence for the exclusion comes from the 'Abandoned call' entry on the same page; 'Failed calls are not treated as abandoned.' Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Google Cloud Contact Center as a Service (CCAI Platform) docs",
@@ -1800,33 +1316,23 @@
     "accessed": "2026-11-29",
     "term": "service_level",
     "source_term": "SLA %",
-    "quote": "Of all the interactions that entered the queue, the percentage of interactions that started an active conversation with an agent within the configured SLA threshold. If short abandons are excluded in your SLA configuration, interactions that abandon within the configuration abandon threshold aren't counted.",
     "numerator": "Calls in SLA (queued time less than the SLA threshold)",
     "denominator": "Count in SLA + count out SLA − recovered calls",
     "answers": {
       "denominator": {
-        "answer": "in SLA + out SLA − recovered calls",
-        "evidence": "Calculation: Count of calls In SLA /(Count of call queue durations In SLA + count of call queue durations Out SLA - Recovered Calls queue durations)",
-        "evidence_is_verbatim": true
+        "answer": "in SLA + out SLA − recovered calls"
       },
       "abandons_within_threshold": {
-        "answer": "short abandons removed if configured",
-        "evidence": "interactions that abandon within the configuration abandon threshold aren't counted",
-        "evidence_is_verbatim": true
+        "answer": "short abandons removed if configured"
       },
       "short_abandon_threshold": {
-        "answer": "yes, configurable",
-        "evidence": "Short Abandons are interactions that have entered a queue but are disconnected by the consumer before a set number of seconds as configured by the customer.",
-        "evidence_is_verbatim": true
+        "answer": "yes, configurable"
       },
       "capped": {
-        "answer": "yes, at 100%",
-        "evidence": "if the divisor is lower than the dividend then we set the dividend to equal the divisor creating a cap at 100%",
-        "evidence_is_verbatim": true
+        "answer": "yes, at 100%"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Google Cloud Contact Center as a Service (CCAI Platform) docs",
@@ -1836,18 +1342,14 @@
     "accessed": "2026-11-29",
     "term": "acw_wrap",
     "source_term": "Wrap-up time (Interaction Metric)",
-    "quote": "(Other Names: After Call Work ACW)",
     "numerator": "",
     "denominator": "",
     "answers": {
       "acw_same_as_wrap": {
-        "answer": "yes",
-        "evidence": "ACW: See Wrap-up Time (Interaction Metric).",
-        "evidence_is_verbatim": false
+        "answer": "yes"
       }
     },
-    "confidence": "medium",
-    "notes": "Page distinguishes wrap-up as an interaction metric from wrap-up as an agent status. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Calabrio ONE help",
@@ -1857,33 +1359,23 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Occupancy",
-    "quote": "Calculation: Occupancy = (Talk time + After call work time) ÷ Ready time [...] Calculation: Occupancy = (Ready time - Idle time) ÷ Ready time",
     "numerator": "Talk time + after-call work time; or ready time − idle time",
     "denominator": "Ready time",
     "answers": {
       "hold_in_numerator": {
-        "answer": "not stated",
-        "evidence": "Only 'Talk time + After call work time'; talk time is described as 'the time it takes to handle a call, an email, or a chat'.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "acw_in_numerator": {
-        "answer": "yes",
-        "evidence": "(Talk time + After call work time)",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "denominator_type": {
-        "answer": "ready time",
-        "evidence": "÷ Ready time",
-        "evidence_is_verbatim": true
+        "answer": "ready time"
       },
       "breaks_aux_in_denominator": {
-        "answer": "not stated",
-        "evidence": "'Ready time' is not defined on this page.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Two calculations on one page with the same denominator. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Calabrio ONE help",
@@ -1893,28 +1385,20 @@
     "accessed": "2026-11-29",
     "term": "shrinkage",
     "source_term": "Shrinkage",
-    "quote": "Shrinkage is the loss of resources due to things that are not known at the time of scheduling. This can be absences, like paid time off and sick leave, and activities which are not related to a skill, like trainings and meetings.",
     "numerator": "",
     "denominator": "",
     "answers": {
       "denominator": {
-        "answer": "not stated",
-        "evidence": "No formula.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "paid_leave_holiday_included": {
-        "answer": "yes",
-        "evidence": "absences, like paid time off and sick leave",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "training_meetings_counted": {
-        "answer": "yes",
-        "evidence": "activities which are not related to a skill, like trainings and meetings",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       }
     },
-    "confidence": "medium",
-    "notes": "Defines shrinkage as only what is not yet known at scheduling time. Budgets split it: 'Shrinkage includes all absences, for example vacation and illness. Efficiency shrinkage includes all non-skill activities, for example short breaks, meetings, and training.' Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Calabrio ONE help",
@@ -1924,23 +1408,17 @@
     "accessed": "2026-11-29",
     "term": "abandonment_rate",
     "source_term": "Abandon rate",
-    "quote": "The abandon rate is the percentage of the total volume that is abandoned.",
     "numerator": "Abandoned volume",
     "denominator": "Total volume",
     "answers": {
       "denominator": {
-        "answer": "total volume",
-        "evidence": "percentage of the total volume",
-        "evidence_is_verbatim": true
+        "answer": "total volume"
       },
       "short_abandons_excluded": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "medium",
-    "notes": "Used as an Erlang A input (0%-30%). Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Calabrio ONE help",
@@ -1950,28 +1428,20 @@
     "accessed": "2026-11-29",
     "term": "schedule_adherence",
     "source_term": "Ready-time adherence",
-    "quote": "It compares the agent's total scheduled ready time to the total actual ready time for each interval. [...] Adherence = (Scheduled ready-time - Deviation) ÷ Scheduled ready-time",
     "numerator": "Scheduled ready time minus deviation (minutes)",
     "denominator": "Scheduled ready time; alternatives: scheduled time, or scheduled contract time",
     "answers": {
       "minutes_or_interval": {
-        "answer": "by interval",
-        "evidence": "The ready-time adherence percentage is calculated on interval level and will not completely match the more detailed historical adherence",
-        "evidence_is_verbatim": true
+        "answer": "by interval"
       },
       "denominator": {
-        "answer": "three selectable: scheduled ready time, scheduled time, scheduled contract time",
-        "evidence": "Adherence = (Scheduled contract time - Deviation) ÷ Scheduled contract time",
-        "evidence_is_verbatim": true
+        "answer": "three selectable: scheduled ready time, scheduled time, scheduled contract time"
       },
       "exceptions_excluded": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Three methods on one page. This interval-level, totals-based measure behaves like what other sources call conformance. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Verint (blog)",
@@ -1981,28 +1451,20 @@
     "accessed": "2026-11-29",
     "term": "shrinkage",
     "source_term": "Shrinkage",
-    "quote": "Shrinkage can be defined as the time for which people are paid during which they are not available to handle calls.",
     "numerator": "Paid time not available to handle calls",
-    "denominator": "Paid time (implied); the page also says shrinkage 'consumes between 10% and 40% of a contact center's scheduled capacity'",
+    "denominator": "Paid time (implied); the page also sizes shrinkage against scheduled capacity",
     "answers": {
       "denominator": {
-        "answer": "paid (definition) / scheduled (summary line)",
-        "evidence": "time for which people are paid",
-        "evidence_is_verbatim": true
+        "answer": "paid (definition) / scheduled (summary line)"
       },
       "paid_leave_holiday_included": {
-        "answer": "yes",
-        "evidence": "Planned | Scheduled, anticipated time away from call-handling | Training, team meetings, scheduled breaks, vacation, lunch",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "training_meetings_counted": {
-        "answer": "yes",
-        "evidence": "Training, team meetings",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       }
     },
-    "confidence": "medium",
-    "notes": "Blog post, no formula. Verint has no public metric glossary that I could find. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Assembled (WFM glossary)",
@@ -2012,33 +1474,23 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Occupancy rate",
-    "quote": "The proportion of time that an agent is actively working on a customer contact, either directly engaged with a customer or completing any follow-up work associated with the contact.",
     "numerator": "Time actively working on a customer contact, including follow-up work",
     "denominator": "",
     "answers": {
       "hold_in_numerator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "acw_in_numerator": {
-        "answer": "yes",
-        "evidence": "or completing any follow-up work associated with the contact",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "denominator_type": {
-        "answer": "not stated",
-        "evidence": "No denominator given.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "breaks_aux_in_denominator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "low",
-    "notes": "Denominator absent. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "low"
   },
   {
     "source": "Assembled (WFM glossary)",
@@ -2048,28 +1500,20 @@
     "accessed": "2026-11-29",
     "term": "utilization",
     "source_term": "Utilization rate",
-    "quote": "The amount of time that an agent is either productive (e.g. occupied) or available to handle incoming contacts as a proportion of their total paid hours.",
     "numerator": "Time productive (occupied) or available",
     "denominator": "Total paid hours",
     "answers": {
       "numerator": {
-        "answer": "handle plus available",
-        "evidence": "either productive (e.g. occupied) or available to handle incoming contacts",
-        "evidence_is_verbatim": true
+        "answer": "handle plus available"
       },
       "denominator": {
-        "answer": "paid",
-        "evidence": "as a proportion of their total paid hours",
-        "evidence_is_verbatim": true
+        "answer": "paid"
       },
       "training_meetings": {
-        "answer": "no, excluded from numerator",
-        "evidence": "An agent’s total time consists of their utilized time + their time away from support (breaks, meetings, trainings, meals, etc.).",
-        "evidence_is_verbatim": true
+        "answer": "no, excluded from numerator"
       }
     },
-    "confidence": "medium",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Assembled (WFM glossary)",
@@ -2079,28 +1523,20 @@
     "accessed": "2026-11-29",
     "term": "shrinkage",
     "source_term": "Shrinkage",
-    "quote": "The reduction in productivity associated with managing a real-life workforce instead of theoretical FTEs. This number accounts for breaks, trainings, meetings, vacation time and absences.",
     "numerator": "",
     "denominator": "",
     "answers": {
       "denominator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "paid_leave_holiday_included": {
-        "answer": "yes",
-        "evidence": "vacation time and absences",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "training_meetings_counted": {
-        "answer": "yes",
-        "evidence": "breaks, trainings, meetings",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       }
     },
-    "confidence": "low",
-    "notes": "Its worked example applies shrinkage as a multiplier, not a divisor: 'if you calculate a queue needs 10 FTE, 35% shrinkage would increase your expectation to 13.5 agents.' Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "low"
   },
   {
     "source": "Assembled (WFM glossary)",
@@ -2110,28 +1546,20 @@
     "accessed": "2026-11-29",
     "term": "schedule_adherence",
     "source_term": "Schedule adherence",
-    "quote": "Schedule adherence = total minutes worked/total minutes scheduled x 100",
     "numerator": "Total minutes worked during the shift",
     "denominator": "Total minutes scheduled",
     "answers": {
       "minutes_or_interval": {
-        "answer": "total minutes",
-        "evidence": "dividing the number of minutes an employee works during a shift by the number of minutes they were scheduled to work",
-        "evidence_is_verbatim": true
+        "answer": "total minutes"
       },
       "denominator": {
-        "answer": "scheduled time",
-        "evidence": "total minutes scheduled",
-        "evidence_is_verbatim": true
+        "answer": "scheduled time"
       },
       "exceptions_excluded": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "This formula is totals over totals, which the same page's own aside describes as conformance ('schedule conformance is about how much agents work during their scheduled shift'). Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Assembled (WFM glossary)",
@@ -2141,28 +1569,20 @@
     "accessed": "2026-11-29",
     "term": "schedule_conformance",
     "source_term": "Schedule conformance",
-    "quote": "The amount of agent time actually spent working as a proportion of their total time scheduled to work, regardless of their adherence.",
     "numerator": "Agent time actually spent working",
     "denominator": "Total time scheduled to work",
     "answers": {
       "total_actual_over_total_scheduled": {
-        "answer": "yes",
-        "evidence": "If an agent is scheduled to work for 100 minutes and they work for 95 minutes, their conformance is 95%",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "capped": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "by_activity": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "medium",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Assembled (WFM glossary)",
@@ -2172,33 +1592,23 @@
     "accessed": "2026-11-29",
     "term": "attrition",
     "source_term": "Attrition / Annual Attrition Rate",
-    "quote": "\"Annual Attrition Rate\" is commonly used to measure attrition and is calculated by dividing the number of employees who've left the team by the average number of employees throughout the year.",
     "numerator": "Employees who left the team during the year",
     "denominator": "Average number of employees through the year, computed as (start + end headcount) / 2",
     "answers": {
       "denominator": {
-        "answer": "average headcount = (start + end) / 2",
-        "evidence": "15 / ((90+110)/2) or 15%",
-        "evidence_is_verbatim": true
+        "answer": "average headcount = (start + end) / 2"
       },
       "annualised": {
-        "answer": "yes (measured over a year)",
-        "evidence": "Annual Attrition Rate",
-        "evidence_is_verbatim": true
+        "answer": "yes (measured over a year)"
       },
       "internal_moves_excluded": {
-        "answer": "no, included",
-        "evidence": "This can be both external (leave the company) and internal (move to a different team).",
-        "evidence_is_verbatim": true
+        "answer": "no, included"
       },
       "training_period_leavers_excluded": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Assembled (WFM glossary)",
@@ -2208,18 +1618,14 @@
     "accessed": "2026-11-29",
     "term": "acw_wrap",
     "source_term": "After-call work (ACW)",
-    "quote": "The \"wrap-up time\" associated with a contact beyond the actual communication with the customer.",
     "numerator": "",
     "denominator": "",
     "answers": {
       "acw_same_as_wrap": {
-        "answer": "yes",
-        "evidence": "The \"wrap-up time\" associated with a contact",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       }
     },
-    "confidence": "medium",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Five9 (FAQ)",
@@ -2229,33 +1635,23 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Occupancy",
-    "quote": "Occupancy measures the percentage of an agent’s time that is spent handling calls and completing related tasks, compared to their total available time.",
     "numerator": "Time handling calls and completing related tasks",
     "denominator": "Total available time (not defined)",
     "answers": {
       "hold_in_numerator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "acw_in_numerator": {
-        "answer": "implied",
-        "evidence": "completing related tasks",
-        "evidence_is_verbatim": true
+        "answer": "implied"
       },
       "denominator_type": {
-        "answer": "'total available time', undefined",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "'total available time', undefined"
       },
       "breaks_aux_in_denominator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "low",
-    "notes": "Marketing FAQ, not the Five9 reporting glossary (which I did not locate as a public page). Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "low"
   },
   {
     "source": "ICMI",
@@ -2265,33 +1661,23 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Occupancy",
-    "quote": "Occupancy defines the time the agent is occupied. This includes the time talking, being in after-call work, performing scheduled off-phone activity, handling work in-between calls, attending meetings, on a paid break, getting trained, or having a review. [...] But exclude any idle time when an agent is waiting on their next call.",
     "numerator": "Talk, after-call work, scheduled off-phone activity, meetings, paid breaks, training, reviews; excludes idle time",
     "denominator": "Working hours (not payroll hours: vacation and sick time removed)",
     "answers": {
       "hold_in_numerator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "acw_in_numerator": {
-        "answer": "yes",
-        "evidence": "being in after-call work",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "denominator_type": {
-        "answer": "working hours",
-        "evidence": "It only applies to working hours, not payroll hours, so eliminate the time when they're on vacation or sick from this calculation.",
-        "evidence_is_verbatim": true
+        "answer": "working hours"
       },
       "breaks_aux_in_denominator": {
-        "answer": "yes, and in the numerator too",
-        "evidence": "attending meetings, on a paid break, getting trained",
-        "evidence_is_verbatim": true
+        "answer": "yes, and in the numerator too"
       }
     },
-    "confidence": "medium",
-    "notes": "An outlier: meetings, paid breaks and training count as occupied time. No formula stated; single-author article. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "ICMI",
@@ -2301,28 +1687,20 @@
     "accessed": "2026-11-29",
     "term": "utilization",
     "source_term": "Utilization",
-    "quote": "Utilization defines the phone time the agent is used. This includes the time talking, being in after call work, and that idle time when they’re waiting on their next call.",
     "numerator": "Talk + after-call work + idle (waiting) time",
     "denominator": "",
     "answers": {
       "numerator": {
-        "answer": "handle plus available",
-        "evidence": "time talking, being in after call work, and that idle time",
-        "evidence_is_verbatim": true
+        "answer": "handle plus available"
       },
       "denominator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "training_meetings": {
-        "answer": "no",
-        "evidence": "the phone time the agent is used",
-        "evidence_is_verbatim": true
+        "answer": "no"
       }
     },
-    "confidence": "medium",
-    "notes": "Roughly the reverse of most sources: here utilization, not occupancy, is the on-phone measure including idle time. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "ICMI",
@@ -2332,28 +1710,20 @@
     "accessed": "2026-11-29",
     "term": "shrinkage",
     "source_term": "Shrinkage",
-    "quote": "The second Human Factor is Shrinkage, which counts quality, training, meetings, and schedule adherence.",
     "numerator": "Quality, training, meetings, schedule adherence time",
     "denominator": "",
     "answers": {
       "denominator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "paid_leave_holiday_included": {
-        "answer": "no, treated separately",
-        "evidence": "Your Non-working staff includes people on FMLA, extended jury duty or military leave. [...] it will only be the Shrinkage time that belongs to working hours",
-        "evidence_is_verbatim": true
+        "answer": "no, treated separately"
       },
       "training_meetings_counted": {
-        "answer": "yes",
-        "evidence": "counts quality, training, meetings, and schedule adherence",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       }
     },
-    "confidence": "medium",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Call Centre Helper",
@@ -2363,33 +1733,23 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Occupancy",
-    "quote": "Occupancy (%) = (Total Contact Handling Time ÷ Total Logged Time) x100",
     "numerator": "Total contact handling time (talk + hold + wrap)",
     "denominator": "Total logged time",
     "answers": {
       "hold_in_numerator": {
-        "answer": "yes",
-        "evidence": "“Call-related activity” includes talk time, hold time and wrap time.",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "acw_in_numerator": {
-        "answer": "yes",
-        "evidence": "same sentence ('wrap time')",
-        "evidence_is_verbatim": false
+        "answer": "yes"
       },
       "denominator_type": {
-        "answer": "logged-in time",
-        "evidence": "÷ Total Logged Time",
-        "evidence_is_verbatim": true
+        "answer": "logged-in time"
       },
       "breaks_aux_in_denominator": {
-        "answer": "not stated",
-        "evidence": "Prose narrows it to time 'while they are logged in and expected to be taking calls'; the formula just says Total Logged Time.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Same page gives a second 'equivalent' form: 'Occupancy (%) = (Total Intensity (Erlangs) ÷ Raw Advisors) x100'. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2399,28 +1759,20 @@
     "accessed": "2026-11-29",
     "term": "utilization",
     "source_term": "Utilisation",
-    "quote": "Utilisation (%) = (Total Logged-in Time ÷ Total Shift Time) x100",
     "numerator": "Total logged-in time (handling or available)",
     "denominator": "Total shift time, excluding external shrinkage",
     "answers": {
       "numerator": {
-        "answer": "logged-in time (handle plus available)",
-        "evidence": "utilisation instead represents the amount of time that advisors spend logged-in, handling and expecting contacts",
-        "evidence_is_verbatim": true
+        "answer": "logged-in time (handle plus available)"
       },
       "denominator": {
-        "answer": "shift time, less external shrinkage; described as paid",
-        "evidence": "while all internal shrinkage activities are part of the “total shift time”, time taken for external shrinkage activities should not be included. This includes things like paid breaks, absence and lateness.",
-        "evidence_is_verbatim": true
+        "answer": "shift time, less external shrinkage; described as paid"
       },
       "training_meetings": {
-        "answer": "in denominator, not numerator",
-        "evidence": "utilisation calculations include all the time spent on internal shrinkage activities, not just logged-in time",
-        "evidence_is_verbatim": true
+        "answer": "in denominator, not numerator"
       }
     },
-    "confidence": "high",
-    "notes": "The page's summary bullet words it differently: 'The percentage of total shift time that advisors are logged in, including time spent on internal shrinkage activities like training and meetings.' Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2430,28 +1782,20 @@
     "accessed": "2026-11-29",
     "term": "utilization",
     "source_term": "Agent Utilisation",
-    "quote": "Agent Utilisation (%) = (Total Logged In Time ÷ Total Shift Time) × 100.",
     "numerator": "Total logged-in time",
-    "denominator": "Total shift time (called 'Total Paid Time' in the prose)",
+    "denominator": "Total shift time which the prose on the page calls total paid time",
     "answers": {
       "numerator": {
-        "answer": "logged-in time (handle plus available)",
-        "evidence": "the total amount of time its advisors are available to help, or are productively helping customers [...] This is called this “Logged-in Time”.",
-        "evidence_is_verbatim": true
+        "answer": "logged-in time (handle plus available)"
       },
       "denominator": {
-        "answer": "paid shift time",
-        "evidence": "the total number of shift minutes that their advisors have been paid to be in the contact centre over the same period. Let’s call this “Total Paid Time”.",
-        "evidence_is_verbatim": true
+        "answer": "paid shift time"
       },
       "training_meetings": {
-        "answer": "in denominator, not numerator",
-        "evidence": "The remaining time would be made up of internal shrinkage activities.",
-        "evidence_is_verbatim": true
+        "answer": "in denominator, not numerator"
       }
     },
-    "confidence": "high",
-    "notes": "Page: 'the industry is not yet 100% aligned on these metrics.' Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2461,33 +1805,23 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Agent Occupancy Rate",
-    "quote": "Agent Occupancy Rate (%) = Total handling time ÷ Total logged time × 100",
     "numerator": "Total handling time (call-related activity: talk, hold, ACW)",
     "denominator": "Total logged (signed-in) time",
     "answers": {
       "hold_in_numerator": {
-        "answer": "yes",
-        "evidence": "call-related activities, such as talk time, hold time, and after-call work (ACW)",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "acw_in_numerator": {
-        "answer": "yes",
-        "evidence": "same",
-        "evidence_is_verbatim": false
+        "answer": "yes"
       },
       "denominator_type": {
-        "answer": "logged-in time",
-        "evidence": "compared to their total logged-in time",
-        "evidence_is_verbatim": true
+        "answer": "logged-in time"
       },
       "breaks_aux_in_denominator": {
-        "answer": "not stated",
-        "evidence": "'the total amount of time all advisors have spent “signed in”'",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Same page leads with 'Occupancy = (Traffic Intensity (Erlangs) ÷ Raw Agents) × 100'. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2497,28 +1831,20 @@
     "accessed": "2026-11-29",
     "term": "utilization",
     "source_term": "Agent Utilisation Rate",
-    "quote": "Formula: (Total handle time ÷ Total logged-in time) × 100",
     "numerator": "Total handle time",
     "denominator": "Total logged-in time",
     "answers": {
       "numerator": {
-        "answer": "handle only",
-        "evidence": "This shows how much of an agent’s time is spent actively helping customers — whether on calls or doing related work like post-call notes.",
-        "evidence_is_verbatim": true
+        "answer": "handle only"
       },
       "denominator": {
-        "answer": "logged-in",
-        "evidence": "÷ Total logged-in time",
-        "evidence_is_verbatim": true
+        "answer": "logged-in"
       },
       "training_meetings": {
-        "answer": "no",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "no"
       }
     },
-    "confidence": "high",
-    "notes": "Guest blog post hosted on Call Centre Helper ('Call Centre Helper is not responsible for the content of these guest blog posts'). This is the formula Call Centre Helper's own articles call occupancy; the site's own utilisation formula is logged-in ÷ shift time. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2528,33 +1854,23 @@
     "accessed": "2026-11-29",
     "term": "occupancy",
     "source_term": "Occupancy Rate",
-    "quote": "Formula: (Total time on calls + After-call work) ÷ Total logged-in time × 100",
     "numerator": "Total time on calls + after-call work",
-    "denominator": "Total logged-in time (the page's summary table says 'Total Available Time')",
+    "denominator": "Total logged-in time ; the page's summary table gives total available time instead",
     "answers": {
       "hold_in_numerator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "acw_in_numerator": {
-        "answer": "yes",
-        "evidence": "+ After-call work",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "denominator_type": {
-        "answer": "logged-in time; table says available time",
-        "evidence": "(Total Time on Calls + After Call Work) / Total Available Time x 100",
-        "evidence_is_verbatim": true
+        "answer": "logged-in time; table says available time"
       },
       "breaks_aux_in_denominator": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Guest blog post hosted on Call Centre Helper ('Call Centre Helper is not responsible for the content of these guest blog posts'). The page states two different denominators for the same metric (table vs numbered list), and its utilisation and occupancy formulas are near-identical. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2564,43 +1880,29 @@
     "accessed": "2026-11-29",
     "term": "aht",
     "source_term": "Average Handle Time (AHT)",
-    "quote": "Formula: (Talk time + Hold time + After-call work) ÷ Total number of calls",
     "numerator": "Talk + hold + after-call work",
     "denominator": "Total number of calls",
     "answers": {
       "talk_included": {
-        "answer": "yes",
-        "evidence": "Talk time",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "hold_included": {
-        "answer": "yes",
-        "evidence": "Hold time",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "acw_included": {
-        "answer": "yes",
-        "evidence": "After-call work",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "divided_by": {
-        "answer": "'total number of calls' (handled/answered/offered not specified)",
-        "evidence": "÷ Total number of calls",
-        "evidence_is_verbatim": true
+        "answer": "'total number of calls' (handled/answered/offered not specified)"
       },
       "transfer_rule": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "chat_email_rule": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Guest blog post hosted on Call Centre Helper ('Call Centre Helper is not responsible for the content of these guest blog posts'). Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2610,28 +1912,20 @@
     "accessed": "2026-11-29",
     "term": "service_level",
     "source_term": "Service Level",
-    "quote": "Formula: (Number of calls answered within target time ÷ Total calls answered) × 100",
     "numerator": "Calls answered within target time",
     "denominator": "Total calls answered",
     "answers": {
       "denominator": {
-        "answer": "answered",
-        "evidence": "÷ Total calls answered",
-        "evidence_is_verbatim": true
+        "answer": "answered"
       },
       "abandons_within_threshold": {
-        "answer": "removed (abandons not in the formula at all)",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "removed (abandons not in the formula at all)"
       },
       "short_abandon_threshold": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Guest blog post hosted on Call Centre Helper ('Call Centre Helper is not responsible for the content of these guest blog posts'). Directly contradicts Call Centre Helper's own service level article (denominator 'Number of Calls Offered'). Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2641,23 +1935,17 @@
     "accessed": "2026-11-29",
     "term": "abandonment_rate",
     "source_term": "Call Abandonment Rate",
-    "quote": "Formula: (Number of abandoned calls ÷ Total inbound calls) × 100",
     "numerator": "Abandoned calls",
     "denominator": "Total inbound calls",
     "answers": {
       "denominator": {
-        "answer": "total inbound calls",
-        "evidence": "÷ Total inbound calls",
-        "evidence_is_verbatim": true
+        "answer": "total inbound calls"
       },
       "short_abandons_excluded": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Guest blog post hosted on Call Centre Helper ('Call Centre Helper is not responsible for the content of these guest blog posts'). Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2667,28 +1955,20 @@
     "accessed": "2026-11-29",
     "term": "shrinkage",
     "source_term": "Shrinkage",
-    "quote": "Shrinkage (%) = (Total Hours of External Shrinkage + Total Hours of Internal Shrinkage ) ÷ Total Hours Available × 100",
     "numerator": "External shrinkage hours (sickness, holiday, public holidays, paid breaks, absenteeism, lateness) + internal shrinkage hours (team meetings, coaching, training, one-to-ones, system downtime, etc.)",
     "denominator": "Total hours available (not defined as paid, scheduled or logged-in)",
     "answers": {
       "denominator": {
-        "answer": "'Total Hours Available' (undefined)",
-        "evidence": "divide the total shrinkage hours (internal shrinkage plus external shrinkage) by the number of hours available",
-        "evidence_is_verbatim": true
+        "answer": "'Total Hours Available' (undefined)"
       },
       "paid_leave_holiday_included": {
-        "answer": "yes",
-        "evidence": "Holiday [...] Public holidays [...] Paid breaks (if applicable)",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "training_meetings_counted": {
-        "answer": "yes",
-        "evidence": "Team meetings [...] Coaching [...] Training",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       }
     },
-    "confidence": "high",
-    "notes": "Page: 'Shrinkage is normally expressed across a complete 12-month period.' Its definition line: 'Shrinkage is the reduction of staff from a theoretical level if a full-time equivalent was able to work all year.' Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2698,28 +1978,20 @@
     "accessed": "2026-11-29",
     "term": "shrinkage",
     "source_term": "Shrinkage",
-    "quote": "Shrinkage % = Number of agents needed to take calls ÷ Number of agents available",
-    "numerator": "As printed: number of agents needed to take calls",
-    "denominator": "As printed: number of agents available",
+    "numerator": "The number of agents needed to take calls",
+    "denominator": "The number of agents available",
     "answers": {
       "denominator": {
-        "answer": "agent headcount, not time",
-        "evidence": "Number of agents available",
-        "evidence_is_verbatim": true
+        "answer": "agent headcount, not time"
       },
       "paid_leave_holiday_included": {
-        "answer": "not stated",
-        "evidence": "Mentions 'out sick or late to their shift'.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "training_meetings_counted": {
-        "answer": "yes",
-        "evidence": "on break, attending team meetings, doing after-call work, out sick or late to their shift",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       }
     },
-    "confidence": "low",
-    "notes": "Low confidence because the page contradicts itself: prose says 'the number of agents actively taking calls divided by the number of agents who are not available for any reason'; the worked example says '30 agents are not available ... a shrinkage percentage of 100/30, or 30%'; the formula says needed ÷ available. Counts after-call work as shrinkage. Vendor-contributed article. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "low"
   },
   {
     "source": "Call Centre Helper",
@@ -2729,43 +2001,29 @@
     "accessed": "2026-11-29",
     "term": "aht",
     "source_term": "Average Handling Time (AHT)",
-    "quote": "Average Handling Time (AHT) = (Total Talk Time + Total Hold Time + Total Wrap Time) ÷ Number of Calls Handled",
     "numerator": "Total talk + total hold + total wrap time",
     "denominator": "Number of calls handled",
     "answers": {
       "talk_included": {
-        "answer": "yes",
-        "evidence": "Total Talk Time",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "hold_included": {
-        "answer": "yes",
-        "evidence": "You need to make sure that you include Hold Time in the calculation",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "acw_included": {
-        "answer": "yes",
-        "evidence": "Total Wrap Time",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "divided_by": {
-        "answer": "handled",
-        "evidence": "÷ Number of Calls Handled",
-        "evidence_is_verbatim": true
+        "answer": "handled"
       },
       "transfer_rule": {
-        "answer": "not stated",
-        "evidence": "Transfers are discussed only as agent gaming behaviour.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "chat_email_rule": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2775,18 +2033,14 @@
     "accessed": "2026-11-29",
     "term": "acw_wrap",
     "source_term": "Wrap time / After-Call Work",
-    "quote": "Wrap-up time may also be known as Wrap Time or After-Call Work time.",
     "numerator": "",
     "denominator": "",
     "answers": {
       "acw_same_as_wrap": {
-        "answer": "yes",
-        "evidence": "This is known as wrap-up or after-call work (ACW).",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       }
     },
-    "confidence": "medium",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "medium"
   },
   {
     "source": "Call Centre Helper",
@@ -2796,43 +2050,29 @@
     "accessed": "2026-11-29",
     "term": "aht",
     "source_term": "Average Handling Time (AHT)",
-    "quote": "Average Handling Time (AHT) = (Total Call Durations + Total Wrap Times) ÷ Number of Calls Handled",
     "numerator": "Total call durations + total wrap times",
     "denominator": "Number of calls handled",
     "answers": {
       "talk_included": {
-        "answer": "yes (as call duration)",
-        "evidence": "Total Call Durations",
-        "evidence_is_verbatim": true
+        "answer": "yes (as call duration)"
       },
       "hold_included": {
-        "answer": "not named",
-        "evidence": "Hold is not a separate term here, unlike the site's dedicated AHT article.",
-        "evidence_is_verbatim": false
+        "answer": "not named"
       },
       "acw_included": {
-        "answer": "yes",
-        "evidence": "Total Wrap Times",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "divided_by": {
-        "answer": "handled",
-        "evidence": "÷ Number of Calls Handled",
-        "evidence_is_verbatim": true
+        "answer": "handled"
       },
       "transfer_rule": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "chat_email_rule": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Wording differs from the dedicated AHT article on the same site (no explicit hold term). Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2842,33 +2082,23 @@
     "accessed": "2026-11-29",
     "term": "service_level",
     "source_term": "Service Level",
-    "quote": "Service Level = (Number of Calls Answered Within the Service Level Threshold ÷ Number of Calls Offered) x 100",
     "numerator": "Calls answered within the service level threshold",
     "denominator": "Calls offered",
     "answers": {
       "denominator": {
-        "answer": "offered",
-        "evidence": "÷ Number of Calls Offered",
-        "evidence_is_verbatim": true
+        "answer": "offered"
       },
       "abandons_within_threshold": {
-        "answer": "counted as misses (stay in the denominator)",
-        "evidence": "An abandoned call is a call that has been offered and you had the chance to answer it.",
-        "evidence_is_verbatim": true
+        "answer": "counted as misses (stay in the denominator)"
       },
       "short_abandon_threshold": {
-        "answer": "optional, 5 seconds",
-        "evidence": "Some algorithms ignore short abandoned durations of less than 5 seconds in their service level calculations.",
-        "evidence_is_verbatim": true
+        "answer": "optional, 5 seconds"
       },
       "interval_crediting": {
-        "answer": "not stated",
-        "evidence": "Only: 'A new service level should be calculated for each new reporting period, which for most contact centres would be every half hour'.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "The revised formula excluding short abandons is shown only as an image (caption 'The Service Level Formula that takes short abandoned calls into account'), so it is not quoted. An image alt text reads: 'A green tick is above 'abandoned calls have a negative impact on service level''. Timing 'starts post-IVR selection'. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2878,28 +2108,20 @@
     "accessed": "2026-11-29",
     "term": "schedule_adherence",
     "source_term": "Schedule Adherence",
-    "quote": "Adherence = (Minutes in Adherence ÷ Total Scheduled Minutes) x100",
     "numerator": "Minutes in adherence",
     "denominator": "Total scheduled minutes",
     "answers": {
       "minutes_or_interval": {
-        "answer": "minutes in the scheduled state",
-        "evidence": "Minutes in Adherence",
-        "evidence_is_verbatim": true
+        "answer": "minutes in the scheduled state"
       },
       "denominator": {
-        "answer": "scheduled time",
-        "evidence": "÷ Total Scheduled Minutes",
-        "evidence_is_verbatim": true
+        "answer": "scheduled time"
       },
       "exceptions_excluded": {
-        "answer": "sanctioned activities count as adherent",
-        "evidence": "sanctioned activities like meetings and coaching are considered adherent when they are carried out during scheduled hours",
-        "evidence_is_verbatim": true
+        "answer": "sanctioned activities count as adherent"
       }
     },
-    "confidence": "high",
-    "notes": "Also: 'In most contact centres that use a modern WFM system, schedule adherence will be automatically calculated at specific intervals.' Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2909,28 +2131,20 @@
     "accessed": "2026-11-29",
     "term": "schedule_conformance",
     "source_term": "Conformance",
-    "quote": "Conformance = (Working Minutes ÷ Scheduled Minutes) x100",
     "numerator": "Total minutes worked",
     "denominator": "Total minutes scheduled",
     "answers": {
       "total_actual_over_total_scheduled": {
-        "answer": "yes",
-        "evidence": "Conformance looks at the total amount of time the agent worked (65 minutes) and divides that by the total amount of time they were scheduled to work (60 minutes)",
-        "evidence_is_verbatim": true
+        "answer": "yes"
       },
       "capped": {
-        "answer": "no",
-        "evidence": "their conformance is over 100% because they worked longer than their shift",
-        "evidence_is_verbatim": true
+        "answer": "no"
       },
       "by_activity": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2940,28 +2154,20 @@
     "accessed": "2026-11-29",
     "term": "schedule_conformance",
     "source_term": "Conformance",
-    "quote": "Conformance = (Time Worked by the Advisor ÷ Time the Advisor Was Paid to Work) x 100",
     "numerator": "Time worked by the advisor",
     "denominator": "Time the advisor was paid to work",
     "answers": {
       "total_actual_over_total_scheduled": {
-        "answer": "no: actual over paid",
-        "evidence": "Contact centre conformance is a percentage measure of the time that an advisor works with respect to the time that they are being paid to work.",
-        "evidence_is_verbatim": true
+        "answer": "no: actual over paid"
       },
       "capped": {
-        "answer": "not stated",
-        "evidence": "",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       },
       "by_activity": {
-        "answer": "no; training and meetings count as worked",
-        "evidence": "all the time an advisor spends in training, one-to-ones and meetings contributes towards their conformance rate",
-        "evidence_is_verbatim": true
+        "answer": "no; training and meetings count as worked"
       }
     },
-    "confidence": "high",
-    "notes": "Disagrees with the site's adherence article, whose conformance denominator is scheduled minutes. This page also restates adherence as 'Adherence = (Time in Adherence ÷ Scheduled Time) x 100'. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   },
   {
     "source": "Call Centre Helper",
@@ -2971,32 +2177,22 @@
     "accessed": "2026-11-29",
     "term": "attrition",
     "source_term": "Attrition Rate",
-    "quote": "Attrition Rate % = (Number of employees that left during period) ÷ (Average number of employees for period) × 100.",
     "numerator": "Employees that left during the period",
     "denominator": "Average number of employees for the period = (starting + finishing headcount) ÷ 2",
     "answers": {
       "denominator": {
-        "answer": "average headcount = (start + end) / 2",
-        "evidence": "taking the starting number of employees for the period, adding that to the finishing number of employees for the period, and dividing the result by two",
-        "evidence_is_verbatim": true
+        "answer": "average headcount = (start + end) / 2"
       },
       "annualised": {
-        "answer": "period is usually a year; no annualising factor given",
-        "evidence": "For most, the period is a full calendar year.",
-        "evidence_is_verbatim": true
+        "answer": "period is usually a year; no annualising factor given"
       },
       "internal_moves_excluded": {
-        "answer": "tracked separately",
-        "evidence": "It can also help to have a grasp on internal attrition (when employees move internally)",
-        "evidence_is_verbatim": true
+        "answer": "tracked separately"
       },
       "training_period_leavers_excluded": {
-        "answer": "not stated",
-        "evidence": "A separate 'New Employee Attrition Rate (%)' covers joiners in the past 12 months.",
-        "evidence_is_verbatim": false
+        "answer": "not stated"
       }
     },
-    "confidence": "high",
-    "notes": "Also gives voluntary and involuntary variants on the same denominator. The site's forum thread 'COPC Attrition Calculation' (copc-attrition-calculation-206958.htm) asks for the COPC formula and contains no answer. Quote machine-checked against the page text fetched on 2026-11-29 (whitespace normalised; '[...]' marks an ellipsis)."
+    "confidence": "high"
   }
 ]

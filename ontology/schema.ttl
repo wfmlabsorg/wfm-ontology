@@ -148,7 +148,7 @@ wfm:recommended a rdf:Property ;
 
 wfm:PublishedDefinition a rdfs:Class ;
     rdfs:label "Published definition"@en ;
-    rdfs:comment "A definition of a measure as one source publishes it, with its wording and where it was read. It is evidence of usage, not a ruling. Identified as DEF-nnnn."@en .
+    rdfs:comment "A definition of a measure as one source publishes it, with a reading of what it computes and where it was read. It is evidence of usage, not a ruling. Identified as DEF-nnnn."@en .
 
 wfm:defines a rdf:Property ;
     rdfs:domain wfm:PublishedDefinition ; rdfs:range wfm:Measure ;
@@ -158,8 +158,8 @@ wfm:defines a rdf:Property ;
 wfm:publisher a rdf:Property ; rdfs:domain wfm:PublishedDefinition ; rdfs:label "publisher"@en .
 wfm:sourceTerm a rdf:Property ; rdfs:domain wfm:PublishedDefinition ; rdfs:label "source term"@en ;
     rdfs:comment "The name the source uses."@en .
-wfm:quote a rdf:Property ; rdfs:domain wfm:PublishedDefinition ; rdfs:label "quote"@en ;
-    rdfs:comment "The source's own words or formula, kept short."@en .
+wfm:reading a rdf:Property ; rdfs:domain wfm:PublishedDefinition ; rdfs:label "reading"@en ;
+    rdfs:comment "What the source computes, in this project's own words. The source's wording is not reproduced; the link leads to it."@en .
 wfm:accessed a rdf:Property ; rdfs:domain wfm:PublishedDefinition ; rdfs:range xsd:date ; rdfs:label "accessed"@en .
 
 wfm:matchesExactly a rdf:Property ;
