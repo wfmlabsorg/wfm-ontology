@@ -47,7 +47,7 @@ The rules for adding or changing terms are in [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Testing it against the questions
 
-`bun tools/questions.ts` runs the [competency questions](docs/competency-questions.md) against the ontology and reports which are answered, partly answered, or not yet answerable. It runs on every pull request, so a change that stops a question being answerable fails.
+`bun tools/questions.ts` runs the [competency questions](docs/competency-questions.md) against the ontology and reports which are answered, partly answered, or not yet answerable. Each question is tested on one concrete case, and the run fails if that case stops working. It runs on every pull request.
 
 ## Comparing two variants
 

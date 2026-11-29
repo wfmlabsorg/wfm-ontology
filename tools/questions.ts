@@ -52,7 +52,7 @@ const Q: Record<number, Q> = {
   27: { status: "answered", test: () => { const mapped = defs.filter(d => ["matchesExactly", "matchesClosely", "candidate"].some(p => m.refs(d, WFM + p).length)); ok(mapped.length > 0, "mapped definitions exist"); return `${mapped.length} published definitions map to one or more variants`; } },
   28: { status: "answered", test: () => { const un = defs.filter(d => m.isTrue(d, WFM + "unmatched")); ok(un.every(d => m.values(d, SKOS + "note").length > 0), "each unmatched definition says what it computes"); return `${un.length} published definitions match no variant`; } },
   29: { status: "answered", test: () => { const hit = identify(leavesOf("0027"), leavesOf("0012")); ok(hit.length === 1 && hit[0] === W("0092"), "in-work over logged-in time is WFM-0092"); const amb = identify(sides(m, W("0076")).numLeaves, sides(m, W("0076")).denLeaves); return `in-work over logged-in time is ${short(hit[0])}; ${amb.length} match for attrition's first form`; } },
-  30: { status: "answered", test: () => { ok(m.problems.length === 0, "the ontology loads with no reference problems"); return "enforced by bun run check on every change"; } },
+  30: { status: "answered", test: () => { const r = Bun.spawnSync(["bun", "tools/check.ts"]); ok(r.exitCode === 0, "bun tools/check.ts reports problems"); return "the full structural check passes"; } },
 };
 
 const text = readFileSync("docs/competency-questions.md", "utf8");
