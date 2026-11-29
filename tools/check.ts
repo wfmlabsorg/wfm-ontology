@@ -16,6 +16,12 @@ const errors: string[] = [];
 const short = (iri: string) => iri.replace(WFM, "wfm:");
 const values = (s: string, p: string) => store.getObjects(s, p, null).map(o => o.value);
 const fail = (s: string, msg: string) => errors.push(`${short(s)}: ${msg}`);
+// References must be IRIs. A literal that merely spells an IRI is reported, not accepted.
+const refs = (s: string, p: string) => store.getObjects(s, p, null).filter(o => {
+  if (o.termType === "NamedNode") return true;
+  fail(s, `${short(p)} must point to a term, not the text "${o.value}"`);
+  return false;
+}).map(o => o.value);
 
 const components = store.getSubjects(RDF_TYPE, WFM + "TimeComponent", null).map(s => s.value).sort();
 const set = new Set(components);
@@ -39,16 +45,19 @@ for (const c of components) {
 // Structure: one root, every parent exists, no cycles.
 const parent = new Map<string, string>();
 for (const c of components) {
-  const p = values(c, WFM + "partOf");
+  const p = refs(c, WFM + "partOf");
   if (p.length > 1) fail(c, "is part of more than one component; the partition requires one parent");
   if (p.length === 1) { if (set.has(p[0])) parent.set(c, p[0]); else fail(c, `is part of ${short(p[0])}, which is not a time component`); }
 }
 const roots = components.filter(c => !parent.has(c));
 if (roots.length !== 1) errors.push(`expected one root component, found ${roots.length}: ${roots.map(short).join(", ")}`);
-for (const c of components) {
-  const seen = new Set<string>(); let n: string | undefined = c;
-  while (n) { if (seen.has(n)) { fail(c, "is in a part-of cycle"); break; } seen.add(n); n = parent.get(n); }
-}
+// Ancestors of a component, nearest first. Stops at a cycle, so every later walk terminates.
+const ancestors = (c: string): { path: string[]; cyclic: boolean } => {
+  const path: string[] = [], seen = new Set([c]);
+  for (let n = parent.get(c); n; n = parent.get(n)) { if (seen.has(n)) return { path, cyclic: true }; seen.add(n); path.push(n); }
+  return { path, cyclic: false };
+};
+for (const c of components) if (ancestors(c).cyclic) fail(c, "is in a part-of cycle");
 
 // Partition: a component with parts has at least two, or it is not a split.
 const children = new Map<string, string[]>();
@@ -67,16 +76,15 @@ for (let n = 1; n <= 6; n++) if (!tierOf.has(n)) errors.push(`no component holds
 for (let n = 2; n <= 6; n++) {
   const c = tierOf.get(n), up = tierOf.get(n - 1);
   if (!c || !up) continue;
-  let a = parent.get(c); while (a && a !== up) a = parent.get(a);
-  if (!a) fail(c, `tier ${n} is not inside tier ${n - 1} (${short(up)})`);
+  if (!ancestors(c).path.includes(up)) fail(c, `tier ${n} is not inside tier ${n - 1} (${short(up)})`);
 }
 
 // Shrinkage on a paid basis is everything outside productive time (tier 5).
 // Every leaf out there must say whether it is planned or unplanned; nothing inside productive time may.
 const productive = tierOf.get(5);
-const inside = (c: string) => { let n: string | undefined = c; while (n) { if (n === productive) return true; n = parent.get(n); } return false; };
+const inside = (c: string) => c === productive || (!!productive && ancestors(c).path.includes(productive));
 for (const c of components) {
-  const leaf = !children.has(c), cls = values(c, WFM + "planningClass");
+  const leaf = !children.has(c), cls = refs(c, WFM + "planningClass");
   if (cls.some(v => ![WFM + "Planned", WFM + "Unplanned"].includes(v))) fail(c, "planning class must be wfm:Planned or wfm:Unplanned");
   if (leaf && !inside(c) && cls.length !== 1) fail(c, "is a leaf outside productive time and needs exactly one planning class");
   if (inside(c) && cls.length) fail(c, "is inside productive time and must not carry a planning class");

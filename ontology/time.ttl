@@ -63,7 +63,8 @@ wfm:WFM-0009 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
     wfm:partOf wfm:WFM-0008 ; wfm:planningClass wfm:Unplanned ;
     skos:prefLabel "Absence against a scheduled shift"@en ;
     skos:altLabel "Absenteeism"@en , "Unplanned absence"@en , "No-show"@en ;
-    skos:definition "A whole scheduled shift, or the remainder of one, that the agent did not work."@en .
+    skos:definition "A scheduled shift the agent did not work at all."@en ;
+    skos:scopeNote "A shift that was started late or left early is counted under late start or early finish, not here."@en .
 
 wfm:WFM-0010 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
     wfm:partOf wfm:WFM-0008 ; wfm:planningClass wfm:Unplanned ;
@@ -157,7 +158,8 @@ wfm:WFM-0024 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
     wfm:partOf wfm:WFM-0015 ; wfm:planningClass wfm:Unplanned ;
     skos:prefLabel "Unscheduled auxiliary time"@en ;
     skos:altLabel "Unproductive aux time"@en , "Personal time"@en ;
-    skos:definition "Time in a non-productive state that matches no scheduled activity."@en .
+    skos:definition "Time in a non-productive state that matches no scheduled activity and falls under no other non-productive component."@en ;
+    skos:scopeNote "The fallback. A break that runs over is break overrun; an outage is unscheduled system outage."@en .
 
 # ---- Tier 5 ---------------------------------------------------------------
 
