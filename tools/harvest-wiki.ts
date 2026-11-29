@@ -21,7 +21,9 @@ async function list(listName: string, prefix: string, extra: string) {
 }
 async function text(title: string): Promise<string> {
   const r = await get(`action=query&prop=revisions&rvprop=content&rvslots=main&titles=${encodeURIComponent(title)}`);
-  return r.query.pages[0]?.revisions?.[0]?.slots?.main?.content ?? "";
+  const content = r.query.pages[0]?.revisions?.[0]?.slots?.main?.content;
+  if (!content) throw new Error(`No readable content for "${title}"; nothing was written for it`);
+  return content;
 }
 const plain = (s: string) => s.replace(/<ref[^>]*>[\s\S]*?<\/ref>|<ref[^>]*\/>/g, "").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/'{2,}/g, "").replace(/<\/?code>/g, "").replace(/\s+/g, " ").trim();
 const csv = (rows: string[][]) => rows.map(r => r.map(c => /[",\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(",")).join("\n") + "\n";
@@ -54,6 +56,7 @@ for (const line of gl.split("\n")) {
   if (paren) [name, alt] = paren[1].length <= paren[2].length ? [paren[2], paren[1]] : [paren[1], paren[2]];
   terms.push([name, alt, plain(m[2]), link ? PAGE(link) : ""]);
 }
+if (!terms.length) throw new Error("WFM Glossary parsed to zero terms; glossary-terms.csv left as it was");
 await Bun.write("harvest/glossary-terms.csv", csv([["term", "abbreviation_or_alternative", "definition_as_published", "wiki_page"], ...terms]));
 
 // 4. Time tiers from the Agent Time Accounting Model.
@@ -65,6 +68,7 @@ for (const line of atam.split("\n")) {
   const cells = m[3].split("||").map(plain);
   tiers.push([m[1], m[2], cells[0] ?? "", cells[1] ?? "", cells[2] ?? ""]);
 }
+if (!tiers.length) throw new Error("Agent Time Accounting Model parsed to zero tiers; time-tiers.csv left as it was");
 await Bun.write("harvest/time-tiers.csv", csv([["tier", "name", "holds", "instrument_class", "leaves_before_next_tier"], ...tiers]));
 
 console.log(`articles ${titles.length} · seed pages ${seeds.length} · redirects ${map.length} · glossary terms ${terms.length} · time tiers ${tiers.length}`);

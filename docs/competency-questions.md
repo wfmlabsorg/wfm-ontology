@@ -40,10 +40,10 @@ Draft 0.1. Each question will gain an identifier, the terms it depends on and it
 
 ## Comparability and mappings
 
-26. Are two named variants of a measure comparable, and if not, which component makes them differ?
+26. Are two named variants of a measure comparable, and if not, what makes them differ: a component, the counting rule or the roll-up rule?
 27. Given a published definition from a glossary or standard, which variant does it correspond to: the same, close, or only related?
 28. Which published sources define a term in a way that matches no recorded variant?
-29. Given the numerator and denominator a system reports, which variant is it computing?
+29. Given the numerator, denominator, counting rule and roll-up rule a system reports, which variant is it computing? When the rules are not known, which variants remain candidates?
 
 ## The ontology itself
 
