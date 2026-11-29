@@ -1,0 +1,94 @@
+// Builds the readable term index and the distribution files from ontology/.
+// Usage: bun tools/build.ts          writes docs/terms.md, dist/wfm-ontology.ttl, dist/wfm-ontology.jsonld
+//        bun tools/build.ts --check  exits 1 if docs/terms.md is out of date
+import { Writer } from "n3";
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { load, sides, short, WFM, SKOS } from "./model";
+
+const m = load();
+const id = (s: string) => s.replace(WFM, "");
+const one = (s: string, p: string) => m.values(s, p)[0] ?? "";
+const alt = (s: string) => m.values(s, SKOS + "altLabel").sort();
+const link = (s: string) => `[${m.label(s)}](#${id(s).toLowerCase()})`;
+const head = (s: string, level = "###") => `${level} <a id="${id(s).toLowerCase()}"></a>${m.label(s)} \`${id(s)}\``;
+const body = (s: string) => {
+  const l = [one(s, SKOS + "definition")];
+  if (alt(s).length) l.push(`Also called: ${alt(s).join(", ")}.`);
+  for (const n of m.values(s, SKOS + "scopeNote")) l.push(`Note: ${n}`);
+  return l;
+};
+const defs = m.ofType("PublishedDefinition");
+const backing = (v: string) => {
+  const n = (p: string) => defs.filter(d => m.refs(d, WFM + p).includes(v)).length;
+  const e = n("matchesExactly"), c = n("matchesClosely"), k = n("candidate");
+  return e + c + k ? `Published definitions: ${e} exact, ${c} close, ${k} possible.` : "Published definitions: none recorded.";
+};
+
+const out: string[] = ["# Terms", "", "Generated from `ontology/` by `bun tools/build.ts`. Do not edit by hand.", "",
+  "Every term is draft until the first release. Identifiers are permanent once released.", ""];
+
+const tree = (title: string, kind: "time" | "count") => {
+  out.push(`## ${title}`, "");
+  const roots = m.quantities.filter(q => m.kind(q) === kind && !m.parent.has(q));
+  const walk = (q: string, depth: number) => {
+    const plan = m.refs(q, WFM + "planningClass").map(short).join("").replace("wfm:", "").toLowerCase();
+    out.push(`${"  ".repeat(depth)}- ${link(q)} \`${id(q)}\`${plan ? ` (${plan})` : ""}`);
+    for (const k of (m.children.get(q) ?? []).sort()) walk(k, depth + 1);
+  };
+  for (const r of roots.sort()) walk(r, 0);
+  out.push("");
+  for (const q of m.quantities.filter(q => m.kind(q) === kind)) {
+    out.push(head(q), "", ...body(q));
+    const p = m.parent.get(q); if (p) out.push(`Part of: ${link(p)}.`);
+    const dep = m.refs(q, WFM + "dependsOn"); if (dep.length) out.push(`Depends on: ${dep.map(link).join(", ")}.`);
+    out.push("");
+  }
+};
+tree("Time components", "time");
+tree("Counts", "count");
+
+out.push("## Parameters", "");
+for (const p of m.ofType("Parameter")) out.push(head(p), "", ...body(p), "");
+
+out.push("## Measures", "");
+const list = (inc: string[], exc: string[]) => inc.map(link).join(" + ") + (exc.length ? " less " + exc.map(link).join(", ") : "");
+for (const me of m.ofType("Measure")) {
+  out.push(head(me), "", ...body(me), "");
+  for (const v of m.ofType("MeasureVariant").filter(v => m.refs(v, WFM + "variantOf").includes(me))) {
+    const s = sides(m, v);
+    out.push(head(v, "####") + (m.isTrue(v, WFM + "recommended") ? " (recommended)" : ""), "", ...body(v));
+    if (s.formula.length) out.push(`Formula: ${s.formula[0]}.`);
+    else out.push(`Numerator: ${list(s.num.inc, s.num.exc)}.`, `Denominator: ${list(s.den.inc, s.den.exc)}.`);
+    const roll = m.refs(v, WFM + "rollUp"), cr = m.refs(v, WFM + "countingRule");
+    if (roll.length) out.push(`Roll-up: ${m.label(roll[0])}.`);
+    if (cr.length) out.push(`Counting rule: ${m.label(cr[0])}.`);
+    if (s.params.size) out.push(`Depends on: ${[...s.params].map(link).join(", ")}.`);
+    out.push(backing(v), "");
+  }
+}
+// One statement per line, so each reads as its own paragraph on GitHub.
+const md = out.map(l => (l && !l.startsWith("#") && !l.startsWith("-") && !l.startsWith("  ") ? l + "  " : l)).join("\n").replace(/[ ]+\n\n/g, "\n\n") + "\n";
+
+if (process.argv.includes("--check")) {
+  const cur = existsSync("docs/terms.md") ? readFileSync("docs/terms.md", "utf8") : "";
+  if (cur !== md) { console.error("docs/terms.md is out of date. Run: bun run build"); process.exit(1); }
+  console.log("✓ docs/terms.md is up to date");
+} else {
+  writeFileSync("docs/terms.md", md);
+  mkdirSync("dist", { recursive: true });
+  const prefixes = { wfm: WFM, skos: SKOS, rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#", rdfs: "http://www.w3.org/2000/01/rdf-schema#", dct: "http://purl.org/dc/terms/", xsd: "http://www.w3.org/2001/XMLSchema#" };
+  const w = new Writer({ prefixes });
+  w.addQuads(m.store.getQuads(null, null, null, null));
+  w.end((_e, ttl) => writeFileSync("dist/wfm-ontology.ttl", ttl));
+  // JSON-LD, expanded form: one node per subject.
+  const nodes = new Map<string, any>();
+  for (const q of m.store.getQuads(null, null, null, null)) {
+    const n = nodes.get(q.subject.value) ?? { "@id": q.subject.value }; nodes.set(q.subject.value, n);
+    const o: any = q.object.termType === "NamedNode" ? { "@id": q.object.value }
+      : { "@value": q.object.value, ...((q.object as any).language ? { "@language": (q.object as any).language } : (q.object as any).datatype?.value && !(q.object as any).datatype.value.endsWith("#string") ? { "@type": (q.object as any).datatype.value } : {}) };
+    if (q.predicate.value.endsWith("#type")) (n["@type"] ??= []).push(q.object.value);
+    else (n[q.predicate.value] ??= []).push(o);
+  }
+  writeFileSync("dist/wfm-ontology.jsonld", JSON.stringify([...nodes.values()], null, 1) + "\n");
+  console.log(`✓ docs/terms.md (${md.split("\n").length} lines) · dist/wfm-ontology.ttl · dist/wfm-ontology.jsonld (${nodes.size} nodes)`);
+}

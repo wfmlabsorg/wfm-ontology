@@ -1,0 +1,58 @@
+# Contributing
+
+These are the rules the ontology is built by. They apply to people and to software agents alike. `bun run check` enforces the ones marked (checked).
+
+## What belongs here
+
+- Generic knowledge about contact-centre workforce management, from public sources.
+- Nothing from an employer, a client or a vendor's confidential material. If you cannot link to it publicly, it does not go in.
+
+## Identifiers
+
+- Every term has an identifier of the form `WFM-0001` (checked). Take the next free number. Numbers carry no meaning.
+- Published definitions use `DEF-0001` (checked).
+- Until the first release, identifiers may still change. After it, an identifier is never reused and never changes meaning. A term that is replaced is marked `deprecated` and points to what replaces it. It is not deleted.
+
+## Every term
+
+- One preferred label, one definition, a status (checked).
+- No name, preferred or alternative, may point to two terms (checked). If practitioners use one name for two things, give it to neither and say so in a note on each.
+- Definitions are written for this project in plain words. Do not copy a source's definition as ours.
+
+## Time components and counts
+
+- Parts of one parent do not overlap and together make up all of it. Each part has one parent (checked).
+- Write each definition so that no minute, and no contact, could fit two siblings. Where two could apply, say in a note which one takes it.
+- A leaf of paid time outside productive time says whether it is planned or unplanned (checked).
+
+## Measures and variants
+
+- A measure is the name people use. It has no formula. Every distinct computation is a variant.
+- A new variant is justified by a source that computes it that way. Give the source (checked).
+- State the numerator and denominator as quantities wherever possible, so the arithmetic can be compared by software. Use a text formula only when the computation is not one sum over another.
+- Two variants of one measure may not have the same arithmetic and rules (checked).
+- State what a result depends on: thresholds as parameters, the roll-up rule, and the counting rule where the source gives one.
+- At most one variant of a measure is recommended (checked). Recommending is the maintainer's decision and needs a written reason.
+
+## Published definitions
+
+- Record what a source says: publisher, the term it uses, a short quote, the link, the date read (checked). Quote only as much as is needed to show the computation.
+- Read the page itself. Never quote a search result or a summary.
+- Map it one way (checked): exactly, closely, as one of several candidates, or to none.
+  - **Exactly** means the source states both parts and they are the variant's. Any filter, boundary or scope the source adds makes it close, not exact.
+  - **Closely** needs a note saying what is unstated or different.
+  - **Candidates** are for a source that does not say enough to choose. List every variant it could mean.
+  - **Unmatched** means no variant has this computation. Say what it is. If several sources share it, add the variant.
+- A published definition is evidence of usage. It never changes what a variant means.
+
+## Making a change
+
+1. Branch from `main`. Never commit to `main`.
+2. Edit the Turtle files in `ontology/`.
+3. Run `bun run check`, then `bun run build` to refresh `docs/terms.md`.
+4. Open a pull request. Say what you added, what you read, and which calls were judgement.
+5. Both checks must pass. A maintainer merges.
+
+## Competency questions
+
+`docs/competency-questions.md` lists what the ontology must be able to answer. A change that makes one of them answerable should say so. A release is ready when they all are.
