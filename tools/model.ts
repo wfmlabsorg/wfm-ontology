@@ -25,13 +25,19 @@ export function load(dir = "ontology") {
   const ofType = (t: string) => store.getSubjects(RDF_TYPE, WFM + t, null).map(s => s.value).sort();
   const label = (s: string) => values(s, SKOS + "prefLabel")[0] ?? short(s);
 
-  const components = ofType("TimeComponent");
-  const isComponent = new Set(components);
+  const components = ofType("TimeComponent"), counts = ofType("Count");
+  const isComponent = new Set(components), isCount = new Set(counts);
+  const quantities = [...components, ...counts];
+  const kind = (q: string) => (isComponent.has(q) ? "time" : isCount.has(q) ? "count" : "none");
   const parent = new Map<string, string>();
-  for (const c of components) {
+  for (const c of quantities) {
     const p = refs(c, WFM + "partOf");
-    if (p.length > 1) fail(c, "is part of more than one component; the partition requires one parent");
-    if (p.length === 1) { if (isComponent.has(p[0])) parent.set(c, p[0]); else fail(c, `is part of ${short(p[0])}, which is not a time component`); }
+    if (p.length > 1) fail(c, "is part of more than one quantity; a split requires one parent");
+    if (p.length === 1) {
+      if (kind(p[0]) === "none") fail(c, `is part of ${short(p[0])}, which is not a quantity`);
+      else if (kind(p[0]) !== kind(c)) fail(c, `is part of ${short(p[0])}, but one is time and the other is a count`);
+      else parent.set(c, p[0]);
+    }
   }
   const children = new Map<string, string[]>();
   for (const [c, p] of parent) children.set(p, [...(children.get(p) ?? []), c]);
@@ -43,6 +49,7 @@ export function load(dir = "ontology") {
     return { path, cyclic: false };
   };
   const within = (c: string, top: string) => c === top || ancestors(c).path.includes(top);
+  const root = (c: string) => ancestors(c).path.at(-1) ?? c;
   // The leaf components under a component. Guarded against cycles.
   const leaves = (c: string, seen = new Set<string>()): string[] => {
     if (seen.has(c)) return []; seen.add(c);
@@ -56,7 +63,7 @@ export function load(dir = "ontology") {
     return out;
   };
 
-  return { store, problems, fail, values, refs, ofType, label, components, isComponent, parent, children, ancestors, within, leaves, quantity };
+  return { store, problems, fail, values, refs, ofType, label, components, counts, quantities, isComponent, isCount, kind, parent, children, ancestors, within, root, leaves, quantity };
 }
 export type Model = ReturnType<typeof load>;
 
@@ -65,5 +72,9 @@ export function sides(m: Model, v: string) {
   const g = (p: string) => m.refs(v, WFM + p);
   const num = { inc: g("numeratorIncludes"), exc: g("numeratorExcludes") };
   const den = { inc: g("denominatorIncludes"), exc: g("denominatorExcludes") };
-  return { num, den, count: g("denominatorCount"), numLeaves: m.quantity(num.inc, num.exc), denLeaves: m.quantity(den.inc, den.exc) };
+  const numLeaves = m.quantity(num.inc, num.exc), denLeaves = m.quantity(den.inc, den.exc);
+  // Parameters the variant's result depends on. Stated on the variant, not derived: a total can be
+  // independent of a threshold even though the parts it is made of are split by one.
+  const params = new Set(g("dependsOn"));
+  return { num, den, numLeaves, denLeaves, params, formula: m.values(v, WFM + "formula").map(f => f.trim()) };
 }

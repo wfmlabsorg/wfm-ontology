@@ -14,18 +14,25 @@ function compare(a: string, b: string) {
     if (onlyA.length) out.push(`  ${name}: only the first counts ${names(onlyA)}`);
     if (onlyB.length) out.push(`  ${name}: only the second counts ${names(onlyB)}`);
   };
-  part("numerator", A.numLeaves, B.numLeaves);
-  if (A.count.join() !== B.count.join()) out.push(`  denominator: ${A.count.length ? names(A.count) : "time"} against ${B.count.length ? names(B.count) : "time"}`);
-  else part("denominator", A.denLeaves, B.denLeaves);
+  const fa = A.formula[0], fb = B.formula[0];
+  if (fa || fb) {
+    if (fa !== fb) out.push(`  formula: ${fa ?? "a ratio of quantities"}\n       against: ${fb ?? "a ratio of quantities"}`);
+  } else {
+    part("numerator", A.numLeaves, B.numLeaves);
+    part("denominator", A.denLeaves, B.denLeaves);
+  }
   for (const [p, what] of [["rollUp", "roll-up rule"], ["countingRule", "counting rule"]] as const) {
     const x = m.refs(a, WFM + p).map(short).join() || "not stated", y = m.refs(b, WFM + p).map(short).join() || "not stated";
     if (x !== y) out.push(`  ${what}: ${x} against ${y}`);
   }
   console.log(`${short(a)}  ${m.label(a)}\n${short(b)}  ${m.label(b)}`);
   const unstated = !m.refs(a, WFM + "countingRule").length && !m.refs(b, WFM + "countingRule").length;
-  console.log(out.length ? `Not comparable:\n${out.join("\n")}\n`
-    : unstated ? "Same components and roll-up rule. Neither states a counting rule, so comparability is not confirmed.\n"
-    : "Comparable: same components and same rules.\n");
+  console.log(out.length ? `Not comparable:\n${out.join("\n")}`
+    : unstated ? "Same arithmetic. Neither states a counting rule, so comparability is not confirmed."
+    : "Comparable: same arithmetic and same rules.");
+  const params = new Set([...A.params, ...B.params]);
+  if (params.size) console.log(`Depends on: ${names(params)}. Figures compare only where these are set the same.`);
+  console.log();
 }
 
 const args = process.argv.slice(2);
