@@ -2,7 +2,7 @@
 
 The questions the ontology must be able to answer. They are the acceptance test for a release: a question counts as passed when it can be answered from the ontology alone, by a query, without reading prose.
 
-Draft 0.1. Each question will gain an identifier, the terms it depends on and its query as the ontology is built.
+Draft 0.1. The questions are run by `bun tools/questions.ts`, which answers each from the data for a concrete case, checks the answer, and reports each question as answered, partly answered or not yet answerable. It runs on every pull request. As of 29 November 2026: 25 answered, 3 partly, 2 not yet.
 
 ## Terms and names
 

@@ -32,6 +32,7 @@ These are the rules the ontology is built by. They apply to people and to softwa
 - State the numerator and denominator as quantities wherever possible, so the arithmetic can be compared by software. Use a text formula only when the computation is not one sum over another.
 - Two variants of one measure may not have the same arithmetic and rules (checked).
 - State what a result depends on: thresholds as parameters, the roll-up rule, and the counting rule where the source gives one.
+- A deprecated term names the term that replaces it (checked).
 - At most one variant of a measure is recommended (checked). Recommending is the maintainer's decision and needs a written reason.
 
 ## Published definitions
@@ -50,7 +51,7 @@ These are the rules the ontology is built by. They apply to people and to softwa
 
 1. Branch from `main`. Never commit to `main`.
 2. Edit the Turtle files in `ontology/`.
-3. Run `bun run check`, then `bun run build` to refresh `docs/terms.md`.
+3. Run `bun run check` and `bun run questions`, then `bun run build` to refresh `docs/terms.md`.
 4. Open a pull request. Say what you added, what you read, and which calls were judgement.
 5. Both checks must pass. A maintainer merges.
 

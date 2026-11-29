@@ -186,3 +186,7 @@ wfm:arithmeticOf a rdf:Property ;
     rdfs:domain wfm:PublishedDefinition ; rdfs:range wfm:MeasureVariant ;
     rdfs:label "arithmetic of"@en ;
     rdfs:comment "The source names one measure but its computation is a variant of a different measure. Used only on an unmatched definition."@en .
+
+wfm:replacedBy a rdf:Property ;
+    rdfs:label "replaced by"@en ;
+    rdfs:comment "On a deprecated term, the term to use instead."@en .
