@@ -51,7 +51,7 @@ The rules for adding or changing terms are in [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Seeing what sources say
 
-`bun tools/coverage.ts` lists, for each measure, the published definitions that match each variant exactly, closely or possibly, and those that match none. `bun tools/coverage.ts WFM-0035` shows one measure. A published definition is evidence of how a source uses a term. It is quoted briefly, with a link and the date it was read, and it is not a ruling.
+`bun tools/coverage.ts` lists, for each measure, the published definitions that match each variant exactly, closely or possibly, and those that match none. `bun tools/coverage.ts WFM-0035` shows one measure. A published definition is evidence of how a source uses a term. Each is given as this project's reading of the source, with a link and the date it was read. The source's wording is not reproduced, and a reading is not a ruling.
 
 ## Licence
 

@@ -118,10 +118,11 @@ const definitions = m.ofType("PublishedDefinition");
 const variantsOf = new Map<string, string>();
 for (const v of variants) { const of = refs(v, WFM + "variantOf"); if (of.length === 1) variantsOf.set(v, of[0]); }
 for (const d of definitions) {
+  if (values(d, WFM + "quote").length) fail(d, "carries a quote; third-party wording is not reproduced here, give a reading in our own words");
   if (!/^DEF-\d{4}$/.test(d.replace(WFM, ""))) fail(d, "identifier is not of the form DEF-nnnn");
   const me = refs(d, WFM + "defines");
   if (me.length !== 1 || !isMeasure.has(me[0])) { fail(d, "must define exactly one measure"); continue; }
-  for (const p of ["publisher", "sourceTerm", "quote", "accessed"]) {
+  for (const p of ["publisher", "sourceTerm", "reading", "accessed"]) {
     const v = values(d, WFM + p);
     if (v.length !== 1 || !v[0].trim()) fail(d, `needs exactly one ${p}`);
   }

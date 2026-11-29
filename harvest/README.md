@@ -17,9 +17,7 @@ Produced by `bun tools/harvest-wiki.ts` from [wiki.wfmlabs.org](https://wiki.wfm
 
 ## From outside sources
 
-`external-definitions.json` holds 90 definitions of ten terms from 14 public sources, collected on 29 November 2026: platform documentation, vendor glossaries and practitioner references. Each entry has the source's own wording, the link, and a reading of its numerator and denominator. Every quote was checked against the page text fetched that day. `external-sources-skipped.json` lists the sources that could not be read and why.
-
-The quotes are short extracts kept as evidence of usage. They belong to their publishers and are not covered by this project's licence.
+`external-definitions.json` holds readings of 90 definitions of ten terms from 14 public sources, collected on 29 November 2026: platform documentation, vendor glossaries and practitioner references. Each entry has the link, the term the source uses, and this project's reading of its numerator, its denominator and what it says on specific points. The sources' own wording is not reproduced here. `external-sources-skipped.json` lists the sources that could not be read and why.
 
 The mapping of each entry to a variant is in `ontology/mappings.ttl`. Six entries are about whether after-call work and wrap-up are the same thing; they are evidence for alternative names and are not mapped.
 

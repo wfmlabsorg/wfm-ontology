@@ -36,8 +36,9 @@ These are the rules the ontology is built by. They apply to people and to softwa
 
 ## Published definitions
 
-- Record what a source says: publisher, the term it uses, a short quote, the link, the date read (checked). Quote only as much as is needed to show the computation.
-- Read the page itself. Never quote a search result or a summary.
+- Record what a source says: publisher, the term it uses, a reading of what it computes, the link, the date read (checked).
+- Do not reproduce a source's wording, however short (checked). Write the reading in your own words; the link leads the reader to the original.
+- Read the page itself. Never rely on a search result or a summary.
 - Map it one way (checked): exactly, closely, as one of several candidates, or to none.
   - **Exactly** means the source states both parts and they are the variant's. Any filter, boundary or scope the source adds makes it close, not exact.
   - **Closely** needs a note saying what is unstated or different.
