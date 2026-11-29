@@ -1,2 +1,39 @@
-# wfm-ontology
-An open ontology for contact-centre workforce management: terms, time components and measure definitions with permanent IDs
+# WFM Ontology
+
+An open ontology for contact-centre workforce management, maintained by [WFM Labs](https://wfmlabs.org).
+
+The profession uses terms such as average handle time, occupancy, utilization and shrinkage as if each had one meaning. Each has several. Two operations can report "occupancy" computed on different denominators and never notice. This project gives every term, every time component and every distinct way of computing a measure a permanent identifier, so that people and software can say exactly which one they mean and tell whether two figures are comparable.
+
+**Status: pre-release.** Nothing here is stable yet. Version 0.1 is in progress.
+
+## What it will hold
+
+| Layer | Contents |
+|---|---|
+| Vocabulary | Each concept with a preferred label, alternative names and a plain definition |
+| Time components | The partition of paid time, with shrinkage categories as a hierarchy inside it |
+| Things | Agent, queue, skill, interval, schedule, forecast, activity code |
+| Measures | Each distinct formula as its own variant: numerator, denominator, counting rule, roll-up rule |
+| Mappings | How published glossaries and standards relate to each variant: same, close, or related |
+| Checks | Validation rules, and the competency questions the ontology must answer |
+
+The ontology does not pick one winning definition per term. It records the variants in use, recommends one, and says why.
+
+## Principles
+
+- **Permanent identifiers.** Terms are identified as `WFM-0001` and so on, under `https://wfmlabs.org/ontology/`. An identifier is never reused. A term that is replaced is deprecated, not deleted. These addresses are reserved and do not resolve yet.
+- **Generic only.** No employer, client or vendor-confidential material. Sources are public.
+- **Tested.** [Competency questions](docs/competency-questions.md) are the acceptance test for every release.
+- **Small core first.** Version 0.1 targets 100 to 150 concepts and about 25 measures.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `docs/` | Competency questions and design notes |
+| `harvest/` | Raw material gathered from public sources. Not the ontology |
+| `tools/` | Scripts, run with [bun](https://bun.sh) |
+
+## Licence
+
+[Creative Commons Attribution 4.0 International](LICENSE). Use it, adapt it, build products on it; credit WFM Labs.
