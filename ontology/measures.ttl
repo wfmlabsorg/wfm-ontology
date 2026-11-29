@@ -174,7 +174,7 @@ wfm:WFM-0051 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     skos:prefLabel "Average handle time: voice, talk plus hold plus after-contact work"@en ;
     skos:definition "Talk time, hold time and after-contact work on voice contacts, divided by handled voice contacts."@en ;
     wfm:numeratorIncludes wfm:WFM-0028 ;
-    wfm:denominatorCount wfm:WFM-0034 ;
+    wfm:denominatorIncludes wfm:WFM-0034 ;
     wfm:rollUp wfm:RatioOfSums ;
     skos:scopeNote "How transferred contacts count, and which interval a contact's time is credited to, are not yet stated."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Average_Handle_Time> , <https://wiki.wfmlabs.org/wiki/The_Definitions_Register> .
@@ -184,7 +184,7 @@ wfm:WFM-0052 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     skos:prefLabel "Average handle time: chat, agent work time"@en ;
     skos:definition "Chat in-work time divided by handled chat sessions. This is agent work time, not the elapsed length of the session."@en ;
     wfm:numeratorIncludes wfm:WFM-0032 ;
-    wfm:denominatorCount wfm:WFM-0034 ;
+    wfm:denominatorIncludes wfm:WFM-0034 ;
     wfm:rollUp wfm:RatioOfSums ;
     dct:source <https://wiki.wfmlabs.org/wiki/The_Definitions_Register> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
 
@@ -193,6 +193,6 @@ wfm:WFM-0053 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     skos:prefLabel "Average handle time: asynchronous work, touch time"@en ;
     skos:definition "Asynchronous in-work time divided by handled items. Time an item waits in a queue or sits open and untouched is not counted."@en ;
     wfm:numeratorIncludes wfm:WFM-0033 ;
-    wfm:denominatorCount wfm:WFM-0034 ;
+    wfm:denominatorIncludes wfm:WFM-0034 ;
     wfm:rollUp wfm:RatioOfSums ;
     dct:source <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> , <https://wiki.wfmlabs.org/wiki/Average_Handle_Time> .

@@ -3,12 +3,13 @@
 import { load, sides, short, WFM, SKOS } from "./model";
 
 const m = load();
-const { fail, values, refs, components, parent, children, ancestors, within } = m;
+const { fail, values, refs, components, counts, quantities, parent, children, ancestors, within } = m;
 const ID = /^WFM-\d{4}$/;
 const errors = m.problems;
 
-const measures = m.ofType("Measure"), variants = m.ofType("MeasureVariant"), counts = m.ofType("Count");
-const terms = [...components, ...measures, ...variants, ...counts];
+const measures = m.ofType("Measure"), variants = m.ofType("MeasureVariant"), parameters = m.ofType("Parameter");
+const terms = [...components, ...measures, ...variants, ...counts, ...parameters];
+const isParameter = new Set(parameters);
 
 // Every content term: identifier, one preferred label, one definition, a status, and names that are its own.
 const labelOwner = new Map<string, string>();
@@ -31,7 +32,8 @@ for (const t of new Set(terms)) {
 // Time components: one root, no cycles, real splits.
 const roots = components.filter(c => !parent.has(c));
 if (roots.length !== 1) errors.push(`expected one root component, found ${roots.length}: ${roots.map(short).join(", ")}`);
-for (const c of components) if (ancestors(c).cyclic) fail(c, "is in a part-of cycle");
+for (const c of quantities) if (ancestors(c).cyclic) fail(c, "is in a part-of cycle");
+for (const t of new Set(terms)) for (const d of refs(t, WFM + "dependsOn")) if (!isParameter.has(d)) fail(t, `depends on ${short(d)}, which is not a parameter`);
 for (const [p, kids] of children) if (kids.length === 1) fail(p, `has a single part (${short(kids[0])}); a partition needs at least two`);
 
 // Tiers: 1 to 6, each used once, and each tier nested inside the one before.
@@ -59,7 +61,7 @@ for (const c of components) {
 }
 
 // Measure variants.
-const isMeasure = new Set(measures), isCount = new Set(counts);
+const isMeasure = new Set(measures);
 const rollUpRules = new Set(m.ofType("RollUpRule")), countingRules = new Set(m.ofType("CountingRule"));
 const recommended = new Map<string, string[]>(), variantCount = new Map<string, number>();
 const signature = new Map<string, string>();
@@ -69,31 +71,39 @@ for (const v of variants) {
   variantCount.set(of[0], (variantCount.get(of[0]) ?? 0) + 1);
   if (values(v, WFM + "recommended").includes("true")) recommended.set(of[0], [...(recommended.get(of[0]) ?? []), v]);
   const roll = refs(v, WFM + "rollUp"), counting = refs(v, WFM + "countingRule");
-  if (roll.length !== 1) fail(v, "needs exactly one roll-up rule");
+  const s = sides(m, v), structured = s.num.inc.length + s.num.exc.length + s.den.inc.length + s.den.exc.length > 0;
+  if (s.formula.length > 1) fail(v, "has more than one formula");
+  if (structured && s.formula.length) fail(v, "has both a formula and a numerator or denominator; use one");
+  if (!structured && !s.formula.length) fail(v, "needs a numerator and denominator, or a formula");
+  if (structured && roll.length !== 1) fail(v, "needs exactly one roll-up rule");
+  if (roll.length > 1) fail(v, "has more than one roll-up rule");
   if (counting.length > 1) fail(v, "has more than one counting rule");
   for (const r of roll) if (!rollUpRules.has(r)) fail(v, `roll-up rule ${short(r)} is not a roll-up rule`);
   for (const r of counting) if (!countingRules.has(r)) fail(v, `counting rule ${short(r)} is not a counting rule`);
   if (!m.store.getObjects(v, "http://purl.org/dc/terms/source", null).length) fail(v, "needs at least one source");
 
-  const s = sides(m, v);
   const side = (name: string, inc: string[], exc: string[]) => {
-    for (const c of [...inc, ...exc]) if (!m.isComponent.has(c)) fail(v, `${name} refers to ${short(c)}, which is not a time component`);
+    for (const c of [...inc, ...exc]) if (m.kind(c) === "none") fail(v, `${name} refers to ${short(c)}, which is not a quantity`);
+    if (new Set([...inc, ...exc].map(m.kind)).size > 1) fail(v, `${name} mixes time and counts`);
     for (const a of inc) for (const b of inc) if (a !== b && within(a, b)) fail(v, `${name} includes ${short(a)} and ${short(b)}, which overlap`);
     for (const e of exc) if (!inc.some(i => e !== i && within(e, i))) fail(v, `${name} excludes ${short(e)}, which is not inside anything it includes`);
   };
-  side("numerator", s.num.inc, s.num.exc);
-  side("denominator", s.den.inc, s.den.exc);
-  if (!s.numLeaves.size) fail(v, "numerator is empty");
-  if (s.count.length && s.den.inc.length) fail(v, "has both a time denominator and a count denominator");
-  if (s.count.length > 1 || s.count.some(c => !isCount.has(c))) fail(v, "denominator count must be exactly one count");
-  if (!s.count.length) {
+  if (structured) {
+    side("numerator", s.num.inc, s.num.exc);
+    side("denominator", s.den.inc, s.den.exc);
+    if (!s.numLeaves.size) fail(v, "numerator is empty");
     if (!s.denLeaves.size) fail(v, "has no denominator");
-    // A share of time cannot exceed one: everything in the numerator must also be in the denominator.
-    const outside = [...s.numLeaves].filter(l => !s.denLeaves.has(l));
-    if (outside.length) fail(v, `numerator holds time that is not in the denominator: ${outside.map(short).join(", ")}`);
+    // When both parts are cut from the same whole the result is a share and cannot exceed one:
+    // everything in the numerator must also be in the denominator.
+    const rootsOf = (ls: Set<string>) => new Set([...ls].map(m.root));
+    const nr = rootsOf(s.numLeaves), dr = rootsOf(s.denLeaves);
+    if (nr.size === 1 && dr.size === 1 && [...nr][0] === [...dr][0]) {
+      const outside = [...s.numLeaves].filter(l => !s.denLeaves.has(l));
+      if (outside.length) fail(v, `numerator holds what is not in the denominator: ${outside.map(short).join(", ")}`);
+    }
   }
   // Two variants of one measure with the same arithmetic and the same rules are one variant.
-  const key = [of[0], [...s.numLeaves].sort().join(" "), s.count.join(" ") || [...s.denLeaves].sort().join(" "), roll.sort().join(" "), counting.sort().join(" ")].join(" | ");
+  const key = [of[0], [...s.numLeaves].sort().join(" "), [...s.denLeaves].sort().join(" "), s.formula.join(" ").toLowerCase().replace(/\s+/g, " "), roll.sort().join(" "), counting.sort().join(" ")].join(" | ");
   if (signature.has(key)) fail(v, `computes the same thing as ${short(signature.get(key)!)}`);
   signature.set(key, v);
 }
@@ -104,4 +114,4 @@ for (const me of measures) {
 
 const leafCount = components.filter(c => !children.has(c)).length;
 if (errors.length) { console.error(errors.map(e => "✗ " + e).join("\n")); console.error(`\n${errors.length} problem(s)`); process.exit(1); }
-console.log(`✓ ${m.store.size} statements · ${components.length} time components (${leafCount} leaves) · ${measures.length} measures · ${variants.length} variants · ${counts.length} counts · ${labelOwner.size} distinct labels · 0 problems`);
+console.log(`✓ ${m.store.size} statements · ${components.length} time components (${leafCount} leaves) · ${counts.length} counts · ${parameters.length} parameters · ${measures.length} measures · ${variants.length} variants · ${labelOwner.size} distinct labels · 0 problems`);

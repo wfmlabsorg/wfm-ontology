@@ -7,17 +7,22 @@
 # The kinds of thing and the relationships the ontology uses.
 # Terms defined here have readable names. Content terms have WFM-nnnn identifiers.
 
-wfm:TimeComponent a rdfs:Class ;
+wfm:Quantity a rdfs:Class ;
     rdfs:subClassOf skos:Concept ;
+    rdfs:label "Quantity"@en ;
+    rdfs:comment "Something a measure adds up: a time component or a count."@en .
+
+wfm:TimeComponent a rdfs:Class ;
+    rdfs:subClassOf wfm:Quantity ;
     rdfs:label "Time component"@en ;
     rdfs:comment "A named portion of an agent's paid time. Every paid minute belongs to exactly one leaf time component."@en .
 
 wfm:partOf a rdf:Property ;
     rdfs:subPropertyOf skos:broader ;
-    rdfs:domain wfm:TimeComponent ;
-    rdfs:range wfm:TimeComponent ;
+    rdfs:domain wfm:Quantity ;
+    rdfs:range wfm:Quantity ;
     rdfs:label "part of"@en ;
-    rdfs:comment "The time in this component is contained in the time of the other. The components that are part of one parent do not overlap, and together they make up the whole of it."@en .
+    rdfs:comment "This quantity is contained in the other. The quantities that are part of one parent do not overlap, and together they make up the whole of it. A time component is part of a time component; a count is part of a count."@en .
 
 wfm:tier a rdf:Property ;
     rdfs:domain wfm:TimeComponent ;
@@ -60,9 +65,19 @@ wfm:MeasureVariant a rdfs:Class ;
     rdfs:comment "One distinct way of computing a measure. Two figures are comparable only if they are the same variant."@en .
 
 wfm:Count a rdfs:Class ;
-    rdfs:subClassOf skos:Concept ;
+    rdfs:subClassOf wfm:Quantity ;
     rdfs:label "Count"@en ;
-    rdfs:comment "A countable unit of work, such as a handled contact."@en .
+    rdfs:comment "A number of things, such as handled contacts or employees."@en .
+
+wfm:Parameter a rdfs:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Parameter"@en ;
+    rdfs:comment "A setting an operation chooses, such as an answer-time threshold. Two figures that depend on a parameter compare only when it is set the same."@en .
+
+wfm:dependsOn a rdf:Property ;
+    rdfs:range wfm:Parameter ;
+    rdfs:label "depends on"@en ;
+    rdfs:comment "The quantity or the variant's result changes when this parameter is set differently. On a variant it is stated outright, because a total can be independent of a threshold that splits its parts."@en .
 
 wfm:variantOf a rdf:Property ;
     rdfs:subPropertyOf skos:broader ;
@@ -70,27 +85,27 @@ wfm:variantOf a rdf:Property ;
     rdfs:label "variant of"@en .
 
 wfm:numeratorIncludes a rdf:Property ;
-    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:TimeComponent ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:Quantity ;
     rdfs:label "numerator includes"@en ;
-    rdfs:comment "A time component summed into the numerator. Listed components must not overlap."@en .
+    rdfs:comment "A quantity summed into the numerator. Listed quantities must not overlap, and must all be time or all be counts."@en .
 
 wfm:numeratorExcludes a rdf:Property ;
-    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:TimeComponent ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:Quantity ;
     rdfs:label "numerator excludes"@en ;
-    rdfs:comment "A time component taken out of the numerator. It must lie inside an included component."@en .
+    rdfs:comment "A quantity taken out of the numerator. It must lie inside an included quantity."@en .
 
 wfm:denominatorIncludes a rdf:Property ;
-    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:TimeComponent ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:Quantity ;
     rdfs:label "denominator includes"@en .
 
 wfm:denominatorExcludes a rdf:Property ;
-    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:TimeComponent ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:Quantity ;
     rdfs:label "denominator excludes"@en .
 
-wfm:denominatorCount a rdf:Property ;
-    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:Count ;
-    rdfs:label "denominator count"@en ;
-    rdfs:comment "The count the numerator is divided by, for measures stated as time per unit of work."@en .
+wfm:formula a rdf:Property ;
+    rdfs:domain wfm:MeasureVariant ;
+    rdfs:label "formula"@en ;
+    rdfs:comment "The computation in words and symbols, for a variant that cannot be stated as one sum of quantities over another."@en .
 
 wfm:RollUpRule a rdfs:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Roll-up rule"@en ;
     rdfs:comment "How a measure is combined across intervals, queues, agents or sites."@en .

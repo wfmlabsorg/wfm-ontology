@@ -30,7 +30,7 @@ The ontology does not pick one winning definition per term. It records the varia
 
 | Path | What |
 |---|---|
-| `ontology/` | The ontology, as Turtle files. `schema.ttl` holds the kinds of thing and relationships; `time.ttl` holds the time components; `measures.ttl` holds the measures and their variants |
+| `ontology/` | The ontology, as Turtle files. `schema.ttl` holds the kinds of thing and relationships; `time.ttl` holds the time components; `measures.ttl` the measures built on them; `contacts.ttl` the contact counts with service level and abandonment; `workforce.ttl` attrition, adherence, conformance and forecast accuracy |
 | `docs/` | Competency questions and design notes |
 | `harvest/` | Raw material gathered from public sources. Not the ontology |
 | `tools/` | Scripts, run with [bun](https://bun.sh) |
