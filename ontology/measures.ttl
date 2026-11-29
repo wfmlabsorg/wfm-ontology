@@ -50,7 +50,7 @@ wfm:WFM-0092 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:variantOf wfm:WFM-0035 ;
     skos:prefLabel "Occupancy: in-work time over logged-in time"@en ;
     skos:altLabel "Logon-time occupancy"@en ;
-    skos:definition "In-work time divided by logged-in time. Breaks, training, meetings and every other not-ready state while signed in are in the denominator, so the figure is lower than occupancy over productive time."@en ;
+    skos:definition "In-work time divided by logged-in time. Breaks, training, meetings and every other not-ready state while signed in are in the denominator, so the figure can be lower than occupancy over productive time."@en ;
     wfm:numeratorIncludes wfm:WFM-0027 ;
     wfm:denominatorIncludes wfm:WFM-0012 ;
     wfm:rollUp wfm:RatioOfSums ;
@@ -60,6 +60,7 @@ wfm:WFM-0093 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:variantOf wfm:WFM-0035 ;
     skos:prefLabel "Occupancy: in-work time over scheduled time"@en ;
     skos:definition "In-work time divided by scheduled time. Absence, lateness and every not-ready state are in the denominator."@en ;
+    skos:scopeNote "The cited source gives scheduled time for the attribute being reported on. It is read here as all scheduled time."@en ;
     wfm:numeratorIncludes wfm:WFM-0027 ;
     wfm:denominatorIncludes wfm:WFM-0007 ;
     wfm:rollUp wfm:RatioOfSums ;
@@ -131,7 +132,7 @@ wfm:WFM-0044 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:numeratorIncludes wfm:WFM-0012 ;
     wfm:denominatorIncludes wfm:WFM-0007 ;
     wfm:rollUp wfm:RatioOfSums ;
-    skos:scopeNote "Sources call the denominator shift time. It is read here as scheduled time."@en ;
+    skos:scopeNote "Sources call the denominator shift time. It is read here as scheduled time; one source leaves paid breaks, absence and lateness out of it."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Occupancy_and_the_Three_Utilizations> .
 
 wfm:WFM-0094 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
