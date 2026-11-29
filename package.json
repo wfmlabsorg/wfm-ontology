@@ -1,0 +1,15 @@
+{
+  "name": "wfm-ontology",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "bun tools/check.ts",
+    "harvest": "bun tools/harvest-wiki.ts"
+  },
+  "dependencies": {
+    "n3": "^2.13.12"
+  },
+  "devDependencies": {
+    "@types/n3": "^1.26.6"
+  }
+}

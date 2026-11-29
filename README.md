@@ -30,9 +30,14 @@ The ontology does not pick one winning definition per term. It records the varia
 
 | Path | What |
 |---|---|
+| `ontology/` | The ontology, as Turtle files. `schema.ttl` holds the kinds of thing and relationships; `time.ttl` holds the time components |
 | `docs/` | Competency questions and design notes |
 | `harvest/` | Raw material gathered from public sources. Not the ontology |
 | `tools/` | Scripts, run with [bun](https://bun.sh) |
+
+## Checking
+
+`bun install`, then `bun run check`. The check runs on every pull request. It confirms that each term has one identifier, one preferred label and one definition, that no name points to two terms, and that the time components form a single nested partition of paid time.
 
 ## Licence
 

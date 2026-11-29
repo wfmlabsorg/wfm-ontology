@@ -1,0 +1,48 @@
+@prefix wfm:  <https://wfmlabs.org/ontology/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# The kinds of thing and the relationships the ontology uses.
+# Terms defined here have readable names. Content terms have WFM-nnnn identifiers.
+
+wfm:TimeComponent a rdfs:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Time component"@en ;
+    rdfs:comment "A named portion of an agent's paid time. Every paid minute belongs to exactly one leaf time component."@en .
+
+wfm:partOf a rdf:Property ;
+    rdfs:subPropertyOf skos:broader ;
+    rdfs:domain wfm:TimeComponent ;
+    rdfs:range wfm:TimeComponent ;
+    rdfs:label "part of"@en ;
+    rdfs:comment "The time in this component is contained in the time of the other. The components that are part of one parent do not overlap, and together they make up the whole of it."@en .
+
+wfm:tier a rdf:Property ;
+    rdfs:domain wfm:TimeComponent ;
+    rdfs:range xsd:integer ;
+    rdfs:label "tier"@en ;
+    rdfs:comment "The component's position in the six nested tiers of the time ledger, from 1 (paid time) to 6 (in-work time)."@en .
+
+wfm:PlanningClass a rdfs:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Planning class"@en ;
+    rdfs:comment "Whether time away from work is known and scheduled in advance, or not."@en .
+
+wfm:Planned a wfm:PlanningClass ;
+    skos:prefLabel "Planned"@en ;
+    skos:definition "Scheduled in advance and built into the roster."@en .
+
+wfm:Unplanned a wfm:PlanningClass ;
+    skos:prefLabel "Unplanned"@en ;
+    skos:definition "Not scheduled in advance; estimated from history."@en .
+
+wfm:planningClass a rdf:Property ;
+    rdfs:domain wfm:TimeComponent ;
+    rdfs:range wfm:PlanningClass ;
+    rdfs:label "planning class"@en .
+
+wfm:status a rdf:Property ;
+    rdfs:label "status"@en ;
+    rdfs:comment "One of: draft, stable, deprecated."@en .
