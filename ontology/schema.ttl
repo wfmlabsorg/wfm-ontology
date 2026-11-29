@@ -190,3 +190,62 @@ wfm:arithmeticOf a rdf:Property ;
 wfm:replacedBy a rdf:Property ;
     rdfs:label "replaced by"@en ;
     rdfs:comment "On a deprecated term, the term to use instead."@en .
+
+# ---- Channels, units and direction ----------------------------------------
+
+wfm:Channel a rdfs:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Channel"@en ;
+    rdfs:comment "The medium a contact arrives and is worked on, such as voice or chat. A narrower channel is linked to its broader one with skos:broader."@en .
+
+wfm:channel a rdf:Property ;
+    rdfs:range wfm:Channel ;
+    rdfs:label "channel"@en ;
+    rdfs:comment "On a time component: the time is spent on contacts of this channel, and so is the time in each of its parts. On a measure variant: the variant is computed on contacts of this channel only. Variants of one measure on different channels are not rival definitions; they are the same idea measured on different work."@en .
+
+wfm:Unit a rdfs:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Unit"@en ;
+    rdfs:comment "The kind of number a measure variant produces."@en .
+
+wfm:Proportion a wfm:Unit ;
+    skos:prefLabel "Proportion"@en ;
+    skos:definition "One quantity divided by another of the same kind. It has no unit of its own and is often shown as a percentage."@en ;
+    skos:closeMatch <http://qudt.org/vocab/unit/UNITLESS> .
+
+wfm:TimePerContact a wfm:Unit ;
+    skos:prefLabel "Time per contact"@en ;
+    skos:definition "A duration for each contact, stated in seconds or minutes."@en .
+
+wfm:UnitOfForecastQuantity a wfm:Unit ;
+    skos:prefLabel "Unit of the forecast quantity"@en ;
+    skos:definition "The same unit as the thing being forecast: contacts when volume is forecast, seconds when handle time is."@en .
+
+wfm:unit a rdf:Property ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:Unit ; rdfs:label "unit"@en ;
+    rdfs:comment "Stated on every variant. Where the variant is a sum of quantities over another, the unit must agree with them: time over time and count over count are proportions, time over a count is time per contact."@en .
+
+wfm:Direction a rdfs:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Direction"@en ;
+    rdfs:comment "Which way a figure should move to be judged better. The directions recorded are proposed by this project and are open to review."@en .
+
+wfm:HigherIsBetter a wfm:Direction ;
+    skos:prefLabel "Higher is better"@en ;
+    skos:definition "A higher figure is the better result."@en .
+
+wfm:LowerIsBetter a wfm:Direction ;
+    skos:prefLabel "Lower is better"@en ;
+    skos:definition "A lower figure is the better result."@en .
+
+wfm:BestInRange a wfm:Direction ;
+    skos:prefLabel "Best within a range"@en ;
+    skos:definition "The figure is best inside a range an operation sets. Too high and too low each signal a problem."@en .
+
+wfm:BestNearZero a wfm:Direction ;
+    skos:prefLabel "Best near zero"@en ;
+    skos:definition "The figure is signed, and the closer to zero the better."@en .
+
+wfm:NoPreferredDirection a wfm:Direction ;
+    skos:prefLabel "No preferred direction"@en ;
+    skos:definition "Neither higher nor lower is better in itself. The figure is read together with other measures."@en .
+
+wfm:direction a rdf:Property ;
+    rdfs:range wfm:Direction ; rdfs:label "direction"@en ;
+    rdfs:comment "Stated on every measure. A variant states its own only where it differs from its measure's."@en .

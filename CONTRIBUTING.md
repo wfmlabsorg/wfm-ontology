@@ -32,6 +32,9 @@ These are the rules the ontology is built by. They apply to people and to softwa
 - State the numerator and denominator as quantities wherever possible, so the arithmetic can be compared by software. Use a text formula only when the computation is not one sum over another.
 - Two variants of one measure may not have the same arithmetic and rules (checked).
 - State what a result depends on: thresholds as parameters, the roll-up rule, and the counting rule where the source gives one.
+- Give every variant a unit. Where the variant is one sum of quantities over another, the unit must agree with them (checked).
+- Give every measure a direction. A variant states its own only where it differs. Directions are this project's proposals; say so when you add or change one.
+- A variant whose numerator is time on one channel states that channel (checked). Variants of one measure on different channels are not rivals.
 - A deprecated term names the term that replaces it (checked).
 - At most one variant of a measure is recommended (checked). Recommending is the maintainer's decision and needs a written reason.
 

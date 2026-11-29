@@ -1,0 +1,42 @@
+@prefix wfm:  <https://wfmlabs.org/ontology/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# Channels: the media contacts arrive and are worked on.
+# Sources: pages of the WFM Labs wiki, given as dct:source. All terms are draft.
+
+wfm:channels a skos:ConceptScheme ;
+    skos:prefLabel "Channels"@en ;
+    skos:definition "The media on which contacts arrive and are worked."@en .
+
+wfm:WFM-0099 a wfm:Channel ; skos:inScheme wfm:channels ; wfm:status "draft" ;
+    skos:prefLabel "Voice"@en ;
+    skos:altLabel "Phone"@en , "Telephone"@en ;
+    skos:definition "Live spoken conversation between a customer and an agent. An agent works one voice contact at a time."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Multi-Channel_and_Blended_Operations> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
+
+wfm:WFM-0100 a wfm:Channel ; skos:inScheme wfm:channels ; wfm:status "draft" ;
+    skos:prefLabel "Chat"@en ;
+    skos:altLabel "Live chat"@en , "Web chat"@en ;
+    skos:definition "Live written conversation in which the customer waits for each reply. An agent may work more than one chat session at a time."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Multi-Channel_and_Blended_Operations> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
+
+wfm:WFM-0101 a wfm:Channel ; skos:inScheme wfm:channels ; wfm:status "draft" ;
+    skos:prefLabel "Asynchronous work"@en ;
+    skos:altLabel "Deferred work"@en , "Non-real-time work"@en ;
+    skos:definition "Work on items that are not live conversations. The customer does not wait on the line for the reply, and an item can sit untouched between the times an agent works it."@en ;
+    skos:scopeNote "Messaging in which replies may come hours apart behaves as asynchronous work; messaging answered while the customer waits behaves as chat. It is not yet recorded as a channel of its own."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
+
+wfm:WFM-0102 a wfm:Channel ; skos:inScheme wfm:channels ; wfm:status "draft" ;
+    skos:broader wfm:WFM-0101 ;
+    skos:prefLabel "Email"@en ;
+    skos:definition "Asynchronous work on customer email."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Email_Handle_Time_Measurement> , <https://wiki.wfmlabs.org/wiki/Multi-Channel_and_Blended_Operations> .
+
+wfm:WFM-0103 a wfm:Channel ; skos:inScheme wfm:channels ; wfm:status "draft" ;
+    skos:broader wfm:WFM-0101 ;
+    skos:prefLabel "Case work"@en ;
+    skos:altLabel "Back-office work"@en ;
+    skos:definition "Asynchronous work on cases, tickets or other items that are not a message from a customer."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .

@@ -68,12 +68,14 @@ wfm:WFM-0061 a wfm:Count ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
 # ---- Service level --------------------------------------------------------
 
 wfm:WFM-0064 a wfm:Measure ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:direction wfm:HigherIsBetter ;
     skos:prefLabel "Service level"@en ;
     skos:altLabel "SL"@en , "Telephone service factor"@en , "TSF"@en ;
     skos:definition "The share of contacts answered within the service threshold."@en ;
     skos:scopeNote "Grade of service is sometimes used for this and sometimes for the probability of blocking or delay; it is not recorded as a label. A service level agreement is a contract and is a different thing."@en .
 
 wfm:WFM-0065 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:dependsOn wfm:WFM-0062 ;
     wfm:variantOf wfm:WFM-0064 ;
     skos:prefLabel "Service level: abandons counted as misses"@en ;
@@ -84,6 +86,7 @@ wfm:WFM-0065 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Service_Level> .
 
 wfm:WFM-0066 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:dependsOn wfm:WFM-0062 ;
     wfm:variantOf wfm:WFM-0064 ;
     skos:prefLabel "Service level: abandons removed"@en ;
@@ -94,6 +97,7 @@ wfm:WFM-0066 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Service_Level> .
 
 wfm:WFM-0067 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:dependsOn wfm:WFM-0062 ;
     wfm:variantOf wfm:WFM-0064 ;
     skos:prefLabel "Service level: abandons within the threshold counted as met"@en ;
@@ -104,6 +108,7 @@ wfm:WFM-0067 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Service_Level> .
 
 wfm:WFM-0095 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:dependsOn wfm:WFM-0062 , wfm:WFM-0063 ;
     wfm:variantOf wfm:WFM-0064 ;
     skos:prefLabel "Service level: short abandons removed, other abandons counted as misses"@en ;
@@ -116,11 +121,13 @@ wfm:WFM-0095 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
 # ---- Abandonment ----------------------------------------------------------
 
 wfm:WFM-0068 a wfm:Measure ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:direction wfm:LowerIsBetter ;
     skos:prefLabel "Abandonment rate"@en ;
     skos:altLabel "Abandon rate"@en , "Abandonment"@en , "ABA"@en ;
     skos:definition "The share of offered contacts that abandoned the queue."@en .
 
 wfm:WFM-0069 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0068 ;
     skos:prefLabel "Abandonment rate: all abandons"@en ;
     skos:definition "Abandoned contacts divided by offered contacts."@en ;
@@ -130,6 +137,7 @@ wfm:WFM-0069 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Abandonment> .
 
 wfm:WFM-0070 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:dependsOn wfm:WFM-0063 ;
     wfm:variantOf wfm:WFM-0068 ;
     skos:prefLabel "Abandonment rate: short abandons left out of the numerator"@en ;
@@ -141,6 +149,7 @@ wfm:WFM-0070 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Abandonment> .
 
 wfm:WFM-0096 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:dependsOn wfm:WFM-0063 ;
     wfm:variantOf wfm:WFM-0068 ;
     skos:prefLabel "Abandonment rate: short abandons left out of both parts"@en ;

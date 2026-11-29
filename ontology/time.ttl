@@ -184,6 +184,7 @@ wfm:WFM-0027 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
     skos:definition "Time attributable to a unit of work on any channel."@en .
 
 wfm:WFM-0028 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:channel wfm:WFM-0099 ;
     wfm:partOf wfm:WFM-0027 ;
     skos:prefLabel "Voice in-work time"@en ;
     skos:definition "In-work time on voice contacts: talk time, hold time and after-contact work."@en .
@@ -206,12 +207,14 @@ wfm:WFM-0031 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
     skos:definition "Work the agent completes immediately after a contact ends, before becoming available again."@en .
 
 wfm:WFM-0032 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:channel wfm:WFM-0100 ;
     wfm:partOf wfm:WFM-0027 ;
     skos:prefLabel "Chat in-work time"@en ;
     skos:altLabel "Chat focus time"@en ;
     skos:definition "In-work time on chat sessions, measured as the time the agent's attention is on a session."@en .
 
 wfm:WFM-0033 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:channel wfm:WFM-0101 ;
     wfm:partOf wfm:WFM-0027 ;
     skos:prefLabel "Asynchronous in-work time"@en ;
     skos:altLabel "Touch time"@en ;

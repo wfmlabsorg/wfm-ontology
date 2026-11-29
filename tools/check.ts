@@ -8,7 +8,8 @@ const ID = /^WFM-\d{4}$/;
 const errors = m.problems;
 
 const measures = m.ofType("Measure"), variants = m.ofType("MeasureVariant"), parameters = m.ofType("Parameter");
-const terms = [...components, ...measures, ...variants, ...counts, ...parameters];
+const channels = m.ofType("Channel");
+const terms = [...components, ...measures, ...variants, ...counts, ...parameters, ...channels];
 const isParameter = new Set(parameters);
 
 // Every content term: identifier, one preferred label, one definition, a status, and names that are its own.
@@ -68,6 +69,38 @@ for (const c of components) {
   if (inside(c) && cls.length) fail(c, "is inside productive time and must not carry a planning class");
 }
 
+// Channels: a broader channel must be a channel; only time components and variants are tagged with one.
+const isChannel = new Set(channels), isVariant = new Set(variants);
+for (const c of channels) {
+  const seen = new Set([c]);
+  for (let n = refs(c, SKOS + "broader")[0]; n; n = refs(n, SKOS + "broader")[0]) {
+    if (!isChannel.has(n)) { fail(c, `is narrower than ${short(n)}, which is not a channel`); break; }
+    if (seen.has(n)) { fail(c, "is in a broader-channel cycle"); break; }
+    seen.add(n);
+  }
+  if (refs(c, SKOS + "broader").length > 1) fail(c, "has more than one broader channel");
+  if (!m.store.getObjects(c, "http://purl.org/dc/terms/source", null).length) fail(c, "needs at least one source");
+}
+for (const q of m.store.getQuads(null, WFM + "channel", null, null)) {
+  const t = q.subject.value;
+  if (!m.isComponent.has(t) && !isVariant.has(t)) fail(t, "carries a channel, but only a time component or a measure variant may");
+  if (q.object.termType === "NamedNode" && !isChannel.has(q.object.value)) fail(t, `channel ${short(q.object.value)} is not a channel`);
+}
+for (const c of components) {
+  const own = refs(c, WFM + "channel"), up = ancestors(c).path.filter(a => refs(a, WFM + "channel").length);
+  if (own.length > 1) fail(c, "has more than one channel");
+  if (own.length && up.length) fail(c, `states a channel but already lies inside ${short(up[0])}, which states one; a channel is stated once, on the outermost component it applies to`);
+}
+
+// Units and directions.
+const units = new Set(m.ofType("Unit")), directions = new Set(m.ofType("Direction"));
+for (const q of m.store.getQuads(null, WFM + "direction", null, null)) {
+  const t = q.subject.value;
+  if (!isVariant.has(t) && !measures.includes(t)) fail(t, "carries a direction, but only a measure or a measure variant may");
+  if (q.object.termType === "NamedNode" && !directions.has(q.object.value)) fail(t, `direction ${short(q.object.value)} is not a direction`);
+}
+for (const me of measures) if (refs(me, WFM + "direction").length !== 1) fail(me, "needs exactly one direction");
+
 // Measure variants.
 const isMeasure = new Set(measures);
 const rollUpRules = new Set(m.ofType("RollUpRule")), countingRules = new Set(m.ofType("CountingRule"));
@@ -97,6 +130,27 @@ for (const v of variants) {
     for (const a of inc) for (const b of inc) if (a !== b && within(a, b)) fail(v, `${name} includes ${short(a)} and ${short(b)}, which overlap`);
     for (const e of exc) if (!inc.some(i => e !== i && within(e, i))) fail(v, `${name} excludes ${short(e)}, which is not inside anything it includes`);
   };
+  const unit = refs(v, WFM + "unit"), dir = refs(v, WFM + "direction"), chan = refs(v, WFM + "channel");
+  if (unit.length !== 1) fail(v, "needs exactly one unit");
+  for (const u of unit) if (!units.has(u)) fail(v, `unit ${short(u)} is not a unit`);
+  if (dir.length > 1) fail(v, "has more than one direction");
+  if (dir.length === 1 && dir[0] === refs(of[0], WFM + "direction")[0]) fail(v, "repeats the direction of its measure; state one only where it differs");
+  if (chan.length > 1) fail(v, "has more than one channel");
+  if (structured) {
+    // The unit follows from the quantities: like over like is a proportion, time over a count is time per contact.
+    const kinds = (ls: Set<string>) => [...new Set([...ls].map(m.kind))].join();
+    const nk = kinds(s.numLeaves), dk = kinds(s.denLeaves);
+    const expected = nk === dk ? "Proportion" : nk === "time" && dk === "count" ? "TimePerContact" : null;
+    if (nk && dk && !expected) fail(v, `divides ${nk} by ${dk}, which has no recorded unit`);
+    if (expected && unit.length === 1 && unit[0] !== WFM + expected) fail(v, `divides ${nk} by ${dk}, so its unit must be wfm:${expected}`);
+    // The channel follows from the numerator: time that all lies on one channel makes a variant of that channel.
+    if (nk === "time") {
+      const chs = new Set([...s.numLeaves].map(l => m.channelOf(l) ?? "none"));
+      const only = chs.size === 1 && !chs.has("none") ? [...chs][0] : null;
+      if (only && chan[0] !== only) fail(v, `its numerator is all ${m.label(only).toLowerCase()} time, so it must state channel ${short(only)}`);
+      if (!only && chan.length) for (const c of chs) if (c !== "none" && c !== chan[0]) fail(v, `states channel ${short(chan[0])} but its numerator holds time on ${short(c)}`);
+    }
+  }
   if (structured) {
     side("numerator", s.num.inc, s.num.exc);
     side("denominator", s.den.inc, s.den.exc);
@@ -112,7 +166,7 @@ for (const v of variants) {
     }
   }
   // Two variants of one measure with the same arithmetic and the same rules are one variant.
-  const key = [of[0], [...s.numLeaves].sort().join(" "), [...s.denLeaves].sort().join(" "), s.formula.join(" ").toLowerCase().replace(/\s+/g, " "), roll.sort().join(" "), counting.sort().join(" ")].join(" | ");
+  const key = [of[0], [...s.numLeaves].sort().join(" "), [...s.denLeaves].sort().join(" "), s.formula.join(" ").toLowerCase().replace(/\s+/g, " "), roll.sort().join(" "), counting.sort().join(" "), chan.join(" ")].join(" | ");
   if (signature.has(key)) fail(v, `computes the same thing as ${short(signature.get(key)!)}`);
   signature.set(key, v);
 }
@@ -155,4 +209,4 @@ for (const d of definitions) {
 
 const leafCount = components.filter(c => !children.has(c)).length;
 if (errors.length) { console.error(errors.map(e => "✗ " + e).join("\n")); console.error(`\n${errors.length} problem(s)`); process.exit(1); }
-console.log(`✓ ${m.store.size} statements · ${components.length} time components (${leafCount} leaves) · ${counts.length} counts · ${parameters.length} parameters · ${measures.length} measures · ${variants.length} variants · ${definitions.length} published definitions · ${labelOwner.size} distinct labels · 0 problems`);
+console.log(`✓ ${m.store.size} statements · ${components.length} time components (${leafCount} leaves) · ${counts.length} counts · ${parameters.length} parameters · ${channels.length} channels · ${measures.length} measures · ${variants.length} variants · ${definitions.length} published definitions · ${labelOwner.size} distinct labels · 0 problems`);

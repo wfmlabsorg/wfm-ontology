@@ -21,6 +21,15 @@ function compare(a: string, b: string) {
     part("numerator", A.numLeaves, B.numLeaves);
     part("denominator", A.denLeaves, B.denLeaves);
   }
+  const ca = m.refs(a, WFM + "channel")[0], cb = m.refs(b, WFM + "channel")[0];
+  if (ca && !cb || cb && !ca) out.push(`  channel: ${ca ? m.label(ca) : "any channel"} against ${cb ? m.label(cb) : "any channel"}`);
+  if (ca && cb && ca !== cb) {
+    console.log(`${short(a)}  ${m.label(a)}\n${short(b)}  ${m.label(b)}`);
+    console.log(`Different channels: ${ca ? m.label(ca) : "any channel"} against ${cb ? m.label(cb) : "any channel"}. These are the same measure on different work, not rival definitions; the figures are not comparable.\n`);
+    return;
+  }
+  const ua = m.refs(a, WFM + "unit").map(short).join(), ub = m.refs(b, WFM + "unit").map(short).join();
+  if (ua !== ub) out.push(`  unit: ${ua} against ${ub}`);
   for (const [p, what] of [["rollUp", "roll-up rule"], ["countingRule", "counting rule"]] as const) {
     const x = m.refs(a, WFM + p).map(short).join() || "not stated", y = m.refs(b, WFM + p).map(short).join() || "not stated";
     if (x !== y) out.push(`  ${what}: ${x} against ${y}`);

@@ -202,7 +202,8 @@ Part of: [Productive time](#wfm-0025).
 ### <a id="wfm-0028"></a>Voice in-work time `WFM-0028`
 
 In-work time on voice contacts: talk time, hold time and after-contact work.  
-Part of: [In-work time](#wfm-0027).
+Part of: [In-work time](#wfm-0027).  
+Channel: [Voice](#wfm-0099).
 
 ### <a id="wfm-0029"></a>Talk time `WFM-0029`
 
@@ -225,13 +226,15 @@ Part of: [Voice in-work time](#wfm-0028).
 
 In-work time on chat sessions, measured as the time the agent's attention is on a session.  
 Also called: Chat focus time.  
-Part of: [In-work time](#wfm-0027).
+Part of: [In-work time](#wfm-0027).  
+Channel: [Chat](#wfm-0100).
 
 ### <a id="wfm-0033"></a>Asynchronous in-work time `WFM-0033`
 
 In-work time on items that are not live conversations, such as email and cases, counted while the agent is working the item.  
 Also called: Touch time.  
-Part of: [In-work time](#wfm-0027).
+Part of: [In-work time](#wfm-0027).  
+Channel: [Asynchronous work](#wfm-0101).
 
 ## Counts
 
@@ -328,6 +331,35 @@ Note: A level over a period, not a flow: it does not add up across periods.
 The mean of the month-end numbers of employees across the period.  
 Note: A level over a period, not a flow: it does not add up across periods. Used where headcount swings through the year.
 
+## Channels
+
+### <a id="wfm-0099"></a>Voice `WFM-0099`
+
+Live spoken conversation between a customer and an agent. An agent works one voice contact at a time.  
+Also called: Phone, Telephone.
+
+### <a id="wfm-0100"></a>Chat `WFM-0100`
+
+Live written conversation in which the customer waits for each reply. An agent may work more than one chat session at a time.  
+Also called: Live chat, Web chat.
+
+### <a id="wfm-0101"></a>Asynchronous work `WFM-0101`
+
+Work on items that are not live conversations. The customer does not wait on the line for the reply, and an item can sit untouched between the times an agent works it.  
+Also called: Deferred work, Non-real-time work.  
+Note: Messaging in which replies may come hours apart behaves as asynchronous work; messaging answered while the customer waits behaves as chat. It is not yet recorded as a channel of its own.
+
+### <a id="wfm-0102"></a>Email `WFM-0102`
+
+Asynchronous work on customer email.  
+A kind of: [Asynchronous work](#wfm-0101).
+
+### <a id="wfm-0103"></a>Case work `WFM-0103`
+
+Asynchronous work on cases, tickets or other items that are not a message from a customer.  
+Also called: Back-office work.  
+A kind of: [Asynchronous work](#wfm-0101).
+
 ## Parameters
 
 ### <a id="wfm-0062"></a>Service threshold `WFM-0062`
@@ -346,13 +378,15 @@ Note: Assumed to be no longer than the service threshold.
 
 How busy agents are while they are available for work.  
 Also called: Agent occupancy, Occupancy rate.  
-Note: In queueing theory occupancy is offered load divided by the number of agents. That form is not a ratio of time components and is not recorded as a variant.
+Note: In queueing theory occupancy is offered load divided by the number of agents. That form is not a ratio of time components and is not recorded as a variant.  
+Direction: best within a range.
 
 #### <a id="wfm-0036"></a>Occupancy: in-work time over productive time `WFM-0036` (recommended)
 
 In-work time divided by in-work time plus available-idle time. Hold time and after-contact work are in the numerator. Breaks, meetings, training and every other not-ready state are in neither part.  
 Numerator: [In-work time](#wfm-0027).  
 Denominator: [Productive time](#wfm-0025).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Counting rule: Credit when worked.  
 Published definitions: 1 exact, 5 close, 3 possible.
@@ -363,6 +397,8 @@ Talk time plus after-contact work, divided by the same plus available-idle time.
 Note: Voice only. The source defines handling as talk time plus after-call work and does not mention hold; this may be loose wording, not a deliberate rule.  
 Numerator: [Talk time](#wfm-0029) + [After-contact work](#wfm-0031).  
 Denominator: [Talk time](#wfm-0029) + [After-contact work](#wfm-0031) + [Available-idle time](#wfm-0026).  
+Channel: [Voice](#wfm-0099).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: none recorded.
 
@@ -372,6 +408,7 @@ In-work time divided by logged-in time. Breaks, training, meetings and every oth
 Also called: Logon-time occupancy.  
 Numerator: [In-work time](#wfm-0027).  
 Denominator: [Logged-in time](#wfm-0012).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: 1 exact, 5 close, 3 possible.
 
@@ -381,6 +418,7 @@ In-work time divided by scheduled time. Absence, lateness and every not-ready st
 Note: The cited source gives scheduled time for the attribute being reported on. It is read here as all scheduled time.  
 Numerator: [In-work time](#wfm-0027).  
 Denominator: [Scheduled time](#wfm-0007).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: 0 exact, 1 close, 1 possible.
 
@@ -388,7 +426,8 @@ Published definitions: 0 exact, 1 close, 1 possible.
 
 The share of a base of agent time that went to a chosen kind of use.  
 Also called: Agent utilization, Utilisation.  
-Note: Published definitions disagree on whether waiting counts as utilized, on whether the base is paid, scheduled or logged-in time, and on where training and meetings sit.
+Note: Published definitions disagree on whether waiting counts as utilized, on whether the base is paid, scheduled or logged-in time, and on where training and meetings sit.  
+Direction: best within a range.
 
 #### <a id="wfm-0039"></a>Utilization: in-work time over paid time `WFM-0039`
 
@@ -396,6 +435,7 @@ In-work time divided by paid time: of every hour paid for, how much was the work
 Also called: Financial utilization.  
 Numerator: [In-work time](#wfm-0027).  
 Denominator: [Paid time](#wfm-0001).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: none recorded.
 
@@ -404,6 +444,7 @@ Published definitions: none recorded.
 In-work time plus available-idle time, divided by paid time. Equal to one minus shrinkage on a paid basis.  
 Numerator: [Productive time](#wfm-0025).  
 Denominator: [Paid time](#wfm-0001).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: 1 exact, 1 close, 0 possible.
 
@@ -413,6 +454,7 @@ In-work time, available-idle time, training, coaching and meetings, divided by p
 Note: The source lists training, meetings, huddles and other legitimate auxiliary activities. Which auxiliary activities count is read here as training, coaching and meetings.  
 Numerator: [Productive time](#wfm-0025) + [Training](#wfm-0018) + [Coaching](#wfm-0019) + [Meeting](#wfm-0020).  
 Denominator: [Paid time](#wfm-0001).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: 0 exact, 1 close, 0 possible.
 
@@ -422,6 +464,7 @@ In-work time divided by paid time less off-schedule paid time, breaks and meals:
 Also called: Operational utilization.  
 Numerator: [In-work time](#wfm-0027).  
 Denominator: [Paid time](#wfm-0001) less [Off-schedule paid time](#wfm-0002), [Break](#wfm-0016), [Meal](#wfm-0017).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: none recorded.
 
@@ -431,6 +474,7 @@ In-work time plus training, coaching and meetings, divided by paid time less off
 Also called: Operational utilization with readiness.  
 Numerator: [In-work time](#wfm-0027) + [Training](#wfm-0018) + [Coaching](#wfm-0019) + [Meeting](#wfm-0020).  
 Denominator: [Paid time](#wfm-0001) less [Off-schedule paid time](#wfm-0002), [Break](#wfm-0016), [Meal](#wfm-0017).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: none recorded.
 
@@ -440,6 +484,7 @@ Logged-in time divided by scheduled time. Waiting, breaks and training all count
 Note: Sources call the denominator shift time. It is read here as scheduled time; one source leaves paid breaks, absence and lateness out of it.  
 Numerator: [Logged-in time](#wfm-0012).  
 Denominator: [Scheduled time](#wfm-0007).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: 1 exact, 2 close, 0 possible.
 
@@ -448,19 +493,22 @@ Published definitions: 1 exact, 2 close, 0 possible.
 Logged-in time divided by paid time. Waiting, breaks and training while signed in all count as utilized; leave and absence do not.  
 Numerator: [Logged-in time](#wfm-0012).  
 Denominator: [Paid time](#wfm-0001).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: 1 exact, 0 close, 0 possible.
 
 ### <a id="wfm-0045"></a>Shrinkage `WFM-0045`
 
 The share of a base of agent time in which agents are not available for work.  
-Also called: Schedule shrinkage, Shrink.
+Also called: Schedule shrinkage, Shrink.  
+Direction: best within a range.
 
 #### <a id="wfm-0046"></a>Shrinkage: on paid time `WFM-0046`
 
 Paid time less productive time, divided by paid time.  
 Numerator: [Paid time](#wfm-0001) less [Productive time](#wfm-0025).  
 Denominator: [Paid time](#wfm-0001).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: 1 exact, 4 close, 0 possible.
 
@@ -470,6 +518,7 @@ Scheduled time less productive time, divided by scheduled time. Paid leave and h
 Note: The source names scheduled time as a possible denominator and does not state the numerator. Restricting the numerator to the same base is this project's reading.  
 Numerator: [Scheduled time](#wfm-0007) less [Productive time](#wfm-0025).  
 Denominator: [Scheduled time](#wfm-0007).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: 1 exact, 1 close, 0 possible.
 
@@ -479,6 +528,7 @@ Logged-in time less productive time, divided by logged-in time. Absence, latenes
 Note: The source names logged time as a possible denominator and does not state the numerator. Restricting the numerator to the same base is this project's reading.  
 Numerator: [Logged-in time](#wfm-0012) less [Productive time](#wfm-0025).  
 Denominator: [Logged-in time](#wfm-0012).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: none recorded.
 
@@ -488,13 +538,15 @@ Paid time less productive time, training, coaching and meetings, divided by paid
 Note: The complement of the productive-and-enabling utilization variant.  
 Numerator: [Paid time](#wfm-0001) less [Productive time](#wfm-0025), [Training](#wfm-0018), [Coaching](#wfm-0019), [Meeting](#wfm-0020).  
 Denominator: [Paid time](#wfm-0001).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: none recorded.
 
 ### <a id="wfm-0050"></a>Average handle time `WFM-0050`
 
 The mean agent time spent per handled contact.  
-Also called: AHT, Average handling time.
+Also called: AHT, Average handling time.  
+Direction: no preferred direction.
 
 #### <a id="wfm-0051"></a>Average handle time: voice, talk plus hold plus after-contact work `WFM-0051` (recommended)
 
@@ -502,6 +554,8 @@ Talk time, hold time and after-contact work on voice contacts, divided by handle
 Note: How transferred contacts count, and which interval a contact's time is credited to, are not yet stated.  
 Numerator: [Voice in-work time](#wfm-0028).  
 Denominator: [Handled contacts](#wfm-0034).  
+Channel: [Voice](#wfm-0099).  
+Unit: time per contact.  
 Roll-up: Ratio of sums.  
 Published definitions: 1 exact, 8 close, 0 possible.
 
@@ -510,6 +564,8 @@ Published definitions: 1 exact, 8 close, 0 possible.
 Chat in-work time divided by handled chat sessions. This is agent work time, not the elapsed length of the session.  
 Numerator: [Chat in-work time](#wfm-0032).  
 Denominator: [Handled contacts](#wfm-0034).  
+Channel: [Chat](#wfm-0100).  
+Unit: time per contact.  
 Roll-up: Ratio of sums.  
 Published definitions: none recorded.
 
@@ -518,6 +574,8 @@ Published definitions: none recorded.
 Asynchronous in-work time divided by handled items. Time an item waits in a queue or sits open and untouched is not counted.  
 Numerator: [Asynchronous in-work time](#wfm-0033).  
 Denominator: [Handled contacts](#wfm-0034).  
+Channel: [Asynchronous work](#wfm-0101).  
+Unit: time per contact.  
 Roll-up: Ratio of sums.  
 Published definitions: 0 exact, 1 close, 0 possible.
 
@@ -525,13 +583,15 @@ Published definitions: 0 exact, 1 close, 0 possible.
 
 The share of contacts answered within the service threshold.  
 Also called: SL, TSF, Telephone service factor.  
-Note: Grade of service is sometimes used for this and sometimes for the probability of blocking or delay; it is not recorded as a label. A service level agreement is a contract and is a different thing.
+Note: Grade of service is sometimes used for this and sometimes for the probability of blocking or delay; it is not recorded as a label. A service level agreement is a contract and is a different thing.  
+Direction: higher is better.
 
 #### <a id="wfm-0065"></a>Service level: abandons counted as misses `WFM-0065`
 
 Contacts answered within the service threshold, divided by offered contacts. Every abandoned contact counts against the result.  
 Numerator: [Contacts answered within the service threshold](#wfm-0056).  
 Denominator: [Offered contacts](#wfm-0054).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Depends on: [Service threshold](#wfm-0062).  
 Published definitions: 1 exact, 2 close, 3 possible.
@@ -541,6 +601,7 @@ Published definitions: 1 exact, 2 close, 3 possible.
 Contacts answered within the service threshold, divided by answered contacts. Abandoned contacts are in neither part.  
 Numerator: [Contacts answered within the service threshold](#wfm-0056).  
 Denominator: [Answered contacts](#wfm-0055).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Depends on: [Service threshold](#wfm-0062).  
 Published definitions: 1 exact, 0 close, 2 possible.
@@ -550,6 +611,7 @@ Published definitions: 1 exact, 0 close, 2 possible.
 Contacts answered within the service threshold plus contacts that abandoned within it, divided by offered contacts.  
 Numerator: [Contacts answered within the service threshold](#wfm-0056) + [Short abandons](#wfm-0059) + [Contacts abandoned within the service threshold](#wfm-0060).  
 Denominator: [Offered contacts](#wfm-0054).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Depends on: [Service threshold](#wfm-0062).  
 Published definitions: 0 exact, 2 close, 0 possible.
@@ -559,6 +621,7 @@ Published definitions: 0 exact, 2 close, 0 possible.
 Contacts answered within the service threshold, divided by offered contacts less short abandons.  
 Numerator: [Contacts answered within the service threshold](#wfm-0056).  
 Denominator: [Offered contacts](#wfm-0054) less [Short abandons](#wfm-0059).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Depends on: [Service threshold](#wfm-0062), [Short-abandon threshold](#wfm-0063).  
 Published definitions: 1 exact, 3 close, 3 possible.
@@ -566,13 +629,15 @@ Published definitions: 1 exact, 3 close, 3 possible.
 ### <a id="wfm-0068"></a>Abandonment rate `WFM-0068`
 
 The share of offered contacts that abandoned the queue.  
-Also called: ABA, Abandon rate, Abandonment.
+Also called: ABA, Abandon rate, Abandonment.  
+Direction: lower is better.
 
 #### <a id="wfm-0069"></a>Abandonment rate: all abandons `WFM-0069`
 
 Abandoned contacts divided by offered contacts.  
 Numerator: [Abandoned contacts](#wfm-0058).  
 Denominator: [Offered contacts](#wfm-0054).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: 2 exact, 7 close, 1 possible.
 
@@ -582,6 +647,7 @@ Abandoned contacts less short abandons, divided by offered contacts. Short aband
 Also called: Net abandonment.  
 Numerator: [Abandoned contacts](#wfm-0058) less [Short abandons](#wfm-0059).  
 Denominator: [Offered contacts](#wfm-0054).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Depends on: [Short-abandon threshold](#wfm-0063).  
 Published definitions: 0 exact, 0 close, 1 possible.
@@ -591,6 +657,7 @@ Published definitions: 0 exact, 0 close, 1 possible.
 Abandoned contacts less short abandons, divided by offered contacts less short abandons.  
 Numerator: [Abandoned contacts](#wfm-0058) less [Short abandons](#wfm-0059).  
 Denominator: [Offered contacts](#wfm-0054) less [Short abandons](#wfm-0059).  
+Unit: proportion.  
 Roll-up: Ratio of sums.  
 Depends on: [Short-abandon threshold](#wfm-0063).  
 Published definitions: 0 exact, 1 close, 0 possible.
@@ -599,7 +666,8 @@ Published definitions: 0 exact, 1 close, 0 possible.
 
 The rate at which employees leave the organization.  
 Also called: Annual attrition, Attrition rate.  
-Note: Turnover is used for the same idea in some organizations and for a different one in others; it is not recorded as a label. Average headcount, unqualified, is ambiguous between the two ways of taking the average.
+Note: Turnover is used for the same idea in some organizations and for a different one in others; it is not recorded as a label. Average headcount, unqualified, is ambiguous between the two ways of taking the average.  
+Direction: lower is better.
 
 #### <a id="wfm-0076"></a>Attrition: separations over start-and-end average headcount `WFM-0076`
 
@@ -607,6 +675,7 @@ Employee separations in the period divided by the mean of the start and end head
 Note: Whether agents who leave during training are counted, and whether a part-year figure is annualized, are not stated.  
 Numerator: [Employee separations](#wfm-0071).  
 Denominator: [Average headcount, start and end](#wfm-0074).  
+Unit: proportion.  
 Roll-up: Ratio of sums across groups, recomputed across periods.  
 Published definitions: 1 exact, 1 close, 1 possible.
 
@@ -616,61 +685,72 @@ Employee separations in the period divided by the mean of the month-end headcoun
 Note: Whether agents who leave during training are counted, and whether a part-year figure is annualized, are not stated.  
 Numerator: [Employee separations](#wfm-0071).  
 Denominator: [Average headcount, monthly](#wfm-0090).  
+Unit: proportion.  
 Roll-up: Ratio of sums across groups, recomputed across periods.  
 Published definitions: 0 exact, 0 close, 1 possible.
 
 ### <a id="wfm-0077"></a>Schedule adherence `WFM-0077`
 
 Whether agents were in the scheduled activity at the scheduled time.  
-Also called: Adherence, Adherence to schedule.
+Also called: Adherence, Adherence to schedule.  
+Direction: higher is better.
 
 #### <a id="wfm-0078"></a>Schedule adherence: share of the shift in the scheduled activity `WFM-0078`
 
 The share of the time units in a shift in which the agent's actual activity matched the scheduled activity.  
 Note: The size of the time unit is not fixed by the source, which speaks both of intervals and of minutes. Counting by minute and counting by interval give different results.  
 Formula: sum over t of a(t), divided by T; a(t) is 1 when the actual activity in time unit t matches the scheduled activity and 0 otherwise; T is the number of time units in the period.  
+Unit: proportion.  
 Published definitions: 0 exact, 5 close, 0 possible.
 
 #### <a id="wfm-0097"></a>Schedule adherence: in-adherence time over in- and out-of-adherence time `WFM-0097`
 
 Time in adherence divided by time in adherence plus time out of adherence. Scheduled time is not the base, so time that is neither does not count.  
 Formula: A divided by (A + N); A is time in adherence and N is time out of adherence.  
+Unit: proportion.  
 Published definitions: 1 exact, 1 close, 0 possible.
 
 ### <a id="wfm-0079"></a>Schedule conformance `WFM-0079`
 
 Whether agents spent the scheduled amount of time in scheduled activities, regardless of when.  
-Also called: Conformance.
+Also called: Conformance.  
+Direction: higher is better.
 
 #### <a id="wfm-0080"></a>Schedule conformance: by activity, each capped at its schedule `WFM-0080`
 
 For each scheduled activity, the lesser of scheduled and actual time; summed, and divided by total scheduled time.  
 Formula: sum over activities a of min(S(a), R(a)), divided by sum over a of S(a); S is scheduled time and R is actual time in the activity.  
+Unit: proportion.  
 Published definitions: none recorded.
 
 #### <a id="wfm-0081"></a>Schedule conformance: total time, capped at 100 percent `WFM-0081`
 
 Total actual time divided by total scheduled time, capped at one. Extra time in one activity can make up for a shortfall in another.  
 Formula: min(1, sum over a of R(a) divided by sum over a of S(a)); S is scheduled time and R is actual time in the activity.  
+Unit: proportion.  
 Published definitions: 0 exact, 0 close, 1 possible.
 
 #### <a id="wfm-0098"></a>Schedule conformance: total time, not capped `WFM-0098`
 
 Total actual working time divided by total scheduled time. It exceeds 100 percent when more time is worked than was scheduled.  
 Formula: sum over a of R(a) divided by sum over a of S(a); S is scheduled time and R is actual time in the activity.  
+Unit: proportion.  
+Direction: best within a range.  
 Published definitions: 1 exact, 4 close, 1 possible.
 
 ### <a id="wfm-0082"></a>Forecast accuracy `WFM-0082`
 
 How close a forecast was to what happened, stated as an error statistic.  
 Also called: Forecast error.  
-Note: In every variant y(t) is the actual, f(t) the forecast and e(t) = y(t) - f(t), over n periods. A figure quoted as forecast accuracy means nothing until the statistic, the horizon and the level of detail are named.
+Note: In every variant y(t) is the actual, f(t) the forecast and e(t) = y(t) - f(t), over n periods. A figure quoted as forecast accuracy means nothing until the statistic, the horizon and the level of detail are named.  
+Direction: lower is better.
 
 #### <a id="wfm-0083"></a>Mean absolute error `WFM-0083`
 
 The average size of the error, in the units of the thing forecast.  
 Also called: MAE.  
 Formula: sum over t of |e(t)|, divided by n.  
+Unit: unit of the forecast quantity.  
 Published definitions: none recorded.
 
 #### <a id="wfm-0084"></a>Root mean squared error `WFM-0084`
@@ -678,6 +758,7 @@ Published definitions: none recorded.
 The square root of the average squared error. Large errors weigh more than small ones.  
 Also called: RMSE.  
 Formula: square root of (sum over t of e(t) squared, divided by n).  
+Unit: unit of the forecast quantity.  
 Published definitions: none recorded.
 
 #### <a id="wfm-0085"></a>Mean absolute percentage error `WFM-0085`
@@ -686,6 +767,7 @@ The average of each period's error as a percentage of that period's actual. Ever
 Also called: MAPE.  
 Note: Undefined when an actual is zero and unstable when actuals are small.  
 Formula: 100 divided by n, times sum over t of |e(t) / y(t)|.  
+Unit: proportion.  
 Published definitions: none recorded.
 
 #### <a id="wfm-0086"></a>Symmetric mean absolute percentage error `WFM-0086`
@@ -693,6 +775,7 @@ Published definitions: none recorded.
 The average of each period's error as a percentage of the mean of that period's actual and forecast. Bounded between 0 and 200.  
 Also called: sMAPE.  
 Formula: 100 divided by n, times sum over t of |e(t)| / ((|y(t)| + |f(t)|) / 2).  
+Unit: proportion.  
 Published definitions: none recorded.
 
 #### <a id="wfm-0087"></a>Mean absolute scaled error `WFM-0087`
@@ -700,6 +783,7 @@ Published definitions: none recorded.
 Mean absolute error divided by the mean absolute error of a seasonal naive forecast on the training data. Below one beats the naive forecast.  
 Also called: MASE.  
 Formula: (sum over t of |e(t)| divided by n), divided by (sum over t from m+1 to T of |y(t) - y(t-m)| divided by (T - m)); m is the seasonal period and T the length of the training data.  
+Unit: proportion.  
 Published definitions: none recorded.
 
 #### <a id="wfm-0088"></a>Mean error `WFM-0088`
@@ -707,6 +791,8 @@ Published definitions: none recorded.
 The average error with its sign kept. It shows whether the forecast runs high or low, not how large the errors are.  
 Also called: Bias, Forecast bias, ME.  
 Formula: sum over t of e(t), divided by n.  
+Unit: unit of the forecast quantity.  
+Direction: best near zero.  
 Published definitions: none recorded.
 
 #### <a id="wfm-0089"></a>Weighted absolute percentage error `WFM-0089`
@@ -714,5 +800,6 @@ Published definitions: none recorded.
 Total absolute error as a percentage of total actual volume. Periods weigh in proportion to their volume.  
 Also called: WAPE.  
 Formula: 100 times sum over t of |e(t)|, divided by sum over t of y(t).  
+Unit: proportion.  
 Published definitions: none recorded.  
 

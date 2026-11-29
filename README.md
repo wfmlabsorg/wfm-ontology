@@ -13,7 +13,7 @@ The profession uses terms such as average handle time, occupancy, utilization an
 | Vocabulary | Each concept with a preferred label, alternative names and a plain definition |
 | Time components | The partition of paid time, with shrinkage categories as a hierarchy inside it |
 | Things | Agent, queue, skill, interval, schedule, forecast, activity code |
-| Measures | Each distinct formula as its own variant: numerator, denominator, counting rule, roll-up rule |
+| Measures | Each distinct formula as its own variant: numerator, denominator, unit, channel, counting rule, roll-up rule |
 | Mappings | How published glossaries and standards relate to each variant: same, close, or related |
 | Checks | Validation rules, and the competency questions the ontology must answer |
 
@@ -30,7 +30,7 @@ The ontology does not pick one winning definition per term. It records the varia
 
 | Path | What |
 |---|---|
-| `ontology/` | The ontology, as Turtle files. `schema.ttl` holds the kinds of thing and relationships; `time.ttl` holds the time components; `measures.ttl` the measures built on them; `contacts.ttl` the contact counts with service level and abandonment; `workforce.ttl` attrition, adherence, conformance and forecast accuracy; `mappings.ttl` the published definitions and how each maps: to one variant, to several candidates, or to none |
+| `ontology/` | The ontology, as Turtle files. `schema.ttl` holds the kinds of thing and relationships; `time.ttl` holds the time components; `channels.ttl` the channels; `measures.ttl` the measures built on them; `contacts.ttl` the contact counts with service level and abandonment; `workforce.ttl` attrition, adherence, conformance and forecast accuracy; `mappings.ttl` the published definitions and how each maps: to one variant, to several candidates, or to none |
 | `docs/` | `terms.md`, the readable index of every term (generated); the competency questions |
 | `harvest/` | Raw material gathered from public sources. Not the ontology |
 | `tools/` | Scripts, run with [bun](https://bun.sh) |
