@@ -83,8 +83,9 @@ if (process.argv.includes("--check")) {
   // JSON-LD, expanded form: one node per subject.
   const nodes = new Map<string, any>();
   for (const q of m.store.getQuads(null, null, null, null)) {
-    const n = nodes.get(q.subject.value) ?? { "@id": q.subject.value }; nodes.set(q.subject.value, n);
-    const o: any = q.object.termType === "NamedNode" ? { "@id": q.object.value }
+    const ref = (t: any) => (t.termType === "BlankNode" ? "_:" + t.value : t.value);
+    const n = nodes.get(ref(q.subject)) ?? { "@id": ref(q.subject) }; nodes.set(ref(q.subject), n);
+    const o: any = q.object.termType !== "Literal" ? { "@id": ref(q.object) }
       : { "@value": q.object.value, ...((q.object as any).language ? { "@language": (q.object as any).language } : (q.object as any).datatype?.value && !(q.object as any).datatype.value.endsWith("#string") ? { "@type": (q.object as any).datatype.value } : {}) };
     if (q.predicate.value.endsWith("#type")) (n["@type"] ??= []).push(q.object.value);
     else (n[q.predicate.value] ??= []).push(o);
