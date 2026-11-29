@@ -1,67 +1,37 @@
 // Checks every file in ontology/ against the project's rules. Exits 1 on any failure.
 // Usage: bun tools/check.ts
-import { Parser, Store } from "n3";
-import { readdirSync, readFileSync } from "node:fs";
+import { load, sides, short, WFM, SKOS } from "./model";
 
-const WFM = "https://wfmlabs.org/ontology/";
-const SKOS = "http://www.w3.org/2004/02/skos/core#";
-const RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
+const m = load();
+const { fail, values, refs, components, parent, children, ancestors, within } = m;
 const ID = /^WFM-\d{4}$/;
+const errors = m.problems;
 
-const store = new Store();
-for (const f of readdirSync("ontology").filter(f => f.endsWith(".ttl")).sort())
-  store.addQuads(new Parser({ baseIRI: WFM }).parse(readFileSync(`ontology/${f}`, "utf8")));
+const measures = m.ofType("Measure"), variants = m.ofType("MeasureVariant"), counts = m.ofType("Count");
+const terms = [...components, ...measures, ...variants, ...counts];
 
-const errors: string[] = [];
-const short = (iri: string) => iri.replace(WFM, "wfm:");
-const values = (s: string, p: string) => store.getObjects(s, p, null).map(o => o.value);
-const fail = (s: string, msg: string) => errors.push(`${short(s)}: ${msg}`);
-// References must be IRIs. A literal that merely spells an IRI is reported, not accepted.
-const refs = (s: string, p: string) => store.getObjects(s, p, null).filter(o => {
-  if (o.termType === "NamedNode") return true;
-  fail(s, `${short(p)} must point to a term, not the text "${o.value}"`);
-  return false;
-}).map(o => o.value);
-
-const components = store.getSubjects(RDF_TYPE, WFM + "TimeComponent", null).map(s => s.value).sort();
-const set = new Set(components);
-
-// Identifiers, labels, definitions, status.
+// Every content term: identifier, one preferred label, one definition, a status, and names that are its own.
 const labelOwner = new Map<string, string>();
-for (const c of components) {
-  if (!ID.test(c.replace(WFM, ""))) fail(c, "identifier is not of the form WFM-nnnn");
-  const pref = values(c, SKOS + "prefLabel");
-  if (pref.length !== 1) fail(c, `has ${pref.length} preferred labels; exactly one is required`);
-  if (values(c, SKOS + "definition").length !== 1) fail(c, "needs exactly one definition");
-  if (!["draft", "stable", "deprecated"].includes(values(c, WFM + "status")[0] ?? "")) fail(c, "status must be draft, stable or deprecated");
-  for (const l of [...pref, ...values(c, SKOS + "altLabel")]) {
-    const key = l.trim().toLowerCase();
-    const other = labelOwner.get(key);
-    if (other && other !== c) fail(c, `label "${l}" is also used by ${short(other)}; one name must not point to two components`);
-    labelOwner.set(key, c);
+const typesOf = new Map<string, number>();
+for (const t of terms) typesOf.set(t, (typesOf.get(t) ?? 0) + 1);
+for (const t of new Set(terms)) {
+  if (typesOf.get(t)! > 1) fail(t, "is declared as more than one kind of thing");
+  if (!ID.test(t.replace(WFM, ""))) fail(t, "identifier is not of the form WFM-nnnn");
+  const pref = values(t, SKOS + "prefLabel");
+  if (pref.length !== 1) fail(t, `has ${pref.length} preferred labels; exactly one is required`);
+  if (values(t, SKOS + "definition").length !== 1) fail(t, "needs exactly one definition");
+  if (!["draft", "stable", "deprecated"].includes(values(t, WFM + "status")[0] ?? "")) fail(t, "status must be draft, stable or deprecated");
+  for (const l of [...pref, ...values(t, SKOS + "altLabel")]) {
+    const key = l.trim().toLowerCase(), other = labelOwner.get(key);
+    if (other && other !== t) fail(t, `label "${l}" is also used by ${short(other)}; one name must not point to two terms`);
+    labelOwner.set(key, t);
   }
 }
 
-// Structure: one root, every parent exists, no cycles.
-const parent = new Map<string, string>();
-for (const c of components) {
-  const p = refs(c, WFM + "partOf");
-  if (p.length > 1) fail(c, "is part of more than one component; the partition requires one parent");
-  if (p.length === 1) { if (set.has(p[0])) parent.set(c, p[0]); else fail(c, `is part of ${short(p[0])}, which is not a time component`); }
-}
+// Time components: one root, no cycles, real splits.
 const roots = components.filter(c => !parent.has(c));
 if (roots.length !== 1) errors.push(`expected one root component, found ${roots.length}: ${roots.map(short).join(", ")}`);
-// Ancestors of a component, nearest first. Stops at a cycle, so every later walk terminates.
-const ancestors = (c: string): { path: string[]; cyclic: boolean } => {
-  const path: string[] = [], seen = new Set([c]);
-  for (let n = parent.get(c); n; n = parent.get(n)) { if (seen.has(n)) return { path, cyclic: true }; seen.add(n); path.push(n); }
-  return { path, cyclic: false };
-};
 for (const c of components) if (ancestors(c).cyclic) fail(c, "is in a part-of cycle");
-
-// Partition: a component with parts has at least two, or it is not a split.
-const children = new Map<string, string[]>();
-for (const [c, p] of parent) children.set(p, [...(children.get(p) ?? []), c]);
 for (const [p, kids] of children) if (kids.length === 1) fail(p, `has a single part (${short(kids[0])}); a partition needs at least two`);
 
 // Tiers: 1 to 6, each used once, and each tier nested inside the one before.
@@ -75,14 +45,12 @@ for (const c of components) for (const t of values(c, WFM + "tier")) {
 for (let n = 1; n <= 6; n++) if (!tierOf.has(n)) errors.push(`no component holds tier ${n}`);
 for (let n = 2; n <= 6; n++) {
   const c = tierOf.get(n), up = tierOf.get(n - 1);
-  if (!c || !up) continue;
-  if (!ancestors(c).path.includes(up)) fail(c, `tier ${n} is not inside tier ${n - 1} (${short(up)})`);
+  if (c && up && !ancestors(c).path.includes(up)) fail(c, `tier ${n} is not inside tier ${n - 1} (${short(up)})`);
 }
 
-// Shrinkage on a paid basis is everything outside productive time (tier 5).
-// Every leaf out there must say whether it is planned or unplanned; nothing inside productive time may.
+// Every leaf outside productive time says whether it is planned or unplanned; nothing inside it may.
 const productive = tierOf.get(5);
-const inside = (c: string) => c === productive || (!!productive && ancestors(c).path.includes(productive));
+const inside = (c: string) => !!productive && within(c, productive);
 for (const c of components) {
   const leaf = !children.has(c), cls = refs(c, WFM + "planningClass");
   if (cls.some(v => ![WFM + "Planned", WFM + "Unplanned"].includes(v))) fail(c, "planning class must be wfm:Planned or wfm:Unplanned");
@@ -90,6 +58,46 @@ for (const c of components) {
   if (inside(c) && cls.length) fail(c, "is inside productive time and must not carry a planning class");
 }
 
-const leaves = components.filter(c => !children.has(c)).length;
+// Measure variants.
+const isMeasure = new Set(measures), isCount = new Set(counts);
+const recommended = new Map<string, string[]>(), variantCount = new Map<string, number>();
+const signature = new Map<string, string>();
+for (const v of variants) {
+  const of = refs(v, WFM + "variantOf");
+  if (of.length !== 1 || !isMeasure.has(of[0])) { fail(v, "must be a variant of exactly one measure"); continue; }
+  variantCount.set(of[0], (variantCount.get(of[0]) ?? 0) + 1);
+  if (values(v, WFM + "recommended").includes("true")) recommended.set(of[0], [...(recommended.get(of[0]) ?? []), v]);
+  if (refs(v, WFM + "rollUp").length !== 1) fail(v, "needs exactly one roll-up rule");
+  if (refs(v, WFM + "countingRule").length > 1) fail(v, "has more than one counting rule");
+  if (!m.store.getObjects(v, "http://purl.org/dc/terms/source", null).length) fail(v, "needs at least one source");
+
+  const s = sides(m, v);
+  const side = (name: string, inc: string[], exc: string[]) => {
+    for (const c of [...inc, ...exc]) if (!m.isComponent.has(c)) fail(v, `${name} refers to ${short(c)}, which is not a time component`);
+    for (const a of inc) for (const b of inc) if (a !== b && within(a, b)) fail(v, `${name} includes ${short(a)} and ${short(b)}, which overlap`);
+    for (const e of exc) if (!inc.some(i => e !== i && within(e, i))) fail(v, `${name} excludes ${short(e)}, which is not inside anything it includes`);
+  };
+  side("numerator", s.num.inc, s.num.exc);
+  side("denominator", s.den.inc, s.den.exc);
+  if (!s.numLeaves.size) fail(v, "numerator is empty");
+  if (s.count.length && s.den.inc.length) fail(v, "has both a time denominator and a count denominator");
+  if (s.count.length > 1 || s.count.some(c => !isCount.has(c))) fail(v, "denominator count must be exactly one count");
+  if (!s.count.length) {
+    if (!s.denLeaves.size) fail(v, "has no denominator");
+    // A share of time cannot exceed one: everything in the numerator must also be in the denominator.
+    const outside = [...s.numLeaves].filter(l => !s.denLeaves.has(l));
+    if (outside.length) fail(v, `numerator holds time that is not in the denominator: ${outside.map(short).join(", ")}`);
+  }
+  // Two variants of one measure with the same arithmetic are one variant.
+  const key = [of[0], [...s.numLeaves].sort().join(" "), s.count.join(" ") || [...s.denLeaves].sort().join(" ")].join(" | ");
+  if (signature.has(key)) fail(v, `computes the same thing as ${short(signature.get(key)!)}`);
+  signature.set(key, v);
+}
+for (const me of measures) {
+  if (!variantCount.get(me)) fail(me, "has no variants");
+  if ((recommended.get(me)?.length ?? 0) > 1) fail(me, `has more than one recommended variant: ${recommended.get(me)!.map(short).join(", ")}`);
+}
+
+const leafCount = components.filter(c => !children.has(c)).length;
 if (errors.length) { console.error(errors.map(e => "✗ " + e).join("\n")); console.error(`\n${errors.length} problem(s)`); process.exit(1); }
-console.log(`✓ ${store.size} statements · ${components.length} time components · ${leaves} leaves · ${labelOwner.size} distinct labels · 0 problems`);
+console.log(`✓ ${m.store.size} statements · ${components.length} time components (${leafCount} leaves) · ${measures.length} measures · ${variants.length} variants · ${counts.length} counts · ${labelOwner.size} distinct labels · 0 problems`);

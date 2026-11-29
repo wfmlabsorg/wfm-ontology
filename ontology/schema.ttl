@@ -46,3 +46,81 @@ wfm:planningClass a rdf:Property ;
 wfm:status a rdf:Property ;
     rdfs:label "status"@en ;
     rdfs:comment "One of: draft, stable, deprecated."@en .
+
+# ---- Measures -------------------------------------------------------------
+
+wfm:Measure a rdfs:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Measure"@en ;
+    rdfs:comment "A named idea people measure, such as occupancy. A measure has one or more variants and no formula of its own."@en .
+
+wfm:MeasureVariant a rdfs:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Measure variant"@en ;
+    rdfs:comment "One distinct way of computing a measure. Two figures are comparable only if they are the same variant."@en .
+
+wfm:Count a rdfs:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Count"@en ;
+    rdfs:comment "A countable unit of work, such as a handled contact."@en .
+
+wfm:variantOf a rdf:Property ;
+    rdfs:subPropertyOf skos:broader ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:Measure ;
+    rdfs:label "variant of"@en .
+
+wfm:numeratorIncludes a rdf:Property ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:TimeComponent ;
+    rdfs:label "numerator includes"@en ;
+    rdfs:comment "A time component summed into the numerator. Listed components must not overlap."@en .
+
+wfm:numeratorExcludes a rdf:Property ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:TimeComponent ;
+    rdfs:label "numerator excludes"@en ;
+    rdfs:comment "A time component taken out of the numerator. It must lie inside an included component."@en .
+
+wfm:denominatorIncludes a rdf:Property ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:TimeComponent ;
+    rdfs:label "denominator includes"@en .
+
+wfm:denominatorExcludes a rdf:Property ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:TimeComponent ;
+    rdfs:label "denominator excludes"@en .
+
+wfm:denominatorCount a rdf:Property ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:Count ;
+    rdfs:label "denominator count"@en ;
+    rdfs:comment "The count the numerator is divided by, for measures stated as time per unit of work."@en .
+
+wfm:RollUpRule a rdfs:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Roll-up rule"@en ;
+    rdfs:comment "How a measure is combined across intervals, queues, agents or sites."@en .
+
+wfm:RatioOfSums a wfm:RollUpRule ;
+    skos:prefLabel "Ratio of sums"@en ;
+    skos:definition "Sum the numerator, sum the denominator, then divide. Never average the ratios."@en .
+
+wfm:rollUp a rdf:Property ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:RollUpRule ; rdfs:label "roll-up rule"@en .
+
+wfm:CountingRule a rdfs:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Counting rule"@en ;
+    rdfs:comment "Which interval a piece of work is credited to."@en .
+
+wfm:CreditWhenWorked a wfm:CountingRule ;
+    skos:prefLabel "Credit when worked"@en ;
+    skos:definition "Time is counted in the interval in which it was spent. Work that crosses an interval boundary is split between the intervals."@en .
+
+wfm:CreditToArrival a wfm:CountingRule ;
+    skos:prefLabel "Credit to arrival"@en ;
+    skos:definition "All of a contact's time is counted in the interval in which the contact arrived."@en .
+
+wfm:CreditToCompletion a wfm:CountingRule ;
+    skos:prefLabel "Credit to completion"@en ;
+    skos:definition "All of a contact's time is counted in the interval in which the contact ended."@en .
+
+wfm:countingRule a rdf:Property ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:CountingRule ; rdfs:label "counting rule"@en .
+
+wfm:recommended a rdf:Property ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range xsd:boolean ;
+    rdfs:label "recommended"@en ;
+    rdfs:comment "True on the variant WFM Labs recommends for a measure. At most one per measure."@en .
