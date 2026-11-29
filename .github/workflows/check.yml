@@ -11,4 +11,5 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run check
+      - run: bun tools/questions.ts
       - run: bun tools/build.ts --check

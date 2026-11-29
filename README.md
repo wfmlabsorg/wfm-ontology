@@ -45,6 +45,10 @@ The rules for adding or changing terms are in [CONTRIBUTING.md](CONTRIBUTING.md)
 
 `bun install`, then `bun run check`. The check runs on every pull request. It confirms that each term has one identifier, one preferred label and one definition, that no name points to two terms, and that the time components form a single nested partition of paid time. For measures it confirms that each variant has a source and a roll-up rule, that its parts do not overlap, that a share of time cannot exceed one, and that no two variants of a measure compute the same thing.
 
+## Testing it against the questions
+
+`bun tools/questions.ts` runs the [competency questions](docs/competency-questions.md) against the ontology and reports which are answered, partly answered, or not yet answerable. It runs on every pull request, so a change that stops a question being answerable fails.
+
 ## Comparing two variants
 
 `bun tools/compare.ts WFM-0036 WFM-0037` says whether two variants are comparable and, if not, which time components or rules differ. `bun tools/compare.ts --measure WFM-0038` compares every pair of one measure's variants.

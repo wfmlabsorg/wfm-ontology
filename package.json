@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "check": "bun tools/check.ts",
+    "questions": "bun tools/questions.ts",
     "build": "bun tools/build.ts",
     "compare": "bun tools/compare.ts",
     "coverage": "bun tools/coverage.ts",

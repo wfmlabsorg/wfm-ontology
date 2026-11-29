@@ -29,6 +29,14 @@ for (const t of new Set(terms)) {
   }
 }
 
+// A deprecated term says what replaces it; only a deprecated term may.
+for (const t of new Set(terms)) {
+  const rb = refs(t, WFM + "replacedBy"), dep = values(t, WFM + "status")[0] === "deprecated";
+  if (dep && rb.length !== 1) fail(t, "is deprecated and must name exactly one replacement");
+  if (!dep && rb.length) fail(t, "names a replacement but is not deprecated");
+  for (const r of rb) if (!typesOf.has(r) || r === t) fail(t, `is replaced by ${short(r)}, which is not another term`);
+}
+
 // Time components: one root, no cycles, real splits.
 const roots = components.filter(c => !parent.has(c));
 if (roots.length !== 1) errors.push(`expected one root component, found ${roots.length}: ${roots.map(short).join(", ")}`);
