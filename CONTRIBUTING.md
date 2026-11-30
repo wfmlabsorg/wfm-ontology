@@ -38,7 +38,7 @@ These are the rules the ontology is built by. They apply to people and to softwa
 - Borrow before inventing: where a standard vocabulary already has the idea, link to it with a SKOS match instead of redefining it.
 - A variant whose numerator is time on one channel states that channel (checked). Variants of one measure on different channels are not rivals.
 - A deprecated term names the term that replaces it (checked).
-- At most one variant of a measure is recommended (checked). Recommending is the maintainer's decision and needs a written reason.
+- At most one variant of a measure is recommended (checked). Recommending is the maintainer's decision. It needs a reason in our own words, with any dissent among sources, and a link to the published guidance it rests on (checked). Where sources do not agree, recommend none and say so on the measure.
 
 ## Published definitions
 

@@ -643,3 +643,9 @@ wfm:DEF-0092 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0075 ;
     dct:source <https://www.callcentrehelper.com/attrition-89611.htm> ; wfm:accessed "2026-11-29"^^xsd:date ;
     wfm:matchesExactly wfm:WFM-0076 .
 
+wfm:DEF-0093 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
+    wfm:publisher "ICMI" ; wfm:sourceTerm "Occupancy" ;
+    wfm:reading "Workload, as contact volume times average handle time, over the staffed agent time in the interval"@en ;
+    dct:source <https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf> ; wfm:accessed "2026-11-30"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0036 ;
+    skos:note "The same ratio written from the planning side: workload stands for in-work time and staffed agent time for productive time. They differ where a contact's handling runs across an interval boundary."@en .

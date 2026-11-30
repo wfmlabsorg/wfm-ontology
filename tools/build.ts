@@ -79,7 +79,9 @@ for (const me of m.ofType("Measure")) {
   out.push(head(me), "", ...body(me), `Direction: ${m.label(m.direction(me)!).toLowerCase()}. Basis: ${m.refs(me, WFM + "directionBasis").map((u, i) => `[${i + 1}](${u})`).join(", ")}.`, "");
   for (const v of m.ofType("MeasureVariant").filter(v => m.refs(v, WFM + "variantOf").includes(me))) {
     const s = sides(m, v);
-    out.push(head(v, "####") + (m.isTrue(v, WFM + "recommended") ? " (recommended)" : ""), "", ...body(v));
+    const rec = m.isTrue(v, WFM + "recommended");
+    out.push(head(v, "####") + (rec ? " (recommended)" : ""), "", ...body(v));
+    if (rec) out.push(`Recommended because: ${m.values(v, WFM + "recommendedReason")[0]} Basis: ${m.refs(v, WFM + "recommendedBasis").map((u, i) => `[${i + 1}](${u})`).join(", ")}.`);
     if (s.formula.length) out.push(`Formula: ${s.formula[0]}.`);
     else out.push(`Numerator: ${list(s.num.inc, s.num.exc)}.`, `Denominator: ${list(s.den.inc, s.den.exc)}.`);
     const ch = m.refs(v, WFM + "channel"), own = m.refs(v, WFM + "direction");

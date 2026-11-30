@@ -602,12 +602,13 @@ Direction: best within a range. Basis: [1](https://www.gerkoole.com/CCO/download
 #### <a id="wfm-0036"></a><a id="WFM-0036"></a>Occupancy: in-work time over productive time `WFM-0036` (recommended)
 
 In-work time divided by in-work time plus available-idle time. Hold time and after-contact work are in the numerator. Breaks, meetings, training and every other not-ready state are in neither part.  
+Recommended because: It compares time spent handling contacts with time spent ready for them, which is the question occupancy answers. Some sources write the base as all logged-in time while still placing training and meetings outside it. Basis: [1](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf), [2](https://blog.peopleware.com/wfm-fundamentals/occupancy-utilization-productivity-whats-the-difference).  
 Numerator: [In-work time](#wfm-0027).  
 Denominator: [Productive time](#wfm-0025).  
 Unit: proportion.  
 Roll-up: Ratio of sums.  
 Counting rule: Credit when worked.  
-Published definitions: 1 exact, 5 close, 3 possible.
+Published definitions: 1 exact, 6 close, 3 possible.
 
 #### <a id="wfm-0037"></a><a id="WFM-0037"></a>Occupancy: talk and after-contact work, hold left out `WFM-0037`
 
@@ -644,7 +645,7 @@ Published definitions: 0 exact, 1 close, 1 possible.
 
 The share of a base of agent time that went to a chosen kind of use.  
 Also called: Agent utilization, Utilisation.  
-Note: Published definitions disagree on whether waiting counts as utilized, on whether the base is paid, scheduled or logged-in time, and on where training and meetings sit.  
+Note: Published definitions disagree on whether waiting counts as utilized, on whether the base is paid, scheduled or logged-in time, and on where training and meetings sit. No variant is recommended: sources agree only that the base is paid time.  
 Direction: best within a range. Basis: [1](https://www.techtarget.com/news/How-to-calculate-call-center-utilization-rates/850451/).
 
 #### <a id="wfm-0039"></a><a id="WFM-0039"></a>Utilization: in-work time over paid time `WFM-0039`
@@ -715,6 +716,16 @@ Unit: proportion.
 Roll-up: Ratio of sums.  
 Published definitions: 1 exact, 0 close, 0 possible.
 
+#### <a id="wfm-0136"></a><a id="WFM-0136"></a>Utilization: in-work and enabling time over paid time `WFM-0136`
+
+In-work time plus training, coaching and meetings, divided by paid time. Waiting for contacts does not count as utilized, and nothing is taken out of the base.  
+Note: The source counts handling time and other productive activity. Other productive activity is read here as training, coaching and meetings.  
+Numerator: [In-work time](#wfm-0027) + [Training](#wfm-0018) + [Coaching](#wfm-0019) + [Meeting](#wfm-0020).  
+Denominator: [Paid time](#wfm-0001).  
+Unit: proportion.  
+Roll-up: Ratio of sums.  
+Published definitions: none recorded.
+
 ### <a id="wfm-0045"></a><a id="WFM-0045"></a>Shrinkage `WFM-0045`
 
 The share of a base of agent time in which agents are not available for work.  
@@ -722,9 +733,10 @@ Also called: Schedule shrinkage, Shrink.
 Note: Direction is clear only for a part: less unplanned shrinkage is better, and planned shrinkage is best as planned. A figure that is too low can mean training and breaks are being skipped, or that the plan understates time away.  
 Direction: best within a range. Basis: [1](https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf), [2](https://www.gladly.ai/glossary/call-center-shrinkage/).
 
-#### <a id="wfm-0046"></a><a id="WFM-0046"></a>Shrinkage: on paid time `WFM-0046`
+#### <a id="wfm-0046"></a><a id="WFM-0046"></a>Shrinkage: on paid time `WFM-0046` (recommended)
 
 Paid time less productive time, divided by paid time.  
+Recommended because: Sources treat shrinkage as the share of paid time not available for contacts, counting leave and holidays as well as training, coaching and meetings. Some vendors divide by scheduled time instead. Basis: [1](https://www.callcentrehelper.com/how-to-calculate-contact-centre-shrinkage-90353.htm), [2](https://blog.peopleware.com/wfm-fundamentals/occupancy-utilization-productivity-whats-the-difference), [3](https://arxiv.org/abs/2101.10122).  
 Numerator: [Paid time](#wfm-0001) less [Productive time](#wfm-0025).  
 Denominator: [Paid time](#wfm-0001).  
 Unit: proportion.  
@@ -771,6 +783,7 @@ Direction: no preferred direction. Basis: [1](https://www.gerkoole.com/CCO/downl
 
 Talk time, hold time and after-contact work on voice contacts, divided by handled voice contacts.  
 Note: How transferred contacts count, and which interval a contact's time is credited to, are not yet stated.  
+Recommended because: Talk, hold and after-contact work per handled contact is the form sources agree on. No dissent was found. Basis: [1](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf), [2](https://www.callcentrehelper.com/agent-occupancy-89603.htm).  
 Numerator: [Voice in-work time](#wfm-0028).  
 Denominator: [Handled contacts](#wfm-0034).  
 Channel: [Voice](#wfm-0099).  
@@ -826,9 +839,10 @@ Roll-up: Ratio of sums.
 Depends on: [Service threshold](#wfm-0062).  
 Published definitions: 1 exact, 0 close, 2 possible.
 
-#### <a id="wfm-0067"></a><a id="WFM-0067"></a>Service level: abandons within the threshold counted as met `WFM-0067`
+#### <a id="wfm-0067"></a><a id="WFM-0067"></a>Service level: abandons within the threshold counted as met `WFM-0067` (recommended)
 
 Contacts answered within the service threshold plus contacts that abandoned within it, divided by offered contacts.  
+Recommended because: ICMI names this its preferred calculation: it reflects every caller's experience without counting against the centre those who left before the threshold. The dissent is substantial: Call Centre Helper prefers counting every abandon as a miss and regards crediting early abandons as flattering the result. Basis: [1](https://www.icmi.com/files/StudentResourcePage/CCMetrics/Service_Level_Calculations_Handout.pdf), [2](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf).  
 Numerator: [Contacts answered within the service threshold](#wfm-0056) + [Short abandons](#wfm-0059) + [Contacts abandoned within the service threshold](#wfm-0060).  
 Denominator: [Offered contacts](#wfm-0054).  
 Unit: proportion.  
@@ -845,6 +859,17 @@ Unit: proportion.
 Roll-up: Ratio of sums.  
 Depends on: [Service threshold](#wfm-0062), [Short-abandon threshold](#wfm-0063).  
 Published definitions: 1 exact, 3 close, 3 possible.
+
+#### <a id="wfm-0135"></a><a id="WFM-0135"></a>Service level: abandons within the threshold removed `WFM-0135`
+
+Contacts answered within the service threshold, divided by answered contacts plus contacts that abandoned after the threshold. Contacts that abandoned within the threshold are in neither part.  
+Note: The source ranks this as acceptable, below the variant that counts those abandons as met.  
+Numerator: [Contacts answered within the service threshold](#wfm-0056).  
+Denominator: [Offered contacts](#wfm-0054) less [Short abandons](#wfm-0059), [Contacts abandoned within the service threshold](#wfm-0060).  
+Unit: proportion.  
+Roll-up: Ratio of sums.  
+Depends on: [Service threshold](#wfm-0062).  
+Published definitions: none recorded.
 
 ### <a id="wfm-0068"></a><a id="WFM-0068"></a>Abandonment rate `WFM-0068`
 
@@ -873,9 +898,10 @@ Roll-up: Ratio of sums.
 Depends on: [Short-abandon threshold](#wfm-0063).  
 Published definitions: 0 exact, 0 close, 1 possible.
 
-#### <a id="wfm-0096"></a><a id="WFM-0096"></a>Abandonment rate: short abandons left out of both parts `WFM-0096`
+#### <a id="wfm-0096"></a><a id="WFM-0096"></a>Abandonment rate: short abandons left out of both parts `WFM-0096` (recommended)
 
 Abandoned contacts less short abandons, divided by offered contacts less short abandons.  
+Recommended because: Sources describe leaving out very short abandons as normal practice, since those callers left before the centre could have answered. ICMI lists the unadjusted rate first and advises against using abandonment as a target on its own. Basis: [1](https://www.callcentrehelper.com/measure-call-abandon-rate-75869.htm), [2](https://www.nice.com/glossary/abandonment-rate), [3](https://www.geckoboard.com/resources/kpi-examples/call-abandonment-rate/).  
 Numerator: [Abandoned contacts](#wfm-0058) less [Short abandons](#wfm-0059).  
 Denominator: [Offered contacts](#wfm-0054) less [Short abandons](#wfm-0059).  
 Unit: proportion.  
@@ -888,7 +914,7 @@ Published definitions: 0 exact, 1 close, 0 possible.
 The rate at which employees leave the organization.  
 Also called: Annual attrition, Attrition rate.  
 Note: The first source linked treats turnover as a cost to be reduced, which is the usual view. The second qualifies it: some departures are for good reasons, and pushing the figure down is not the same as keeping people engaged. A minority hold that it can be too low, where nobody moves on and there is no room to advance.  
-Note: Turnover is used for the same idea in some organizations and for a different one in others; it is not recorded as a label. Average headcount, unqualified, is ambiguous between the two ways of taking the average.  
+Note: Turnover is used for the same idea in some organizations and for a different one in others; it is not recorded as a label. Average headcount, unqualified, is ambiguous between the two ways of taking the average. No variant is recommended: only one source read spells out how the average is taken, and none argues for one way over the other.  
 Direction: lower is better. Basis: [1](https://doi.org/10.1287/msom.5.2.79.16071), [2](https://www.icmi.com/resources/2017/the-truth-about-attrition-in-the-contact-center).
 
 #### <a id="wfm-0076"></a><a id="WFM-0076"></a>Attrition: separations over start-and-end average headcount `WFM-0076`
@@ -911,6 +937,15 @@ Unit: proportion.
 Roll-up: Ratio of sums across groups, recomputed across periods.  
 Published definitions: 0 exact, 0 close, 1 possible.
 
+#### <a id="wfm-0137"></a><a id="WFM-0137"></a>Attrition: annualized `WFM-0137`
+
+Employee separations in the period divided by average headcount over the period, scaled to a year: multiplied by 12 and divided by the number of months in the period.  
+Also called: Annualized attrition, Annualized turnover.  
+Note: The source does not say how the average headcount is taken. A short period scaled to a year assumes the rest of the year looks the same.  
+Formula: (separations in the period, divided by average headcount over the period), times 12, divided by months in the period.  
+Unit: proportion.  
+Published definitions: none recorded.
+
 ### <a id="wfm-0077"></a><a id="WFM-0077"></a>Schedule adherence `WFM-0077`
 
 Whether agents were in the scheduled activity at the scheduled time.  
@@ -918,10 +953,11 @@ Also called: Adherence, Adherence to schedule.
 Note: Higher is better up to a ceiling a little below the whole shift. Holding agents to all of it means contacts are cut short or left to keep to the clock.  
 Direction: best within a range. Basis: [1](https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm), [2](https://www.verint.com/blog/what-is-schedule-adherence-and-why-is-it-important-in-the-call-center/), [3](https://www.assembled.com/blog/schedule-adherence-finding-the-sweet-spot).
 
-#### <a id="wfm-0078"></a><a id="WFM-0078"></a>Schedule adherence: share of the shift in the scheduled activity `WFM-0078`
+#### <a id="wfm-0078"></a><a id="WFM-0078"></a>Schedule adherence: share of the shift in the scheduled activity `WFM-0078` (recommended)
 
 The share of the time units in a shift in which the agent's actual activity matched the scheduled activity.  
 Note: The size of the time unit is not fixed by the source, which speaks both of intervals and of minutes. Counting by minute and counting by interval give different results.  
+Recommended because: Time in adherence over scheduled time is the form most sources give, and it covers both how much was worked and when. The other variant gives the same figure when every scheduled minute is classed as in or out of adherence. Basis: [1](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf), [2](https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm).  
 Formula: sum over t of a(t), divided by T; a(t) is 1 when the actual activity in time unit t matches the scheduled activity and 0 otherwise; T is the number of time units in the period.  
 Unit: proportion.  
 Published definitions: 0 exact, 5 close, 0 possible.
@@ -956,9 +992,10 @@ Unit: proportion.
 Direction: higher is better.  
 Published definitions: 0 exact, 0 close, 1 possible.
 
-#### <a id="wfm-0098"></a><a id="WFM-0098"></a>Schedule conformance: total time, not capped `WFM-0098`
+#### <a id="wfm-0098"></a><a id="WFM-0098"></a>Schedule conformance: total time, not capped `WFM-0098` (recommended)
 
 Total actual working time divided by total scheduled time. It exceeds 100 percent when more time is worked than was scheduled.  
+Recommended because: Sources divide time worked by time scheduled with no cap, and show results above 100 percent. No source was found for capping the figure. Basis: [1](https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm), [2](https://www.nice.com/glossary/schedule-conformance).  
 Formula: sum over a of R(a) divided by sum over a of S(a); S is scheduled time and R is actual time in the activity.  
 Unit: proportion.  
 Published definitions: 1 exact, 4 close, 1 possible.
@@ -1020,11 +1057,22 @@ Unit: unit of the forecast quantity.
 Direction: best near zero.  
 Published definitions: none recorded.
 
-#### <a id="wfm-0089"></a><a id="WFM-0089"></a>Weighted absolute percentage error `WFM-0089`
+#### <a id="wfm-0089"></a><a id="WFM-0089"></a>Weighted absolute percentage error `WFM-0089` (recommended)
 
 Total absolute error as a percentage of total actual volume. Periods weigh in proportion to their volume.  
 Also called: WAPE.  
+Recommended because: Low-volume periods distort it less than they distort the mean absolute percentage error, and it follows the cost of intraday error more closely. It says nothing about direction, so it is reported with the mean error. Hyndman prefers the mean absolute scaled error when comparing across series; Call Centre Helper recommends the mean absolute percentage error. Basis: [1](https://arxiv.org/abs/2101.10122), [2](https://otexts.com/fpp3/accuracy.html).  
 Formula: 100 times sum over t of |e(t)|, divided by sum over t of y(t).  
 Unit: proportion.  
+Published definitions: none recorded.
+
+#### <a id="wfm-0138"></a><a id="WFM-0138"></a>Percentage error by interval `WFM-0138`
+
+Each interval's forecast less its actual, as a percentage of the actual, with the sign kept. It is reported interval by interval and not averaged.  
+Also called: Forecast variance, Percent variance.  
+Note: The sign runs the other way from e(t): a positive figure means the forecast was high. Undefined when an actual is zero.  
+Formula: 100 times (f(t) - y(t)) / y(t), for each period t.  
+Unit: proportion.  
+Direction: best near zero.  
 Published definitions: none recorded.  
 

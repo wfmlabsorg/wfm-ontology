@@ -32,6 +32,8 @@ wfm:WFM-0035 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
 wfm:WFM-0036 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0035 ; wfm:recommended true ;
+    wfm:recommendedReason "It compares time spent handling contacts with time spent ready for them, which is the question occupancy answers. Some sources write the base as all logged-in time while still placing training and meetings outside it."@en ;
+    wfm:recommendedBasis <https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf> , <https://blog.peopleware.com/wfm-fundamentals/occupancy-utilization-productivity-whats-the-difference> ;
     skos:prefLabel "Occupancy: in-work time over productive time"@en ;
     skos:definition "In-work time divided by in-work time plus available-idle time. Hold time and after-contact work are in the numerator. Breaks, meetings, training and every other not-ready state are in neither part."@en ;
     wfm:numeratorIncludes wfm:WFM-0027 ;
@@ -81,7 +83,7 @@ wfm:WFM-0038 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
     skos:prefLabel "Utilization"@en ;
     skos:altLabel "Utilisation"@en , "Agent utilization"@en ;
     skos:definition "The share of a base of agent time that went to a chosen kind of use."@en ;
-    skos:scopeNote "Published definitions disagree on whether waiting counts as utilized, on whether the base is paid, scheduled or logged-in time, and on where training and meetings sit."@en .
+    skos:scopeNote "Published definitions disagree on whether waiting counts as utilized, on whether the base is paid, scheduled or logged-in time, and on where training and meetings sit. No variant is recommended: sources agree only that the base is paid time."@en .
 
 wfm:WFM-0039 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ;
@@ -160,6 +162,17 @@ wfm:WFM-0094 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:rollUp wfm:RatioOfSums ;
     dct:source <https://support.zendesk.com/hc/en-us/articles/6443376913818-Custom-report-metrics> .
 
+wfm:WFM-0136 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:variantOf wfm:WFM-0038 ;
+    skos:prefLabel "Utilization: in-work and enabling time over paid time"@en ;
+    skos:definition "In-work time plus training, coaching and meetings, divided by paid time. Waiting for contacts does not count as utilized, and nothing is taken out of the base."@en ;
+    wfm:numeratorIncludes wfm:WFM-0027 , wfm:WFM-0018 , wfm:WFM-0019 , wfm:WFM-0020 ;
+    wfm:denominatorIncludes wfm:WFM-0001 ;
+    wfm:rollUp wfm:RatioOfSums ;
+    skos:scopeNote "The source counts handling time and other productive activity. Other productive activity is read here as training, coaching and meetings."@en ;
+    dct:source <https://blog.peopleware.com/wfm-fundamentals/occupancy-utilization-productivity-whats-the-difference> .
+
 # ---- Shrinkage ------------------------------------------------------------
 
 wfm:WFM-0045 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
@@ -172,7 +185,9 @@ wfm:WFM-0045 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
 
 wfm:WFM-0046 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ;
-    wfm:variantOf wfm:WFM-0045 ;
+    wfm:variantOf wfm:WFM-0045 ; wfm:recommended true ;
+    wfm:recommendedReason "Sources treat shrinkage as the share of paid time not available for contacts, counting leave and holidays as well as training, coaching and meetings. Some vendors divide by scheduled time instead."@en ;
+    wfm:recommendedBasis <https://www.callcentrehelper.com/how-to-calculate-contact-centre-shrinkage-90353.htm> , <https://arxiv.org/abs/2101.10122> , <https://blog.peopleware.com/wfm-fundamentals/occupancy-utilization-productivity-whats-the-difference> ;
     skos:prefLabel "Shrinkage: on paid time"@en ;
     skos:definition "Paid time less productive time, divided by paid time."@en ;
     wfm:numeratorIncludes wfm:WFM-0001 ; wfm:numeratorExcludes wfm:WFM-0025 ;
@@ -226,6 +241,8 @@ wfm:WFM-0050 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
 wfm:WFM-0051 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
     wfm:unit wfm:TimePerContact ; wfm:channel wfm:WFM-0099 ;
     wfm:variantOf wfm:WFM-0050 ; wfm:recommended true ;
+    wfm:recommendedReason "Talk, hold and after-contact work per handled contact is the form sources agree on. No dissent was found."@en ;
+    wfm:recommendedBasis <https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf> , <https://www.callcentrehelper.com/agent-occupancy-89603.htm> ;
     skos:prefLabel "Average handle time: voice, talk plus hold plus after-contact work"@en ;
     skos:definition "Talk time, hold time and after-contact work on voice contacts, divided by handled voice contacts."@en ;
     wfm:numeratorIncludes wfm:WFM-0028 ;

@@ -142,7 +142,17 @@ wfm:countingRule a rdf:Property ;
 wfm:recommended a rdf:Property ;
     rdfs:domain wfm:MeasureVariant ; rdfs:range xsd:boolean ;
     rdfs:label "recommended"@en ;
-    rdfs:comment "True on the variant WFM Labs recommends for a measure. At most one per measure."@en .
+    rdfs:comment "True on the variant WFM Labs recommends for a measure. At most one per measure. A recommendation is an editorial position, not a ruling: it carries a reason and links to the published guidance it rests on. A measure may have none where sources do not agree."@en .
+
+wfm:recommendedReason a rdf:Property ;
+    rdfs:domain wfm:MeasureVariant ;
+    rdfs:label "recommended because"@en ;
+    rdfs:comment "Why this variant is the recommended one, in this project's own words, with any dissent among sources."@en .
+
+wfm:recommendedBasis a rdf:Property ;
+    rdfs:domain wfm:MeasureVariant ;
+    rdfs:label "recommendation basis"@en ;
+    rdfs:comment "Published guidance the recommendation rests on, as a link."@en .
 
 # ---- Published definitions and how they map -------------------------------
 
