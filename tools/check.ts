@@ -140,6 +140,13 @@ for (const v of variants) {
   if (of.length !== 1 || !isMeasure.has(of[0])) { fail(v, "must be a variant of exactly one measure"); continue; }
   variantCount.set(of[0], (variantCount.get(of[0]) ?? 0) + 1);
   if (m.isTrue(v, WFM + "recommended")) recommended.set(of[0], [...(recommended.get(of[0]) ?? []), v]);
+  // A recommendation is a position, so it shows its working: one reason, and linked guidance.
+  const rec = m.isTrue(v, WFM + "recommended"), whyAll = m.store.getObjects(v, WFM + "recommendedReason", null), why = whyAll.map(o => o.value), basis = m.store.getObjects(v, WFM + "recommendedBasis", null);
+  if (rec && (why.length !== 1 || !why[0].trim())) fail(v, "is recommended, so it needs exactly one reason");
+  if (whyAll.some(o => o.termType !== "Literal")) fail(v, "reason for the recommendation must be text, not a link");
+  if (rec && !basis.some(o => o.termType === "NamedNode")) fail(v, "is recommended, so it needs at least one published basis, as a link");
+  if (!rec && (why.length || basis.length)) fail(v, "gives a reason or basis for a recommendation it does not carry");
+  for (const o of basis) if (o.termType !== "NamedNode") fail(v, `recommendation basis must be a link, not the text "${o.value}"`);
   const roll = refs(v, WFM + "rollUp"), counting = refs(v, WFM + "countingRule");
   const s = sides(m, v), structured = s.num.inc.length + s.num.exc.length + s.den.inc.length + s.den.exc.length > 0;
   if (s.formula.length > 1) fail(v, "has more than one formula");
@@ -199,6 +206,7 @@ for (const v of variants) {
   if (signature.has(key)) fail(v, `computes the same thing as ${short(signature.get(key)!)}`);
   signature.set(key, v);
 }
+for (const p of ["recommended", "recommendedReason", "recommendedBasis"]) for (const q of m.store.getQuads(null, WFM + p, null, null)) if (!isVariant.has(q.subject.value)) fail(q.subject.value, "carries a recommendation but is not a measure variant");
 for (const me of measures) {
   if (!variantCount.get(me)) fail(me, "has no variants");
   if ((recommended.get(me)?.length ?? 0) > 1) fail(me, `has more than one recommended variant: ${recommended.get(me)!.map(short).join(", ")}`);

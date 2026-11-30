@@ -102,7 +102,9 @@ wfm:WFM-0066 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
 wfm:WFM-0067 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ;
     wfm:dependsOn wfm:WFM-0062 ;
-    wfm:variantOf wfm:WFM-0064 ;
+    wfm:variantOf wfm:WFM-0064 ; wfm:recommended true ;
+    wfm:recommendedReason "ICMI prefers the method that credits contacts abandoned within the threshold and divides by every offered contact, because it shows the whole picture. This variant is a reading of that method, not a copy: ICMI prints the numerator as all answered contacts, which would count late answers as met, and it is read here as contacts answered within the threshold, in line with ICMI's own definition of service level. The printed form is recorded as DEF-0094. The dissent is substantial: Call Centre Helper prefers counting every abandon as a miss and regards crediting early abandons as flattering the result."@en ;
+    wfm:recommendedBasis <https://www.icmi.com/files/StudentResourcePage/CCMetrics/Service_Level_Calculations_Handout.pdf> , <https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf> ;
     skos:prefLabel "Service level: abandons within the threshold counted as met"@en ;
     skos:definition "Contacts answered within the service threshold plus contacts that abandoned within it, divided by offered contacts."@en ;
     wfm:numeratorIncludes wfm:WFM-0056 , wfm:WFM-0059 , wfm:WFM-0060 ;
@@ -120,6 +122,18 @@ wfm:WFM-0095 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
     wfm:denominatorIncludes wfm:WFM-0054 ; wfm:denominatorExcludes wfm:WFM-0059 ;
     wfm:rollUp wfm:RatioOfSums ;
     dct:source <https://www.twilio.com/docs/flex/end-user-guide/real-time-reporting/real-time-queues-view> , <https://data-dictionary.talkdesk.com/docs/contacts-service-level> .
+
+wfm:WFM-0135 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:dependsOn wfm:WFM-0062 ;
+    wfm:variantOf wfm:WFM-0064 ;
+    skos:prefLabel "Service level: abandons within the threshold removed"@en ;
+    skos:definition "Contacts answered within the service threshold, divided by answered contacts plus contacts that abandoned after the threshold. Contacts that abandoned within the threshold are in neither part."@en ;
+    wfm:numeratorIncludes wfm:WFM-0056 ;
+    wfm:denominatorIncludes wfm:WFM-0054 ; wfm:denominatorExcludes wfm:WFM-0059 , wfm:WFM-0060 ;
+    wfm:rollUp wfm:RatioOfSums ;
+    skos:scopeNote "The source ranks this as acceptable, below the variant that counts those abandons as met."@en ;
+    dct:source <https://www.icmi.com/files/StudentResourcePage/CCMetrics/Service_Level_Calculations_Handout.pdf> .
 
 # ---- Abandonment ----------------------------------------------------------
 
@@ -156,10 +170,23 @@ wfm:WFM-0070 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
 wfm:WFM-0096 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ;
     wfm:dependsOn wfm:WFM-0063 ;
-    wfm:variantOf wfm:WFM-0068 ;
+    wfm:variantOf wfm:WFM-0068 ; wfm:recommended true ;
+    wfm:recommendedReason "Sources describe leaving out very short abandons as normal practice, since those callers left before the centre could have answered. ICMI lists the unadjusted rate first and advises against using abandonment as a target on its own."@en ;
+    wfm:recommendedBasis <https://www.callcentrehelper.com/measure-call-abandon-rate-75869.htm> , <https://www.nice.com/glossary/abandonment-rate> , <https://www.geckoboard.com/resources/kpi-examples/call-abandonment-rate/> ;
     skos:prefLabel "Abandonment rate: short abandons left out of both parts"@en ;
     skos:definition "Abandoned contacts less short abandons, divided by offered contacts less short abandons."@en ;
     wfm:numeratorIncludes wfm:WFM-0058 ; wfm:numeratorExcludes wfm:WFM-0059 ;
     wfm:denominatorIncludes wfm:WFM-0054 ; wfm:denominatorExcludes wfm:WFM-0059 ;
     wfm:rollUp wfm:RatioOfSums ;
     dct:source <https://docs.cloud.google.com/contact-center/ccai-platform/docs/data-dictionary> .
+
+wfm:WFM-0139 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:dependsOn wfm:WFM-0062 ;
+    wfm:variantOf wfm:WFM-0068 ;
+    skos:prefLabel "Abandonment rate: abandons within the service threshold left out of both parts"@en ;
+    skos:definition "Contacts abandoned after the service threshold, divided by those contacts plus answered contacts. The cut-off is the service threshold, not a separate short-abandon threshold."@en ;
+    wfm:numeratorIncludes wfm:WFM-0061 ;
+    wfm:denominatorIncludes wfm:WFM-0054 ; wfm:denominatorExcludes wfm:WFM-0059 , wfm:WFM-0060 ;
+    wfm:rollUp wfm:RatioOfSums ;
+    dct:source <https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf> .
