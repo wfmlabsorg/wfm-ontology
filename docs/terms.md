@@ -887,9 +887,9 @@ Published definitions: 0 exact, 1 close, 0 possible.
 
 The rate at which employees leave the organization.  
 Also called: Annual attrition, Attrition rate.  
-Note: Most sources treat attrition as a cost to be reduced. A minority hold that it can be too low, where nobody moves on and there is no room to advance.  
+Note: The first source linked treats turnover as a cost to be reduced, which is the usual view. The second qualifies it: some departures are for good reasons, and pushing the figure down is not the same as keeping people engaged. A minority hold that it can be too low, where nobody moves on and there is no room to advance.  
 Note: Turnover is used for the same idea in some organizations and for a different one in others; it is not recorded as a label. Average headcount, unqualified, is ambiguous between the two ways of taking the average.  
-Direction: lower is better. Basis: [1](https://www.icmi.com/resources/2017/the-truth-about-attrition-in-the-contact-center).
+Direction: lower is better. Basis: [1](https://aviman.technion.ac.il/files/References/Gans-Koole-Mandelbaum-CCReview.pdf), [2](https://www.icmi.com/resources/2017/the-truth-about-attrition-in-the-contact-center).
 
 #### <a id="wfm-0076"></a><a id="WFM-0076"></a>Attrition: separations over start-and-end average headcount `WFM-0076`
 

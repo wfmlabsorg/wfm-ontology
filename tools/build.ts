@@ -85,7 +85,8 @@ for (const me of m.ofType("Measure")) {
     const ch = m.refs(v, WFM + "channel"), own = m.refs(v, WFM + "direction");
     if (ch.length) out.push(`Channel: ${link(ch[0])}.`);
     out.push(`Unit: ${m.label(m.refs(v, WFM + "unit")[0]).toLowerCase()}.`);
-    if (own.length) out.push(`Direction: ${m.label(own[0]).toLowerCase()}.`);
+    const ownBasis = m.store.getObjects(v, WFM + "directionBasis", null).filter(o => o.termType === "NamedNode").map((o, i) => `[${i + 1}](${o.value})`);
+    if (own.length) out.push(`Direction: ${m.label(own[0]).toLowerCase()}.${ownBasis.length ? ` Basis: ${ownBasis.join(", ")}.` : ""}`);
     const roll = m.refs(v, WFM + "rollUp"), cr = m.refs(v, WFM + "countingRule");
     if (roll.length) out.push(`Roll-up: ${m.label(roll[0])}.`);
     if (cr.length) out.push(`Counting rule: ${m.label(cr[0])}.`);
