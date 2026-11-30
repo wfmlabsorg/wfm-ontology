@@ -514,13 +514,13 @@ To: [Scheduled activity](#wfm-0111).
 
 ### <a id="wfm-0129"></a>is planned as `WFM-0129`
 
-Time scheduled for the activity is planned as the time component. Each scheduled activity is planned as exactly one leaf time component.  
+Time scheduled for the activity is planned as the time component. Each scheduled activity is planned as exactly one time component: a leaf where one fits, such as break, and otherwise the smallest component that holds all of it. Time scheduled for taking contacts is planned as productive time, because a plan cannot say how it will divide between work and waiting.  
 From: [Scheduled activity](#wfm-0111).  
 To: a time component.
 
 ### <a id="wfm-0130"></a>is counted as `WFM-0130`
 
-Time an agent spends in the state is counted in the time component. Each agent state is counted as exactly one leaf time component.  
+Time an agent spends in the state is counted in the time component. Each stretch of time in a state is counted in exactly one leaf time component. The state usually settles which; where it does not, the schedule does: time in a break state up to the scheduled length is break, and time beyond it is break overrun.  
 Note: This is the mapping an operation makes from its own state and reason codes to the time components. Until it is made, figures from two platforms cannot be compared.  
 From: [Agent state](#wfm-0112).  
 To: a time component.

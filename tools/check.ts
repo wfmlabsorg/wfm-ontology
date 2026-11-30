@@ -106,12 +106,12 @@ for (const rel of relationships) {
   for (const f of from) { if (!isThing.has(f)) fail(rel, `starts from ${short(f)}, which is not a kind of thing`); linked.add(f); }
   for (const t of to) { if (!isThing.has(t) && !endClasses.has(t)) fail(rel, `ends at ${short(t)}, which is not a kind of thing, wfm:Channel or wfm:TimeComponent`); linked.add(t); }
 }
-for (const q of m.store.getQuads(null, WFM + "counts", null, null)) {
-  const c = q.subject.value;
+for (const c of new Set(m.store.getSubjects(WFM + "counts", null, null).map(s => s.value))) {
+  const what = refs(c, WFM + "counts");
   if (!m.isCount.has(c)) fail(c, "says what it counts, but is not a count");
   else if (parent.has(c)) fail(c, "says what it counts but is part of another count; state it on the whole count only");
-  if (!isThing.has(q.object.value)) fail(c, `counts ${short(q.object.value)}, which is not a kind of thing`);
-  else linked.add(q.object.value);
+  if (what.length > 1) fail(c, "counts more than one kind of thing");
+  for (const t of what) { if (!isThing.has(t)) fail(c, `counts ${short(t)}, which is not a kind of thing`); else linked.add(t); }
 }
 for (const t of things) if (!linked.has(t)) fail(t, "is not linked to anything by a relationship or a count");
 for (const p of ["domainIncludes", "rangeIncludes"]) for (const q of m.store.getQuads(null, SCHEMA + p, null, null))

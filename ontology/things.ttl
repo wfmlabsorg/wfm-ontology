@@ -176,13 +176,13 @@ wfm:WFM-0128 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" 
 
 wfm:WFM-0129 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
     skos:prefLabel "is planned as"@en ;
-    skos:definition "Time scheduled for the activity is planned as the time component. Each scheduled activity is planned as exactly one leaf time component."@en ;
+    skos:definition "Time scheduled for the activity is planned as the time component. Each scheduled activity is planned as exactly one time component: a leaf where one fits, such as break, and otherwise the smallest component that holds all of it. Time scheduled for taking contacts is planned as productive time, because a plan cannot say how it will divide between work and waiting."@en ;
     schema:domainIncludes wfm:WFM-0111 ; schema:rangeIncludes wfm:TimeComponent ;
     dct:source <https://wiki.wfmlabs.org/wiki/Agent_State_Taxonomy_and_Activity_Codes> , <https://wiki.wfmlabs.org/wiki/Activity-Code_Consistency> .
 
 wfm:WFM-0130 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
     skos:prefLabel "is counted as"@en ;
-    skos:definition "Time an agent spends in the state is counted in the time component. Each agent state is counted as exactly one leaf time component."@en ;
+    skos:definition "Time an agent spends in the state is counted in the time component. Each stretch of time in a state is counted in exactly one leaf time component. The state usually settles which; where it does not, the schedule does: time in a break state up to the scheduled length is break, and time beyond it is break overrun."@en ;
     skos:scopeNote "This is the mapping an operation makes from its own state and reason codes to the time components. Until it is made, figures from two platforms cannot be compared."@en ;
     schema:domainIncludes wfm:WFM-0112 ; schema:rangeIncludes wfm:TimeComponent ;
     dct:source <https://wiki.wfmlabs.org/wiki/Agent_State_Taxonomy_and_Activity_Codes> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
