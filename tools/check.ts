@@ -148,7 +148,7 @@ for (const v of variants) {
       const chs = new Set([...s.numLeaves].map(l => m.channelOf(l) ?? "none"));
       const only = chs.size === 1 && !chs.has("none") ? [...chs][0] : null;
       if (only && chan[0] !== only) fail(v, `its numerator is all ${m.label(only).toLowerCase()} time, so it must state channel ${short(only)}`);
-      if (!only && chan.length) for (const c of chs) if (c !== "none" && c !== chan[0]) fail(v, `states channel ${short(chan[0])} but its numerator holds time on ${short(c)}`);
+      if (!only && chan.length) for (const l of s.numLeaves) if (m.channelOf(l) !== chan[0]) fail(v, `states channel ${short(chan[0])} but its numerator holds ${short(l)}, which is not time on that channel`);
     }
   }
   if (structured) {
