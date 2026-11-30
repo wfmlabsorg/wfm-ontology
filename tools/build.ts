@@ -10,7 +10,7 @@ const id = (s: string) => s.replace(WFM, "");
 const one = (s: string, p: string) => m.values(s, p)[0] ?? "";
 const alt = (s: string) => m.values(s, SKOS + "altLabel").sort();
 const link = (s: string) => `[${m.label(s)}](#${id(s).toLowerCase()})`;
-const head = (s: string, level = "###") => `${level} <a id="${id(s).toLowerCase()}"></a>${m.label(s)} \`${id(s)}\``;
+const head = (s: string, level = "###") => `${level} <a id="${id(s).toLowerCase()}"></a><a id="${id(s)}"></a>${m.label(s)} \`${id(s)}\``;
 const body = (s: string) => {
   const l = [one(s, SKOS + "definition")];
   if (alt(s).length) l.push(`Also called: ${alt(s).join(", ")}.`);
