@@ -73,7 +73,14 @@ export function load(dir = "ontology") {
     return out;
   };
 
-  return { store, problems, fail, values, refs, isTrue, isDate, ofType, label, components, counts, quantities, isComponent, isCount, kind, parent, children, ancestors, within, root, leaves, quantity };
+  // The channel a time component belongs to: its own, or that of the nearest component it is part of.
+  const channelOf = (c: string): string | undefined => {
+    for (const n of [c, ...ancestors(c).path]) { const ch = refs(n, WFM + "channel"); if (ch.length) return ch[0]; }
+  };
+  // The direction of a term, or failing that the direction of the measure it is a variant of.
+  const direction = (t: string): string | undefined => refs(t, WFM + "direction")[0] ?? refs(t, WFM + "variantOf").flatMap(me => refs(me, WFM + "direction"))[0];
+
+  return { channelOf, direction, store, problems, fail, values, refs, isTrue, isDate, ofType, label, components, counts, quantities, isComponent, isCount, kind, parent, children, ancestors, within, root, leaves, quantity };
 }
 export type Model = ReturnType<typeof load>;
 

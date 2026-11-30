@@ -21,12 +21,14 @@ wfm:WFM-0034 a wfm:Count ; skos:inScheme wfm:measures ; wfm:status "draft" ;
 # ---- Occupancy ------------------------------------------------------------
 
 wfm:WFM-0035 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:direction wfm:BestInRange ;
     skos:prefLabel "Occupancy"@en ;
     skos:altLabel "Occupancy rate"@en , "Agent occupancy"@en ;
     skos:definition "How busy agents are while they are available for work."@en ;
     skos:scopeNote "In queueing theory occupancy is offered load divided by the number of agents. That form is not a ratio of time components and is not recorded as a variant."@en .
 
 wfm:WFM-0036 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0035 ; wfm:recommended true ;
     skos:prefLabel "Occupancy: in-work time over productive time"@en ;
     skos:definition "In-work time divided by in-work time plus available-idle time. Hold time and after-contact work are in the numerator. Breaks, meetings, training and every other not-ready state are in neither part."@en ;
@@ -37,6 +39,7 @@ wfm:WFM-0036 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Occupancy_and_the_Three_Utilizations> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
 
 wfm:WFM-0037 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ; wfm:channel wfm:WFM-0099 ;
     wfm:variantOf wfm:WFM-0035 ;
     skos:prefLabel "Occupancy: talk and after-contact work, hold left out"@en ;
     skos:definition "Talk time plus after-contact work, divided by the same plus available-idle time. Hold time is in neither part."@en ;
@@ -47,6 +50,7 @@ wfm:WFM-0037 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Agent_Utilization_vs_Occupancy_Definitions_and_Tradeoffs> .
 
 wfm:WFM-0092 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0035 ;
     skos:prefLabel "Occupancy: in-work time over logged-in time"@en ;
     skos:altLabel "Logon-time occupancy"@en ;
@@ -57,6 +61,7 @@ wfm:WFM-0092 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     dct:source <https://www.callcentrehelper.com/difference-occupancy-utilisation-132518.htm> .
 
 wfm:WFM-0093 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0035 ;
     skos:prefLabel "Occupancy: in-work time over scheduled time"@en ;
     skos:definition "In-work time divided by scheduled time. Absence, lateness and every not-ready state are in the denominator."@en ;
@@ -69,12 +74,14 @@ wfm:WFM-0093 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
 # ---- Utilization ----------------------------------------------------------
 
 wfm:WFM-0038 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:direction wfm:BestInRange ;
     skos:prefLabel "Utilization"@en ;
     skos:altLabel "Utilisation"@en , "Agent utilization"@en ;
     skos:definition "The share of a base of agent time that went to a chosen kind of use."@en ;
     skos:scopeNote "Published definitions disagree on whether waiting counts as utilized, on whether the base is paid, scheduled or logged-in time, and on where training and meetings sit."@en .
 
 wfm:WFM-0039 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0038 ;
     skos:prefLabel "Utilization: in-work time over paid time"@en ;
     skos:altLabel "Financial utilization"@en ;
@@ -85,6 +92,7 @@ wfm:WFM-0039 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Occupancy_and_the_Three_Utilizations> , <https://wiki.wfmlabs.org/wiki/Occupancy> .
 
 wfm:WFM-0040 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0038 ;
     skos:prefLabel "Utilization: productive time over paid time"@en ;
     skos:definition "In-work time plus available-idle time, divided by paid time. Equal to one minus shrinkage on a paid basis."@en ;
@@ -94,6 +102,7 @@ wfm:WFM-0040 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
 
 wfm:WFM-0041 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0038 ;
     skos:prefLabel "Utilization: productive and enabling time over paid time"@en ;
     skos:definition "In-work time, available-idle time, training, coaching and meetings, divided by paid time."@en ;
@@ -104,6 +113,7 @@ wfm:WFM-0041 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Agent_Utilization_vs_Occupancy_Definitions_and_Tradeoffs> .
 
 wfm:WFM-0042 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0038 ;
     skos:prefLabel "Utilization: in-work time over workable time"@en ;
     skos:altLabel "Operational utilization"@en ;
@@ -115,6 +125,7 @@ wfm:WFM-0042 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Occupancy_and_the_Three_Utilizations> .
 
 wfm:WFM-0043 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0038 ;
     skos:prefLabel "Utilization: in-work and enabling time over workable time"@en ;
     skos:altLabel "Operational utilization with readiness"@en ;
@@ -126,6 +137,7 @@ wfm:WFM-0043 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Occupancy_and_the_Three_Utilizations> .
 
 wfm:WFM-0044 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0038 ;
     skos:prefLabel "Utilization: logged-in time over scheduled time"@en ;
     skos:definition "Logged-in time divided by scheduled time. Waiting, breaks and training all count as utilized."@en ;
@@ -136,6 +148,7 @@ wfm:WFM-0044 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Occupancy_and_the_Three_Utilizations> .
 
 wfm:WFM-0094 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0038 ;
     skos:prefLabel "Utilization: logged-in time over paid time"@en ;
     skos:definition "Logged-in time divided by paid time. Waiting, breaks and training while signed in all count as utilized; leave and absence do not."@en ;
@@ -147,11 +160,13 @@ wfm:WFM-0094 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
 # ---- Shrinkage ------------------------------------------------------------
 
 wfm:WFM-0045 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:direction wfm:BestInRange ;
     skos:prefLabel "Shrinkage"@en ;
     skos:altLabel "Shrink"@en , "Schedule shrinkage"@en ;
     skos:definition "The share of a base of agent time in which agents are not available for work."@en .
 
 wfm:WFM-0046 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0045 ;
     skos:prefLabel "Shrinkage: on paid time"@en ;
     skos:definition "Paid time less productive time, divided by paid time."@en ;
@@ -161,6 +176,7 @@ wfm:WFM-0046 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Shrinkage> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
 
 wfm:WFM-0047 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0045 ;
     skos:prefLabel "Shrinkage: on scheduled time"@en ;
     skos:definition "Scheduled time less productive time, divided by scheduled time. Paid leave and holidays are outside it."@en ;
@@ -171,6 +187,7 @@ wfm:WFM-0047 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
 
 wfm:WFM-0048 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0045 ;
     skos:prefLabel "Shrinkage: on logged-in time"@en ;
     skos:definition "Logged-in time less productive time, divided by logged-in time. Absence, lateness, leave and holidays are outside it."@en ;
@@ -181,6 +198,7 @@ wfm:WFM-0048 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
 
 wfm:WFM-0049 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0045 ;
     skos:prefLabel "Shrinkage: on paid time, enabling time left out"@en ;
     skos:definition "Paid time less productive time, training, coaching and meetings, divided by paid time. Scheduled enabling activity is not treated as shrinkage."@en ;
@@ -194,11 +212,13 @@ wfm:WFM-0049 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
 # ---- Average handle time --------------------------------------------------
 
 wfm:WFM-0050 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:direction wfm:NoPreferredDirection ;
     skos:prefLabel "Average handle time"@en ;
     skos:altLabel "AHT"@en , "Average handling time"@en ;
     skos:definition "The mean agent time spent per handled contact."@en .
 
 wfm:WFM-0051 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:TimePerContact ; wfm:channel wfm:WFM-0099 ;
     wfm:variantOf wfm:WFM-0050 ; wfm:recommended true ;
     skos:prefLabel "Average handle time: voice, talk plus hold plus after-contact work"@en ;
     skos:definition "Talk time, hold time and after-contact work on voice contacts, divided by handled voice contacts."@en ;
@@ -209,6 +229,7 @@ wfm:WFM-0051 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/Average_Handle_Time> , <https://wiki.wfmlabs.org/wiki/The_Definitions_Register> .
 
 wfm:WFM-0052 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:TimePerContact ; wfm:channel wfm:WFM-0100 ;
     wfm:variantOf wfm:WFM-0050 ;
     skos:prefLabel "Average handle time: chat, agent work time"@en ;
     skos:definition "Chat in-work time divided by handled chat sessions. This is agent work time, not the elapsed length of the session."@en ;
@@ -218,6 +239,7 @@ wfm:WFM-0052 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     dct:source <https://wiki.wfmlabs.org/wiki/The_Definitions_Register> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
 
 wfm:WFM-0053 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:TimePerContact ; wfm:channel wfm:WFM-0101 ;
     wfm:variantOf wfm:WFM-0050 ;
     skos:prefLabel "Average handle time: asynchronous work, touch time"@en ;
     skos:definition "Asynchronous in-work time divided by handled items. Time an item waits in a queue or sits open and untouched is not counted."@en ;

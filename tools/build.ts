@@ -40,6 +40,7 @@ const tree = (title: string, kind: "time" | "count") => {
   for (const q of m.quantities.filter(q => m.kind(q) === kind)) {
     out.push(head(q), "", ...body(q));
     const p = m.parent.get(q); if (p) out.push(`Part of: ${link(p)}.`);
+    const qc = m.refs(q, WFM + "channel"); if (qc.length) out.push(`Channel: ${link(qc[0])}.`);
     const dep = m.refs(q, WFM + "dependsOn"); if (dep.length) out.push(`Depends on: ${dep.map(link).join(", ")}.`);
     out.push("");
   }
@@ -47,18 +48,29 @@ const tree = (title: string, kind: "time" | "count") => {
 tree("Time components", "time");
 tree("Counts", "count");
 
+out.push("## Channels", "");
+for (const c of m.ofType("Channel")) {
+  out.push(head(c), "", ...body(c));
+  const b = m.refs(c, SKOS + "broader"); if (b.length) out.push(`A kind of: ${link(b[0])}.`);
+  out.push("");
+}
+
 out.push("## Parameters", "");
 for (const p of m.ofType("Parameter")) out.push(head(p), "", ...body(p), "");
 
 out.push("## Measures", "");
 const list = (inc: string[], exc: string[]) => inc.map(link).join(" + ") + (exc.length ? " less " + exc.map(link).join(", ") : "");
 for (const me of m.ofType("Measure")) {
-  out.push(head(me), "", ...body(me), "");
+  out.push(head(me), "", ...body(me), `Direction: ${m.label(m.direction(me)!).toLowerCase()}.`, "");
   for (const v of m.ofType("MeasureVariant").filter(v => m.refs(v, WFM + "variantOf").includes(me))) {
     const s = sides(m, v);
     out.push(head(v, "####") + (m.isTrue(v, WFM + "recommended") ? " (recommended)" : ""), "", ...body(v));
     if (s.formula.length) out.push(`Formula: ${s.formula[0]}.`);
     else out.push(`Numerator: ${list(s.num.inc, s.num.exc)}.`, `Denominator: ${list(s.den.inc, s.den.exc)}.`);
+    const ch = m.refs(v, WFM + "channel"), own = m.refs(v, WFM + "direction");
+    if (ch.length) out.push(`Channel: ${link(ch[0])}.`);
+    out.push(`Unit: ${m.label(m.refs(v, WFM + "unit")[0]).toLowerCase()}.`);
+    if (own.length) out.push(`Direction: ${m.label(own[0]).toLowerCase()}.`);
     const roll = m.refs(v, WFM + "rollUp"), cr = m.refs(v, WFM + "countingRule");
     if (roll.length) out.push(`Roll-up: ${m.label(roll[0])}.`);
     if (cr.length) out.push(`Counting rule: ${m.label(cr[0])}.`);

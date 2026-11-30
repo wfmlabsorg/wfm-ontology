@@ -39,12 +39,14 @@ wfm:WFM-0090 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     skos:scopeNote "A level over a period, not a flow: it does not add up across periods. Used where headcount swings through the year."@en .
 
 wfm:WFM-0075 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:direction wfm:LowerIsBetter ;
     skos:prefLabel "Attrition"@en ;
     skos:altLabel "Attrition rate"@en , "Annual attrition"@en ;
     skos:definition "The rate at which employees leave the organization."@en ;
     skos:scopeNote "Turnover is used for the same idea in some organizations and for a different one in others; it is not recorded as a label. Average headcount, unqualified, is ambiguous between the two ways of taking the average."@en .
 
 wfm:WFM-0076 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0075 ;
     skos:prefLabel "Attrition: separations over start-and-end average headcount"@en ;
     skos:definition "Employee separations in the period divided by the mean of the start and end headcount."@en ;
@@ -55,6 +57,7 @@ wfm:WFM-0076 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Annual_Attrition> .
 
 wfm:WFM-0091 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0075 ;
     skos:prefLabel "Attrition: separations over monthly average headcount"@en ;
     skos:definition "Employee separations in the period divided by the mean of the month-end headcounts across the period."@en ;
@@ -67,11 +70,13 @@ wfm:WFM-0091 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
 # ---- Adherence and conformance -------------------------------------------
 
 wfm:WFM-0077 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:direction wfm:HigherIsBetter ;
     skos:prefLabel "Schedule adherence"@en ;
     skos:altLabel "Adherence"@en , "Adherence to schedule"@en ;
     skos:definition "Whether agents were in the scheduled activity at the scheduled time."@en .
 
 wfm:WFM-0078 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0077 ;
     skos:prefLabel "Schedule adherence: share of the shift in the scheduled activity"@en ;
     skos:definition "The share of the time units in a shift in which the agent's actual activity matched the scheduled activity."@en ;
@@ -80,6 +85,7 @@ wfm:WFM-0078 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance> .
 
 wfm:WFM-0097 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0077 ;
     skos:prefLabel "Schedule adherence: in-adherence time over in- and out-of-adherence time"@en ;
     skos:definition "Time in adherence divided by time in adherence plus time out of adherence. Scheduled time is not the base, so time that is neither does not count."@en ;
@@ -87,11 +93,13 @@ wfm:WFM-0097 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html> .
 
 wfm:WFM-0079 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:direction wfm:HigherIsBetter ;
     skos:prefLabel "Schedule conformance"@en ;
     skos:altLabel "Conformance"@en ;
     skos:definition "Whether agents spent the scheduled amount of time in scheduled activities, regardless of when."@en .
 
 wfm:WFM-0080 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0079 ;
     skos:prefLabel "Schedule conformance: by activity, each capped at its schedule"@en ;
     skos:definition "For each scheduled activity, the lesser of scheduled and actual time; summed, and divided by total scheduled time."@en ;
@@ -99,6 +107,7 @@ wfm:WFM-0080 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance> .
 
 wfm:WFM-0081 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0079 ;
     skos:prefLabel "Schedule conformance: total time, capped at 100 percent"@en ;
     skos:definition "Total actual time divided by total scheduled time, capped at one. Extra time in one activity can make up for a shortfall in another."@en ;
@@ -106,6 +115,7 @@ wfm:WFM-0081 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance> .
 
 wfm:WFM-0098 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ; wfm:direction wfm:BestInRange ;
     wfm:variantOf wfm:WFM-0079 ;
     skos:prefLabel "Schedule conformance: total time, not capped"@en ;
     skos:definition "Total actual working time divided by total scheduled time. It exceeds 100 percent when more time is worked than was scheduled."@en ;
@@ -115,12 +125,14 @@ wfm:WFM-0098 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
 # ---- Forecast accuracy ----------------------------------------------------
 
 wfm:WFM-0082 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:direction wfm:LowerIsBetter ;
     skos:prefLabel "Forecast accuracy"@en ;
     skos:altLabel "Forecast error"@en ;
     skos:definition "How close a forecast was to what happened, stated as an error statistic."@en ;
     skos:scopeNote "In every variant y(t) is the actual, f(t) the forecast and e(t) = y(t) - f(t), over n periods. A figure quoted as forecast accuracy means nothing until the statistic, the horizon and the level of detail are named."@en .
 
 wfm:WFM-0083 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:UnitOfForecastQuantity ;
     wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Mean absolute error"@en ; skos:altLabel "MAE"@en ;
     skos:definition "The average size of the error, in the units of the thing forecast."@en ;
@@ -128,6 +140,7 @@ wfm:WFM-0083 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Forecast_Accuracy_Metrics> .
 
 wfm:WFM-0084 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:UnitOfForecastQuantity ;
     wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Root mean squared error"@en ; skos:altLabel "RMSE"@en ;
     skos:definition "The square root of the average squared error. Large errors weigh more than small ones."@en ;
@@ -135,6 +148,7 @@ wfm:WFM-0084 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Forecast_Accuracy_Metrics> .
 
 wfm:WFM-0085 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Mean absolute percentage error"@en ; skos:altLabel "MAPE"@en ;
     skos:definition "The average of each period's error as a percentage of that period's actual. Every period weighs the same, however small its volume."@en ;
@@ -143,6 +157,7 @@ wfm:WFM-0085 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Forecast_Accuracy_Metrics> .
 
 wfm:WFM-0086 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Symmetric mean absolute percentage error"@en ; skos:altLabel "sMAPE"@en ;
     skos:definition "The average of each period's error as a percentage of the mean of that period's actual and forecast. Bounded between 0 and 200."@en ;
@@ -150,6 +165,7 @@ wfm:WFM-0086 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Forecast_Accuracy_Metrics> .
 
 wfm:WFM-0087 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Mean absolute scaled error"@en ; skos:altLabel "MASE"@en ;
     skos:definition "Mean absolute error divided by the mean absolute error of a seasonal naive forecast on the training data. Below one beats the naive forecast."@en ;
@@ -157,6 +173,7 @@ wfm:WFM-0087 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Forecast_Accuracy_Metrics> .
 
 wfm:WFM-0088 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:UnitOfForecastQuantity ; wfm:direction wfm:BestNearZero ;
     wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Mean error"@en ; skos:altLabel "ME"@en , "Forecast bias"@en , "Bias"@en ;
     skos:definition "The average error with its sign kept. It shows whether the forecast runs high or low, not how large the errors are."@en ;
@@ -164,6 +181,7 @@ wfm:WFM-0088 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Forecast_Accuracy_Metrics> .
 
 wfm:WFM-0089 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Weighted absolute percentage error"@en ; skos:altLabel "WAPE"@en ;
     skos:definition "Total absolute error as a percentage of total actual volume. Periods weigh in proportion to their volume."@en ;
