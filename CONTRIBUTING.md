@@ -33,7 +33,7 @@ These are the rules the ontology is built by. They apply to people and to softwa
 - Two variants of one measure may not have the same arithmetic and rules (checked).
 - State what a result depends on: thresholds as parameters, the roll-up rule, and the counting rule where the source gives one.
 - Give every variant a unit. Where the variant is one sum of quantities over another, the unit must agree with them (checked).
-- Give every measure a direction. A variant states its own only where it differs. Directions are this project's proposals; say so when you add or change one.
+- Give every measure a direction. A variant states its own only where it differs. Link the published guidance the direction rests on (checked). Judge by what is best for the operation as a whole: a figure that can be over-achieved at a cost elsewhere is best within a range, not higher or lower.
 - A kind of thing needs a source and at least one relationship or count that links it to the rest (checked). A relationship says which kinds of thing it runs from and to.
 - Borrow before inventing: where a standard vocabulary already has the idea, link to it with a SKOS match instead of redefining it.
 - A variant whose numerator is time on one channel states that channel (checked). Variants of one measure on different channels are not rivals.

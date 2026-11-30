@@ -40,6 +40,8 @@ wfm:WFM-0090 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
 
 wfm:WFM-0075 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:direction wfm:LowerIsBetter ;
+    wfm:directionBasis <https://www.icmi.com/resources/2017/the-truth-about-attrition-in-the-contact-center> ;
+    skos:scopeNote "Most sources treat attrition as a cost to be reduced. A minority hold that it can be too low, where nobody moves on and there is no room to advance."@en ;
     skos:prefLabel "Attrition"@en ;
     skos:altLabel "Attrition rate"@en , "Annual attrition"@en ;
     skos:definition "The rate at which employees leave the organization."@en ;
@@ -70,7 +72,9 @@ wfm:WFM-0091 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
 # ---- Adherence and conformance -------------------------------------------
 
 wfm:WFM-0077 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:direction wfm:HigherIsBetter ;
+    wfm:direction wfm:BestInRange ;
+    wfm:directionBasis <https://www.verint.com/blog/what-is-schedule-adherence-and-why-is-it-important-in-the-call-center/> , <https://www.assembled.com/blog/schedule-adherence-finding-the-sweet-spot> , <https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm> ;
+    skos:scopeNote "Higher is better up to a ceiling a little below the whole shift. Holding agents to all of it means contacts are cut short or left to keep to the clock."@en ;
     skos:prefLabel "Schedule adherence"@en ;
     skos:altLabel "Adherence"@en , "Adherence to schedule"@en ;
     skos:definition "Whether agents were in the scheduled activity at the scheduled time."@en .
@@ -93,13 +97,15 @@ wfm:WFM-0097 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html> .
 
 wfm:WFM-0079 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:direction wfm:HigherIsBetter ;
+    wfm:direction wfm:BestInRange ;
+    wfm:directionBasis <https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm> , <https://www.assembled.com/blog/conformance-vs-adherence> ;
+    skos:scopeNote "Working less than the scheduled time and working more than it are both departures from the plan."@en ;
     skos:prefLabel "Schedule conformance"@en ;
     skos:altLabel "Conformance"@en ;
     skos:definition "Whether agents spent the scheduled amount of time in scheduled activities, regardless of when."@en .
 
 wfm:WFM-0080 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:direction wfm:HigherIsBetter ;
     wfm:variantOf wfm:WFM-0079 ;
     skos:prefLabel "Schedule conformance: by activity, each capped at its schedule"@en ;
     skos:definition "For each scheduled activity, the lesser of scheduled and actual time; summed, and divided by total scheduled time."@en ;
@@ -107,7 +113,7 @@ wfm:WFM-0080 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance> .
 
 wfm:WFM-0081 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:direction wfm:HigherIsBetter ;
     wfm:variantOf wfm:WFM-0079 ;
     skos:prefLabel "Schedule conformance: total time, capped at 100 percent"@en ;
     skos:definition "Total actual time divided by total scheduled time, capped at one. Extra time in one activity can make up for a shortfall in another."@en ;
@@ -115,7 +121,7 @@ wfm:WFM-0081 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance> .
 
 wfm:WFM-0098 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ; wfm:direction wfm:BestInRange ;
+    wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0079 ;
     skos:prefLabel "Schedule conformance: total time, not capped"@en ;
     skos:definition "Total actual working time divided by total scheduled time. It exceeds 100 percent when more time is worked than was scheduled."@en ;
@@ -126,6 +132,7 @@ wfm:WFM-0098 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
 
 wfm:WFM-0082 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:direction wfm:LowerIsBetter ;
+    wfm:directionBasis <https://otexts.com/fpp3/accuracy.html> ;
     skos:prefLabel "Forecast accuracy"@en ;
     skos:altLabel "Forecast error"@en ;
     skos:definition "How close a forecast was to what happened, stated as an error statistic."@en ;

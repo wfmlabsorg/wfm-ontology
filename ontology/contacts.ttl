@@ -69,7 +69,9 @@ wfm:WFM-0061 a wfm:Count ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
 # ---- Service level --------------------------------------------------------
 
 wfm:WFM-0064 a wfm:Measure ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
-    wfm:direction wfm:HigherIsBetter ;
+    wfm:direction wfm:BestInRange ;
+    wfm:directionBasis <https://www.copc.com/service-level-are-you-measuring-it-the-wrong-way/> , <https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf> ;
+    skos:scopeNote "Service above what is needed is paid for in idle agent time and does not buy more customer loyalty; service below it harms customers. The two sides are not equally bad: a shortfall is usually judged the worse, and contracts often penalise only the shortfall."@en ;
     skos:prefLabel "Service level"@en ;
     skos:altLabel "SL"@en , "Telephone service factor"@en , "TSF"@en ;
     skos:definition "The share of contacts answered within the service threshold."@en ;
@@ -123,6 +125,8 @@ wfm:WFM-0095 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
 
 wfm:WFM-0068 a wfm:Measure ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
     wfm:direction wfm:LowerIsBetter ;
+    wfm:directionBasis <https://www.icmi.com/resources/2018/putting-abandonment-in-perspective> , <https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf> ;
+    skos:scopeNote "A low figure is not proof of good service: callers' patience changes, so the rate can fall while waits grow. It is read with service level."@en ;
     skos:prefLabel "Abandonment rate"@en ;
     skos:altLabel "Abandon rate"@en , "Abandonment"@en , "ABA"@en ;
     skos:definition "The share of offered contacts that abandoned the queue."@en .

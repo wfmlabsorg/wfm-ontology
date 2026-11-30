@@ -124,7 +124,11 @@ for (const q of m.store.getQuads(null, WFM + "direction", null, null)) {
   if (!isVariant.has(t) && !measures.includes(t)) fail(t, "carries a direction, but only a measure or a measure variant may");
   if (q.object.termType === "NamedNode" && !directions.has(q.object.value)) fail(t, `direction ${short(q.object.value)} is not a direction`);
 }
-for (const me of measures) if (refs(me, WFM + "direction").length !== 1) fail(me, "needs exactly one direction");
+for (const me of measures) {
+  if (refs(me, WFM + "direction").length !== 1) fail(me, "needs exactly one direction");
+  if (!refs(me, WFM + "directionBasis").length) fail(me, "needs at least one published basis for its direction, as a link");
+}
+for (const q of m.store.getQuads(null, WFM + "directionBasis", null, null)) if (!refs(q.subject.value, WFM + "direction").length) fail(q.subject.value, "gives a basis for a direction it does not state");
 
 // Measure variants.
 const isMeasure = new Set(measures);

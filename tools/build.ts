@@ -76,7 +76,7 @@ for (const p of m.ofType("Parameter")) out.push(head(p), "", ...body(p), "");
 out.push("## Measures", "");
 const list = (inc: string[], exc: string[]) => inc.map(link).join(" + ") + (exc.length ? " less " + exc.map(link).join(", ") : "");
 for (const me of m.ofType("Measure")) {
-  out.push(head(me), "", ...body(me), `Direction: ${m.label(m.direction(me)!).toLowerCase()}.`, "");
+  out.push(head(me), "", ...body(me), `Direction: ${m.label(m.direction(me)!).toLowerCase()}. Basis: ${m.refs(me, WFM + "directionBasis").map((u, i) => `[${i + 1}](${u})`).join(", ")}.`, "");
   for (const v of m.ofType("MeasureVariant").filter(v => m.refs(v, WFM + "variantOf").includes(me))) {
     const s = sides(m, v);
     out.push(head(v, "####") + (m.isTrue(v, WFM + "recommended") ? " (recommended)" : ""), "", ...body(v));

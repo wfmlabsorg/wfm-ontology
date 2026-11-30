@@ -597,7 +597,7 @@ Note: Assumed to be no longer than the service threshold.
 How busy agents are while they are available for work.  
 Also called: Agent occupancy, Occupancy rate.  
 Note: In queueing theory occupancy is offered load divided by the number of agents. That form is not a ratio of time components and is not recorded as a variant.  
-Direction: best within a range.
+Direction: best within a range. Basis: [1](https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf), [2](https://www.callcentrehelper.com/forecasting-fundamentals-9-maximum-occupancy-231177.htm).
 
 #### <a id="wfm-0036"></a><a id="WFM-0036"></a>Occupancy: in-work time over productive time `WFM-0036` (recommended)
 
@@ -645,7 +645,7 @@ Published definitions: 0 exact, 1 close, 1 possible.
 The share of a base of agent time that went to a chosen kind of use.  
 Also called: Agent utilization, Utilisation.  
 Note: Published definitions disagree on whether waiting counts as utilized, on whether the base is paid, scheduled or logged-in time, and on where training and meetings sit.  
-Direction: best within a range.
+Direction: best within a range. Basis: [1](https://www.techtarget.com/news/How-to-calculate-call-center-utilization-rates/850451/).
 
 #### <a id="wfm-0039"></a><a id="WFM-0039"></a>Utilization: in-work time over paid time `WFM-0039`
 
@@ -719,7 +719,8 @@ Published definitions: 1 exact, 0 close, 0 possible.
 
 The share of a base of agent time in which agents are not available for work.  
 Also called: Schedule shrinkage, Shrink.  
-Direction: best within a range.
+Note: Direction is clear only for a part: less unplanned shrinkage is better, and planned shrinkage is best as planned. A figure that is too low can mean training and breaks are being skipped, or that the plan understates time away.  
+Direction: best within a range. Basis: [1](https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf), [2](https://www.gladly.ai/glossary/call-center-shrinkage/).
 
 #### <a id="wfm-0046"></a><a id="WFM-0046"></a>Shrinkage: on paid time `WFM-0046`
 
@@ -764,7 +765,7 @@ Published definitions: none recorded.
 
 The mean agent time spent per handled contact.  
 Also called: AHT, Average handling time.  
-Direction: no preferred direction.
+Direction: no preferred direction. Basis: [1](https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf), [2](https://www.callcentrehelper.com/should-you-remove-aht-as-an-agent-target-216915.htm), [3](https://www.icmi.com/resources/2022/average-handle-time-matters).
 
 #### <a id="wfm-0051"></a><a id="WFM-0051"></a>Average handle time: voice, talk plus hold plus after-contact work `WFM-0051` (recommended)
 
@@ -801,8 +802,9 @@ Published definitions: 0 exact, 1 close, 0 possible.
 
 The share of contacts answered within the service threshold.  
 Also called: SL, TSF, Telephone service factor.  
+Note: Service above what is needed is paid for in idle agent time and does not buy more customer loyalty; service below it harms customers. The two sides are not equally bad: a shortfall is usually judged the worse, and contracts often penalise only the shortfall.  
 Note: Grade of service is sometimes used for this and sometimes for the probability of blocking or delay; it is not recorded as a label. A service level agreement is a contract and is a different thing.  
-Direction: higher is better.
+Direction: best within a range. Basis: [1](https://www.copc.com/service-level-are-you-measuring-it-the-wrong-way/), [2](https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf).
 
 #### <a id="wfm-0065"></a><a id="WFM-0065"></a>Service level: abandons counted as misses `WFM-0065`
 
@@ -848,7 +850,8 @@ Published definitions: 1 exact, 3 close, 3 possible.
 
 The share of offered contacts that abandoned the queue.  
 Also called: ABA, Abandon rate, Abandonment.  
-Direction: lower is better.
+Note: A low figure is not proof of good service: callers' patience changes, so the rate can fall while waits grow. It is read with service level.  
+Direction: lower is better. Basis: [1](https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf), [2](https://www.icmi.com/resources/2018/putting-abandonment-in-perspective).
 
 #### <a id="wfm-0069"></a><a id="WFM-0069"></a>Abandonment rate: all abandons `WFM-0069`
 
@@ -884,8 +887,9 @@ Published definitions: 0 exact, 1 close, 0 possible.
 
 The rate at which employees leave the organization.  
 Also called: Annual attrition, Attrition rate.  
+Note: Most sources treat attrition as a cost to be reduced. A minority hold that it can be too low, where nobody moves on and there is no room to advance.  
 Note: Turnover is used for the same idea in some organizations and for a different one in others; it is not recorded as a label. Average headcount, unqualified, is ambiguous between the two ways of taking the average.  
-Direction: lower is better.
+Direction: lower is better. Basis: [1](https://www.icmi.com/resources/2017/the-truth-about-attrition-in-the-contact-center).
 
 #### <a id="wfm-0076"></a><a id="WFM-0076"></a>Attrition: separations over start-and-end average headcount `WFM-0076`
 
@@ -911,7 +915,8 @@ Published definitions: 0 exact, 0 close, 1 possible.
 
 Whether agents were in the scheduled activity at the scheduled time.  
 Also called: Adherence, Adherence to schedule.  
-Direction: higher is better.
+Note: Higher is better up to a ceiling a little below the whole shift. Holding agents to all of it means contacts are cut short or left to keep to the clock.  
+Direction: best within a range. Basis: [1](https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm), [2](https://www.verint.com/blog/what-is-schedule-adherence-and-why-is-it-important-in-the-call-center/), [3](https://www.assembled.com/blog/schedule-adherence-finding-the-sweet-spot).
 
 #### <a id="wfm-0078"></a><a id="WFM-0078"></a>Schedule adherence: share of the shift in the scheduled activity `WFM-0078`
 
@@ -932,13 +937,15 @@ Published definitions: 1 exact, 1 close, 0 possible.
 
 Whether agents spent the scheduled amount of time in scheduled activities, regardless of when.  
 Also called: Conformance.  
-Direction: higher is better.
+Note: Working less than the scheduled time and working more than it are both departures from the plan.  
+Direction: best within a range. Basis: [1](https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm), [2](https://www.assembled.com/blog/conformance-vs-adherence).
 
 #### <a id="wfm-0080"></a><a id="WFM-0080"></a>Schedule conformance: by activity, each capped at its schedule `WFM-0080`
 
 For each scheduled activity, the lesser of scheduled and actual time; summed, and divided by total scheduled time.  
 Formula: sum over activities a of min(S(a), R(a)), divided by sum over a of S(a); S is scheduled time and R is actual time in the activity.  
 Unit: proportion.  
+Direction: higher is better.  
 Published definitions: none recorded.
 
 #### <a id="wfm-0081"></a><a id="WFM-0081"></a>Schedule conformance: total time, capped at 100 percent `WFM-0081`
@@ -946,6 +953,7 @@ Published definitions: none recorded.
 Total actual time divided by total scheduled time, capped at one. Extra time in one activity can make up for a shortfall in another.  
 Formula: min(1, sum over a of R(a) divided by sum over a of S(a)); S is scheduled time and R is actual time in the activity.  
 Unit: proportion.  
+Direction: higher is better.  
 Published definitions: 0 exact, 0 close, 1 possible.
 
 #### <a id="wfm-0098"></a><a id="WFM-0098"></a>Schedule conformance: total time, not capped `WFM-0098`
@@ -953,7 +961,6 @@ Published definitions: 0 exact, 0 close, 1 possible.
 Total actual working time divided by total scheduled time. It exceeds 100 percent when more time is worked than was scheduled.  
 Formula: sum over a of R(a) divided by sum over a of S(a); S is scheduled time and R is actual time in the activity.  
 Unit: proportion.  
-Direction: best within a range.  
 Published definitions: 1 exact, 4 close, 1 possible.
 
 ### <a id="wfm-0082"></a><a id="WFM-0082"></a>Forecast accuracy `WFM-0082`
@@ -961,7 +968,7 @@ Published definitions: 1 exact, 4 close, 1 possible.
 How close a forecast was to what happened, stated as an error statistic.  
 Also called: Forecast error.  
 Note: In every variant y(t) is the actual, f(t) the forecast and e(t) = y(t) - f(t), over n periods. A figure quoted as forecast accuracy means nothing until the statistic, the horizon and the level of detail are named.  
-Direction: lower is better.
+Direction: lower is better. Basis: [1](https://otexts.com/fpp3/accuracy.html).
 
 #### <a id="wfm-0083"></a><a id="WFM-0083"></a>Mean absolute error `WFM-0083`
 

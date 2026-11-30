@@ -23,6 +23,7 @@ wfm:WFM-0034 a wfm:Count ; skos:inScheme wfm:measures ; wfm:status "draft" ;
 
 wfm:WFM-0035 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
     wfm:direction wfm:BestInRange ;
+    wfm:directionBasis <https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf> , <https://www.callcentrehelper.com/forecasting-fundamentals-9-maximum-occupancy-231177.htm> ;
     skos:prefLabel "Occupancy"@en ;
     skos:altLabel "Occupancy rate"@en , "Agent occupancy"@en ;
     skos:definition "How busy agents are while they are available for work."@en ;
@@ -76,6 +77,7 @@ wfm:WFM-0093 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
 
 wfm:WFM-0038 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
     wfm:direction wfm:BestInRange ;
+    wfm:directionBasis <https://www.techtarget.com/news/How-to-calculate-call-center-utilization-rates/850451/> ;
     skos:prefLabel "Utilization"@en ;
     skos:altLabel "Utilisation"@en , "Agent utilization"@en ;
     skos:definition "The share of a base of agent time that went to a chosen kind of use."@en ;
@@ -162,6 +164,8 @@ wfm:WFM-0094 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
 
 wfm:WFM-0045 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
     wfm:direction wfm:BestInRange ;
+    wfm:directionBasis <https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf> , <https://www.gladly.ai/glossary/call-center-shrinkage/> ;
+    skos:scopeNote "Direction is clear only for a part: less unplanned shrinkage is better, and planned shrinkage is best as planned. A figure that is too low can mean training and breaks are being skipped, or that the plan understates time away."@en ;
     skos:prefLabel "Shrinkage"@en ;
     skos:altLabel "Shrink"@en , "Schedule shrinkage"@en ;
     skos:definition "The share of a base of agent time in which agents are not available for work."@en .
@@ -214,6 +218,7 @@ wfm:WFM-0049 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
 
 wfm:WFM-0050 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
     wfm:direction wfm:NoPreferredDirection ;
+    wfm:directionBasis <https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf> , <https://www.callcentrehelper.com/should-you-remove-aht-as-an-agent-target-216915.htm> , <https://www.icmi.com/resources/2022/average-handle-time-matters> ;
     skos:prefLabel "Average handle time"@en ;
     skos:altLabel "AHT"@en , "Average handling time"@en ;
     skos:definition "The mean agent time spent per handled contact."@en .
