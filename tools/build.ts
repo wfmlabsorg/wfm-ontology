@@ -76,7 +76,7 @@ for (const p of m.ofType("Parameter")) out.push(head(p), "", ...body(p), "");
 out.push("## Measures", "");
 const list = (inc: string[], exc: string[]) => inc.map(link).join(" + ") + (exc.length ? " less " + exc.map(link).join(", ") : "");
 for (const me of m.ofType("Measure")) {
-  out.push(head(me), "", ...body(me), `Direction: ${m.label(m.direction(me)!).toLowerCase()}.`, "");
+  out.push(head(me), "", ...body(me), `Direction: ${m.label(m.direction(me)!).toLowerCase()}. Basis: ${m.refs(me, WFM + "directionBasis").map((u, i) => `[${i + 1}](${u})`).join(", ")}.`, "");
   for (const v of m.ofType("MeasureVariant").filter(v => m.refs(v, WFM + "variantOf").includes(me))) {
     const s = sides(m, v);
     out.push(head(v, "####") + (m.isTrue(v, WFM + "recommended") ? " (recommended)" : ""), "", ...body(v));
@@ -85,7 +85,8 @@ for (const me of m.ofType("Measure")) {
     const ch = m.refs(v, WFM + "channel"), own = m.refs(v, WFM + "direction");
     if (ch.length) out.push(`Channel: ${link(ch[0])}.`);
     out.push(`Unit: ${m.label(m.refs(v, WFM + "unit")[0]).toLowerCase()}.`);
-    if (own.length) out.push(`Direction: ${m.label(own[0]).toLowerCase()}.`);
+    const ownBasis = m.store.getObjects(v, WFM + "directionBasis", null).filter(o => o.termType === "NamedNode").map((o, i) => `[${i + 1}](${o.value})`);
+    if (own.length) out.push(`Direction: ${m.label(own[0]).toLowerCase()}.${ownBasis.length ? ` Basis: ${ownBasis.join(", ")}.` : ""}`);
     const roll = m.refs(v, WFM + "rollUp"), cr = m.refs(v, WFM + "countingRule");
     if (roll.length) out.push(`Roll-up: ${m.label(roll[0])}.`);
     if (cr.length) out.push(`Counting rule: ${m.label(cr[0])}.`);

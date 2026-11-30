@@ -224,7 +224,7 @@ wfm:unit a rdf:Property ;
     rdfs:comment "Stated on every variant. Where the variant is a sum of quantities over another, the unit must agree with them: time over time and count over count are proportions, time over a count is time per contact."@en .
 
 wfm:Direction a rdfs:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Direction"@en ;
-    rdfs:comment "Which way a figure should move to be judged better. The directions recorded are proposed by this project and are open to review."@en .
+    rdfs:comment "Which way a figure should move to be judged better. A direction says how the figure is judged, not what the target is. Where one rests on published guidance the guidance is linked as its basis."@en .
 
 wfm:HigherIsBetter a wfm:Direction ;
     skos:prefLabel "Higher is better"@en ;
@@ -245,6 +245,10 @@ wfm:BestNearZero a wfm:Direction ;
 wfm:NoPreferredDirection a wfm:Direction ;
     skos:prefLabel "No preferred direction"@en ;
     skos:definition "Neither higher nor lower is better in itself. The figure is read together with other measures."@en .
+
+wfm:directionBasis a rdf:Property ;
+    rdfs:label "direction basis"@en ;
+    rdfs:comment "A published source that supports the direction stated. It is linked, not reproduced."@en .
 
 wfm:direction a rdf:Property ;
     rdfs:range wfm:Direction ; rdfs:label "direction"@en ;
