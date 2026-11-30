@@ -649,3 +649,10 @@ wfm:DEF-0093 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0035 ;
     dct:source <https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf> ; wfm:accessed "2026-11-30"^^xsd:date ;
     wfm:matchesClosely wfm:WFM-0036 ;
     skos:note "The same ratio written from the planning side: workload stands for in-work time and staffed agent time for productive time. They differ where a contact's handling runs across an interval boundary."@en .
+
+wfm:DEF-0094 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
+    wfm:publisher "ICMI" ; wfm:sourceTerm "Service level" ;
+    wfm:reading "All answered calls plus calls abandoned within the threshold, over answered plus abandoned calls; named as the preferred method, with a worked example that uses the count of all answered calls"@en ;
+    dct:source <https://www.icmi.com/files/StudentResourcePage/CCMetrics/Service_Level_Calculations_Handout.pdf> ; wfm:accessed "2026-11-30"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "As printed, a call answered after the threshold counts as met, which does not fit the source's own definition of service level as the share answered within the threshold. WFM-0067 reads the numerator as calls answered within the threshold."@en .

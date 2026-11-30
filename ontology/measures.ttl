@@ -83,7 +83,7 @@ wfm:WFM-0038 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
     skos:prefLabel "Utilization"@en ;
     skos:altLabel "Utilisation"@en , "Agent utilization"@en ;
     skos:definition "The share of a base of agent time that went to a chosen kind of use."@en ;
-    skos:scopeNote "Published definitions disagree on whether waiting counts as utilized, on whether the base is paid, scheduled or logged-in time, and on where training and meetings sit. No variant is recommended: sources agree only that the base is paid time."@en .
+    skos:scopeNote "Published definitions disagree on whether waiting counts as utilized, on whether the base is paid, scheduled or logged-in time, and on where training and meetings sit. No variant is recommended, for that reason."@en .
 
 wfm:WFM-0039 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ;
@@ -241,7 +241,7 @@ wfm:WFM-0050 a wfm:Measure ; skos:inScheme wfm:measures ; wfm:status "draft" ;
 wfm:WFM-0051 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
     wfm:unit wfm:TimePerContact ; wfm:channel wfm:WFM-0099 ;
     wfm:variantOf wfm:WFM-0050 ; wfm:recommended true ;
-    wfm:recommendedReason "Talk, hold and after-contact work per handled contact is the form sources agree on. No dissent was found."@en ;
+    wfm:recommendedReason "Talk, hold and after-contact work per handled contact is the core every source read shares. Some sources add further parts, such as dialling, conference time or work done before the contact; those are recorded as published definitions."@en ;
     wfm:recommendedBasis <https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf> , <https://www.callcentrehelper.com/agent-occupancy-89603.htm> ;
     skos:prefLabel "Average handle time: voice, talk plus hold plus after-contact work"@en ;
     skos:definition "Talk time, hold time and after-contact work on voice contacts, divided by handled voice contacts."@en ;

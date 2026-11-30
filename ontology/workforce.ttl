@@ -74,9 +74,9 @@ wfm:WFM-0137 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:variantOf wfm:WFM-0075 ;
     skos:prefLabel "Attrition: annualized"@en ;
     skos:altLabel "Annualized attrition"@en , "Annualized turnover"@en ;
-    skos:definition "Employee separations in the period divided by average headcount over the period, scaled to a year: multiplied by 12 and divided by the number of months in the period."@en ;
-    wfm:formula "(separations in the period, divided by average headcount over the period), times 12, divided by months in the period" ;
-    skos:scopeNote "The source does not say how the average headcount is taken. A short period scaled to a year assumes the rest of the year looks the same."@en ;
+    skos:definition "Agents who left the job in the period divided by average headcount over the period, scaled to a year: multiplied by 12 and divided by the number of months in the period."@en ;
+    wfm:formula "(agents leaving the job in the period, divided by average headcount over the period), times 12, divided by months in the period" ;
+    skos:scopeNote "The source counts every exit from the job, including moves to other work inside the organization, so it can exceed a count of people leaving the organization. It does not say how the average headcount is taken. A short period scaled to a year assumes the rest of the year looks the same."@en ;
     dct:source <https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf> .
 
 # ---- Adherence and conformance -------------------------------------------

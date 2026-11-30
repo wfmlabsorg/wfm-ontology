@@ -645,7 +645,7 @@ Published definitions: 0 exact, 1 close, 1 possible.
 
 The share of a base of agent time that went to a chosen kind of use.  
 Also called: Agent utilization, Utilisation.  
-Note: Published definitions disagree on whether waiting counts as utilized, on whether the base is paid, scheduled or logged-in time, and on where training and meetings sit. No variant is recommended: sources agree only that the base is paid time.  
+Note: Published definitions disagree on whether waiting counts as utilized, on whether the base is paid, scheduled or logged-in time, and on where training and meetings sit. No variant is recommended, for that reason.  
 Direction: best within a range. Basis: [1](https://www.techtarget.com/news/How-to-calculate-call-center-utilization-rates/850451/).
 
 #### <a id="wfm-0039"></a><a id="WFM-0039"></a>Utilization: in-work time over paid time `WFM-0039`
@@ -783,7 +783,7 @@ Direction: no preferred direction. Basis: [1](https://www.gerkoole.com/CCO/downl
 
 Talk time, hold time and after-contact work on voice contacts, divided by handled voice contacts.  
 Note: How transferred contacts count, and which interval a contact's time is credited to, are not yet stated.  
-Recommended because: Talk, hold and after-contact work per handled contact is the form sources agree on. No dissent was found. Basis: [1](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf), [2](https://www.callcentrehelper.com/agent-occupancy-89603.htm).  
+Recommended because: Talk, hold and after-contact work per handled contact is the core every source read shares. Some sources add further parts, such as dialling, conference time or work done before the contact; those are recorded as published definitions. Basis: [1](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf), [2](https://www.callcentrehelper.com/agent-occupancy-89603.htm).  
 Numerator: [Voice in-work time](#wfm-0028).  
 Denominator: [Handled contacts](#wfm-0034).  
 Channel: [Voice](#wfm-0099).  
@@ -842,7 +842,7 @@ Published definitions: 1 exact, 0 close, 2 possible.
 #### <a id="wfm-0067"></a><a id="WFM-0067"></a>Service level: abandons within the threshold counted as met `WFM-0067` (recommended)
 
 Contacts answered within the service threshold plus contacts that abandoned within it, divided by offered contacts.  
-Recommended because: ICMI names this its preferred calculation: it reflects every caller's experience without counting against the centre those who left before the threshold. The dissent is substantial: Call Centre Helper prefers counting every abandon as a miss and regards crediting early abandons as flattering the result. Basis: [1](https://www.icmi.com/files/StudentResourcePage/CCMetrics/Service_Level_Calculations_Handout.pdf), [2](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf).  
+Recommended because: ICMI prefers the method that credits contacts abandoned within the threshold and divides by every offered contact, because it shows the whole picture. This variant is a reading of that method, not a copy: ICMI prints the numerator as all answered contacts, which would count late answers as met, and it is read here as contacts answered within the threshold, in line with ICMI's own definition of service level. The printed form is recorded as DEF-0094. The dissent is substantial: Call Centre Helper prefers counting every abandon as a miss and regards crediting early abandons as flattering the result. Basis: [1](https://www.icmi.com/files/StudentResourcePage/CCMetrics/Service_Level_Calculations_Handout.pdf), [2](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf).  
 Numerator: [Contacts answered within the service threshold](#wfm-0056) + [Short abandons](#wfm-0059) + [Contacts abandoned within the service threshold](#wfm-0060).  
 Denominator: [Offered contacts](#wfm-0054).  
 Unit: proportion.  
@@ -909,6 +909,16 @@ Roll-up: Ratio of sums.
 Depends on: [Short-abandon threshold](#wfm-0063).  
 Published definitions: 0 exact, 1 close, 0 possible.
 
+#### <a id="wfm-0139"></a><a id="WFM-0139"></a>Abandonment rate: abandons within the service threshold left out of both parts `WFM-0139`
+
+Contacts abandoned after the service threshold, divided by those contacts plus answered contacts. The cut-off is the service threshold, not a separate short-abandon threshold.  
+Numerator: [Contacts abandoned after the service threshold](#wfm-0061).  
+Denominator: [Offered contacts](#wfm-0054) less [Short abandons](#wfm-0059), [Contacts abandoned within the service threshold](#wfm-0060).  
+Unit: proportion.  
+Roll-up: Ratio of sums.  
+Depends on: [Service threshold](#wfm-0062).  
+Published definitions: none recorded.
+
 ### <a id="wfm-0075"></a><a id="WFM-0075"></a>Attrition `WFM-0075`
 
 The rate at which employees leave the organization.  
@@ -939,10 +949,10 @@ Published definitions: 0 exact, 0 close, 1 possible.
 
 #### <a id="wfm-0137"></a><a id="WFM-0137"></a>Attrition: annualized `WFM-0137`
 
-Employee separations in the period divided by average headcount over the period, scaled to a year: multiplied by 12 and divided by the number of months in the period.  
+Agents who left the job in the period divided by average headcount over the period, scaled to a year: multiplied by 12 and divided by the number of months in the period.  
 Also called: Annualized attrition, Annualized turnover.  
-Note: The source does not say how the average headcount is taken. A short period scaled to a year assumes the rest of the year looks the same.  
-Formula: (separations in the period, divided by average headcount over the period), times 12, divided by months in the period.  
+Note: The source counts every exit from the job, including moves to other work inside the organization, so it can exceed a count of people leaving the organization. It does not say how the average headcount is taken. A short period scaled to a year assumes the rest of the year looks the same.  
+Formula: (agents leaving the job in the period, divided by average headcount over the period), times 12, divided by months in the period.  
 Unit: proportion.  
 Published definitions: none recorded.
 

@@ -141,8 +141,9 @@ for (const v of variants) {
   variantCount.set(of[0], (variantCount.get(of[0]) ?? 0) + 1);
   if (m.isTrue(v, WFM + "recommended")) recommended.set(of[0], [...(recommended.get(of[0]) ?? []), v]);
   // A recommendation is a position, so it shows its working: one reason, and linked guidance.
-  const rec = m.isTrue(v, WFM + "recommended"), why = values(v, WFM + "recommendedReason"), basis = m.store.getObjects(v, WFM + "recommendedBasis", null);
+  const rec = m.isTrue(v, WFM + "recommended"), whyAll = m.store.getObjects(v, WFM + "recommendedReason", null), why = whyAll.map(o => o.value), basis = m.store.getObjects(v, WFM + "recommendedBasis", null);
   if (rec && (why.length !== 1 || !why[0].trim())) fail(v, "is recommended, so it needs exactly one reason");
+  if (whyAll.some(o => o.termType !== "Literal")) fail(v, "reason for the recommendation must be text, not a link");
   if (rec && !basis.some(o => o.termType === "NamedNode")) fail(v, "is recommended, so it needs at least one published basis, as a link");
   if (!rec && (why.length || basis.length)) fail(v, "gives a reason or basis for a recommendation it does not carry");
   for (const o of basis) if (o.termType !== "NamedNode") fail(v, `recommendation basis must be a link, not the text "${o.value}"`);
