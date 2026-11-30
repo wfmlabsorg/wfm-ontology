@@ -80,7 +80,12 @@ export function load(dir = "ontology") {
   // The direction of a term, or failing that the direction of the measure it is a variant of.
   const direction = (t: string): string | undefined => refs(t, WFM + "direction")[0] ?? refs(t, WFM + "variantOf").flatMap(me => refs(me, WFM + "direction"))[0];
 
-  return { channelOf, direction, store, problems, fail, values, refs, isTrue, isDate, ofType, label, components, counts, quantities, isComponent, isCount, kind, parent, children, ancestors, within, root, leaves, quantity };
+  // What a count is a number of: stated on the count or on the count it is part of.
+  const countsWhat = (c: string): string | undefined => {
+    for (const n of [c, ...ancestors(c).path]) { const t = refs(n, WFM + "counts"); if (t.length) return t[0]; }
+  };
+
+  return { countsWhat, channelOf, direction, store, problems, fail, values, refs, isTrue, isDate, ofType, label, components, counts, quantities, isComponent, isCount, kind, parent, children, ancestors, within, root, leaves, quantity };
 }
 export type Model = ReturnType<typeof load>;
 

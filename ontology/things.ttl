@@ -1,0 +1,212 @@
+@prefix wfm:  <https://wfmlabs.org/ontology/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+# The things workforce management keeps records about, and how they relate.
+# The time components, counts and measures say what is measured; these say what it is measured on.
+# Sources: pages of the WFM Labs wiki, given as dct:source. All terms are draft.
+
+wfm:things a skos:ConceptScheme ;
+    skos:prefLabel "Things and relationships"@en ;
+    skos:definition "The kinds of thing workforce management keeps records about, and the relationships between them."@en .
+
+# ---- People and places ----------------------------------------------------
+
+wfm:WFM-0104 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Agent"@en ;
+    skos:altLabel "Representative"@en , "Advisor"@en , "Customer service representative"@en , "CSR"@en ;
+    skos:definition "A person employed to handle contacts."@en ;
+    skos:scopeNote "Software that handles contacts without a person is not an agent in this sense and is not yet recorded."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
+
+wfm:WFM-0105 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Team"@en ;
+    skos:definition "A group of agents who report to one supervisor."@en ;
+    skos:broadMatch org:OrganizationalUnit ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Team_Size%2C_Span_of_Control%2C_and_Dunbar%27s_Number> .
+
+wfm:WFM-0106 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Site"@en ;
+    skos:altLabel "Location"@en ;
+    skos:definition "A place, physical or virtual, that agents are attached to for planning and reporting."@en ;
+    skos:closeMatch org:Site ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Multi_Site_and_Network_Capacity_Planning> .
+
+# ---- Work and where it waits ----------------------------------------------
+
+wfm:WFM-0107 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Skill"@en ;
+    skos:definition "An ability to handle one kind of work, recorded against an agent so that routing and scheduling can match agents to work."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Skill-Based_Routing> , <https://wiki.wfmlabs.org/wiki/Multi-Skill_Scheduling> .
+
+wfm:WFM-0108 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Queue"@en ;
+    skos:definition "A line of contacts of one kind waiting for an agent. It is the level at which demand is forecast and service is measured."@en ;
+    skos:scopeNote "Systems differ on whether a queue, a skill and a work type are one thing or three. Here a queue holds waiting contacts and a skill belongs to an agent."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> , <https://wiki.wfmlabs.org/wiki/Queueing_Theory_Fundamentals> .
+
+wfm:WFM-0109 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Contact"@en ;
+    skos:altLabel "Interaction"@en ;
+    skos:definition "One piece of customer work on one channel: a call, a chat session, an email or a case."@en ;
+    skos:scopeNote "Whether a transferred call is one contact or two, and whether a reopened case is a new contact, are counting rules not yet recorded."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Contact_Center> , <https://wiki.wfmlabs.org/wiki/Multi-Channel_and_Blended_Operations> .
+
+# ---- Time and plans -------------------------------------------------------
+
+wfm:WFM-0110 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Interval"@en ;
+    skos:altLabel "Planning interval"@en , "Reporting interval"@en ;
+    skos:definition "One of the equal periods a day is divided into for forecasting, staffing and reporting, usually 15 or 30 minutes long."@en ;
+    skos:broadMatch time:ProperInterval ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> , <https://wiki.wfmlabs.org/wiki/Schedule_Horizon_and_Planning_Interval_Selection> .
+
+wfm:WFM-0111 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Scheduled activity"@en ;
+    skos:altLabel "Activity code"@en , "Schedule activity"@en ;
+    skos:definition "A kind of work or time away that a schedule can assign, such as taking contacts, a break or training. It is what the plan says an agent should be doing."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Agent_State_Taxonomy_and_Activity_Codes> , <https://wiki.wfmlabs.org/wiki/Activity-Code_Consistency> .
+
+wfm:WFM-0112 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Agent state"@en ;
+    skos:altLabel "Agent status"@en , "Real-time state"@en ;
+    skos:definition "A condition the contact platform records an agent as being in at a moment, such as available, on a contact or not ready. It is what the agent is recorded as actually doing."@en ;
+    skos:scopeNote "For asynchronous work the tool that holds the item records the state of the item, not of the agent. That third system is not yet recorded."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Agent_State_Taxonomy_and_Activity_Codes> .
+
+wfm:WFM-0113 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Shift"@en ;
+    skos:definition "One agent's scheduled working period on one day, with a start, a length and the placement of breaks and other activities."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Shift_Design> .
+
+wfm:WFM-0114 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Shift segment"@en ;
+    skos:altLabel "Activity block"@en ;
+    skos:definition "A continuous stretch of a shift assigned to one scheduled activity."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Shift_Design> , <https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance> .
+
+wfm:WFM-0115 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Schedule"@en ;
+    skos:altLabel "Roster"@en ;
+    skos:definition "The shifts assigned to a group of agents over a period."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Schedule_Generation> , <https://wiki.wfmlabs.org/wiki/Rostering> .
+
+wfm:WFM-0116 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Forecast"@en ;
+    skos:altLabel "Demand forecast"@en , "Workload forecast"@en ;
+    skos:definition "A prediction of the contacts a queue will receive and the time each will take, for each interval of a future period."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Forecasting_Methods> .
+
+wfm:WFM-0117 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Staffing requirement"@en ;
+    skos:altLabel "Required staff"@en , "Agent requirement"@en ;
+    skos:definition "The number of agents needed on a queue in an interval to meet its service target, worked out from the forecast."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Interval_Level_Staffing_Requirements> .
+
+# ---- Relationships --------------------------------------------------------
+
+wfm:WFM-0118 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "is a member of"@en ;
+    skos:definition "The agent belongs to the team."@en ;
+    schema:domainIncludes wfm:WFM-0104 ; schema:rangeIncludes wfm:WFM-0105 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Team_Size%2C_Span_of_Control%2C_and_Dunbar%27s_Number> .
+
+wfm:WFM-0119 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "is based at"@en ;
+    skos:definition "The agent or team is attached to the site."@en ;
+    schema:domainIncludes wfm:WFM-0104 , wfm:WFM-0105 ; schema:rangeIncludes wfm:WFM-0106 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Multi_Site_and_Network_Capacity_Planning> .
+
+wfm:WFM-0120 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "has skill"@en ;
+    skos:definition "The agent is recorded as able to handle the kind of work the skill names."@en ;
+    schema:domainIncludes wfm:WFM-0104 ; schema:rangeIncludes wfm:WFM-0107 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Skill-Based_Routing> .
+
+wfm:WFM-0121 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "requires skill"@en ;
+    skos:definition "Contacts in the queue may be given only to agents who have the skill."@en ;
+    schema:domainIncludes wfm:WFM-0108 ; schema:rangeIncludes wfm:WFM-0107 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Skill-Based_Routing> .
+
+wfm:WFM-0122 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "is on channel"@en ;
+    skos:definition "The contact arrives and is worked on the channel, or the queue holds contacts of the channel."@en ;
+    schema:domainIncludes wfm:WFM-0109 , wfm:WFM-0108 ; schema:rangeIncludes wfm:Channel ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Multi-Channel_and_Blended_Operations> .
+
+wfm:WFM-0123 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "waits in"@en ;
+    skos:definition "The contact is placed in the queue until an agent takes it or the customer gives up."@en ;
+    schema:domainIncludes wfm:WFM-0109 ; schema:rangeIncludes wfm:WFM-0108 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Queueing_Theory_Fundamentals> .
+
+wfm:WFM-0124 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "is handled by"@en ;
+    skos:definition "The agent works the contact. A contact can be handled by more than one agent, one after another."@en ;
+    schema:domainIncludes wfm:WFM-0109 ; schema:rangeIncludes wfm:WFM-0104 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Skill-Based_Routing> .
+
+wfm:WFM-0125 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "is assigned to"@en ;
+    skos:definition "The shift is to be worked by the agent."@en ;
+    schema:domainIncludes wfm:WFM-0113 ; schema:rangeIncludes wfm:WFM-0104 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Rostering> .
+
+wfm:WFM-0126 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "belongs to schedule"@en ;
+    skos:definition "The shift is one of the shifts the schedule is made of."@en ;
+    schema:domainIncludes wfm:WFM-0113 ; schema:rangeIncludes wfm:WFM-0115 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Schedule_Generation> .
+
+wfm:WFM-0127 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "is a segment of"@en ;
+    skos:definition "The shift segment is one stretch of the shift. The segments of a shift do not overlap and together fill it."@en ;
+    schema:domainIncludes wfm:WFM-0114 ; schema:rangeIncludes wfm:WFM-0113 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Shift_Design> .
+
+wfm:WFM-0128 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "is scheduled as"@en ;
+    skos:definition "The shift segment is assigned to the scheduled activity."@en ;
+    schema:domainIncludes wfm:WFM-0114 ; schema:rangeIncludes wfm:WFM-0111 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Agent_State_Taxonomy_and_Activity_Codes> .
+
+wfm:WFM-0129 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "is planned as"@en ;
+    skos:definition "Time scheduled for the activity is planned as the time component. Each scheduled activity is planned as exactly one leaf time component."@en ;
+    schema:domainIncludes wfm:WFM-0111 ; schema:rangeIncludes wfm:TimeComponent ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Agent_State_Taxonomy_and_Activity_Codes> , <https://wiki.wfmlabs.org/wiki/Activity-Code_Consistency> .
+
+wfm:WFM-0130 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "is counted as"@en ;
+    skos:definition "Time an agent spends in the state is counted in the time component. Each agent state is counted as exactly one leaf time component."@en ;
+    skos:scopeNote "This is the mapping an operation makes from its own state and reason codes to the time components. Until it is made, figures from two platforms cannot be compared."@en ;
+    schema:domainIncludes wfm:WFM-0112 ; schema:rangeIncludes wfm:TimeComponent ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Agent_State_Taxonomy_and_Activity_Codes> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
+
+wfm:WFM-0131 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "can be in state"@en ;
+    skos:definition "The agent is recorded in the agent state for a stretch of time. An agent is in one state at a time."@en ;
+    schema:domainIncludes wfm:WFM-0104 ; schema:rangeIncludes wfm:WFM-0112 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Agent_State_Taxonomy_and_Activity_Codes> .
+
+wfm:WFM-0132 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "is made for queue"@en ;
+    skos:definition "The forecast or staffing requirement is for the queue."@en ;
+    schema:domainIncludes wfm:WFM-0116 , wfm:WFM-0117 ; schema:rangeIncludes wfm:WFM-0108 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Interval_Level_Staffing_Requirements> , <https://wiki.wfmlabs.org/wiki/Forecasting_Methods> .
+
+wfm:WFM-0133 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "covers interval"@en ;
+    skos:definition "The forecast or staffing requirement holds a value for the interval."@en ;
+    schema:domainIncludes wfm:WFM-0116 , wfm:WFM-0117 ; schema:rangeIncludes wfm:WFM-0110 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Interval_Level_Staffing_Requirements> .
+
+wfm:WFM-0134 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "is worked out from"@en ;
+    skos:definition "The staffing requirement is computed from the forecast."@en ;
+    schema:domainIncludes wfm:WFM-0117 ; schema:rangeIncludes wfm:WFM-0116 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Interval_Level_Staffing_Requirements> .

@@ -40,6 +40,7 @@ const tree = (title: string, kind: "time" | "count") => {
   for (const q of m.quantities.filter(q => m.kind(q) === kind)) {
     out.push(head(q), "", ...body(q));
     const p = m.parent.get(q); if (p) out.push(`Part of: ${link(p)}.`);
+    const cw = kind === "count" ? m.countsWhat(q) : undefined; if (cw) out.push(`Counts: ${link(cw)}.`);
     const qc = m.refs(q, WFM + "channel"); if (qc.length) out.push(`Channel: ${link(qc[0])}.`);
     const dep = m.refs(q, WFM + "dependsOn"); if (dep.length) out.push(`Depends on: ${dep.map(link).join(", ")}.`);
     out.push("");
@@ -47,6 +48,20 @@ const tree = (title: string, kind: "time" | "count") => {
 };
 tree("Time components", "time");
 tree("Counts", "count");
+
+const SCHEMA = "https://schema.org/";
+const rels = m.ofType("Relationship"), ends = (r: string, p: string) => m.refs(r, SCHEMA + p);
+const cls = (t: string) => (t.startsWith(WFM + "WFM-") ? link(t) : t === WFM + "Channel" ? "a channel" : "a time component");
+out.push("## Things", "");
+for (const t of m.ofType("EntityType")) {
+  out.push(head(t), "", ...body(t));
+  for (const r of rels.filter(r => ends(r, "domainIncludes").includes(t))) out.push(`${m.label(t)} ${m.label(r)}: ${ends(r, "rangeIncludes").map(cls).join(" or ")} \`${id(r)}\`.`);
+  const into = rels.filter(r => ends(r, "rangeIncludes").includes(t));
+  if (into.length) out.push(`Linked from: ${into.map(r => `${ends(r, "domainIncludes").map(link).join(" or ")} (${link(r)})`).join("; ")}.`);
+  out.push("");
+}
+out.push("## Relationships", "");
+for (const r of rels) out.push(head(r), "", ...body(r), `From: ${ends(r, "domainIncludes").map(cls).join(" or ")}.`, `To: ${ends(r, "rangeIncludes").map(cls).join(" or ")}.`, "");
 
 out.push("## Channels", "");
 for (const c of m.ofType("Channel")) {
@@ -88,7 +103,7 @@ if (process.argv.includes("--check")) {
 } else {
   writeFileSync("docs/terms.md", md);
   mkdirSync("dist", { recursive: true });
-  const prefixes = { wfm: WFM, skos: SKOS, rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#", rdfs: "http://www.w3.org/2000/01/rdf-schema#", dct: "http://purl.org/dc/terms/", xsd: "http://www.w3.org/2001/XMLSchema#" };
+  const prefixes = { wfm: WFM, skos: SKOS, rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#", rdfs: "http://www.w3.org/2000/01/rdf-schema#", dct: "http://purl.org/dc/terms/", xsd: "http://www.w3.org/2001/XMLSchema#", schema: "https://schema.org/", org: "http://www.w3.org/ns/org#", time: "http://www.w3.org/2006/time#" };
   const w = new Writer({ prefixes });
   w.addQuads(m.store.getQuads(null, null, null, null));
   w.end((_e, ttl) => writeFileSync("dist/wfm-ontology.ttl", ttl));

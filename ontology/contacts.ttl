@@ -24,6 +24,7 @@ wfm:WFM-0063 a wfm:Parameter ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
 # ---- Offered contacts and their parts ------------------------------------
 
 wfm:WFM-0054 a wfm:Count ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:counts wfm:WFM-0109 ;
     skos:prefLabel "Offered contacts"@en ;
     skos:altLabel "Contacts offered"@en , "Calls offered"@en , "Offered volume"@en ;
     skos:definition "Every contact that entered a queue in the period: answered contacts plus abandoned contacts."@en .

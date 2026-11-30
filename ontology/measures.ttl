@@ -13,10 +13,11 @@ wfm:measures a skos:ConceptScheme ;
 # ---- Counts ---------------------------------------------------------------
 
 wfm:WFM-0034 a wfm:Count ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:counts wfm:WFM-0109 ;
     skos:prefLabel "Handled contacts"@en ;
     skos:altLabel "Contacts handled"@en , "Calls handled"@en , "Handled volume"@en ;
     skos:definition "The number of contacts an agent worked to an end in the period, on one channel."@en ;
-    skos:scopeNote "What one contact is, across voice, chat, email and case work, is not yet defined here."@en .
+    skos:scopeNote "How a transferred or reopened contact is counted is not yet stated."@en .
 
 # ---- Occupancy ------------------------------------------------------------
 
