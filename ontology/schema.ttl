@@ -249,3 +249,20 @@ wfm:NoPreferredDirection a wfm:Direction ;
 wfm:direction a rdf:Property ;
     rdfs:range wfm:Direction ; rdfs:label "direction"@en ;
     rdfs:comment "Stated on every measure. A variant states its own only where it differs from its measure's."@en .
+
+# ---- Things and relationships ---------------------------------------------
+
+wfm:EntityType a rdfs:Class ;
+    rdfs:subClassOf rdfs:Class , skos:Concept ;
+    rdfs:label "Kind of thing"@en ;
+    rdfs:comment "A kind of thing workforce management keeps records about, such as an agent or a queue. Each is a class: a record of one agent is typed with the identifier of Agent."@en .
+
+wfm:Relationship a rdfs:Class ;
+    rdfs:subClassOf rdf:Property , skos:Concept ;
+    rdfs:label "Relationship"@en ;
+    rdfs:comment "A named link from one kind of thing to another. The kinds it may start from and end at are given with schema:domainIncludes and schema:rangeIncludes, borrowed from schema.org: where several are listed, any one of them is allowed."@en .
+
+wfm:counts a rdf:Property ;
+    rdfs:domain wfm:Count ; rdfs:range wfm:EntityType ;
+    rdfs:label "counts"@en ;
+    rdfs:comment "The kind of thing a count is a number of. Stated on the whole count; its parts count the same kind of thing."@en .

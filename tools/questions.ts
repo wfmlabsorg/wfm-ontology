@@ -7,7 +7,17 @@ import { load, sides, short, WFM, SKOS } from "./model";
 const m = load();
 const W = (n: string) => WFM + "WFM-" + n;
 const variants = m.ofType("MeasureVariant"), measures = m.ofType("Measure"), defs = m.ofType("PublishedDefinition");
-const allTerms = [...m.quantities, ...measures, ...variants, ...m.ofType("Parameter"), ...m.ofType("Channel")];
+const allTerms = [...m.quantities, ...measures, ...variants, ...m.ofType("Parameter"), ...m.ofType("Channel"), ...m.ofType("EntityType"), ...m.ofType("Relationship")];
+const SCHEMA = "https://schema.org/", rels = m.ofType("Relationship"), things = m.ofType("EntityType");
+const from = (r: string) => m.refs(r, SCHEMA + "domainIncludes"), to = (r: string) => m.refs(r, SCHEMA + "rangeIncludes");
+// Shortest chain of relationships joining two kinds of thing, followed in either direction.
+const path = (a: string, b: string): string[] | null => {
+  const seen = new Set([a]); let frontier: [string, string[]][] = [[a, []]];
+  while (frontier.length) { const next: [string, string[]][] = [];
+    for (const [n, p] of frontier) { if (n === b) return p;
+      for (const r of rels) for (const [x, y] of [[from(r), to(r)], [to(r), from(r)]]) if (x.includes(n)) for (const t of y) if (!seen.has(t)) { seen.add(t); next.push([t, [...p, r]]); } }
+    frontier = next; }
+  return null; };
 const labels = (t: string) => [...m.values(t, SKOS + "prefLabel"), ...m.values(t, SKOS + "altLabel")].map(l => l.toLowerCase());
 const byName = (name: string) => allTerms.filter(t => labels(t).includes(name.toLowerCase()));
 const variantsOf = (me: string) => variants.filter(v => m.refs(v, WFM + "variantOf").includes(me));
@@ -52,6 +62,12 @@ const Q: Record<number, Q> = {
   27: { status: "answered", test: () => { const mapped = defs.filter(d => ["matchesExactly", "matchesClosely", "candidate"].some(p => m.refs(d, WFM + p).length)); ok(mapped.length > 0, "mapped definitions exist"); return `${mapped.length} published definitions map to one or more variants`; } },
   28: { status: "answered", test: () => { const un = defs.filter(d => m.isTrue(d, WFM + "unmatched")); ok(un.every(d => m.values(d, SKOS + "note").length > 0), "each unmatched definition says what it computes"); return `${un.length} published definitions match no variant`; } },
   29: { status: "answered", test: () => { const hit = identify(leavesOf("0027"), leavesOf("0012")); ok(hit.length === 1 && hit[0] === W("0092"), "in-work over logged-in time is WFM-0092"); const amb = identify(sides(m, W("0076")).numLeaves, sides(m, W("0076")).denLeaves); return `in-work over logged-in time is ${short(hit[0])}; ${amb.length} match for attrition's first form`; } },
+  31: { status: "answered", test: () => { ok(things.length === 14 && things.every(t => rels.some(r => from(r).includes(t) || to(r).includes(t)) || m.counts.some(c => m.countsWhat(c) === t)), "fourteen kinds of thing, none standing alone"); return `${things.length} kinds of thing, ${rels.length} relationships`; } },
+  32: { status: "answered", test: () => { const p = path(W("0104"), W("0108")); ok(!!p && p.length === 2 && p.includes(W("0120")) && p.includes(W("0121")), "an agent reaches a queue through a skill"); return p!.map(m.label).join(", then "); } },
+  33: { status: "answered", test: () => { const act = rels.filter(r => from(r).includes(W("0111")) && to(r).includes(WFM + "TimeComponent")), st = rels.filter(r => from(r).includes(W("0112")) && to(r).includes(WFM + "TimeComponent")); ok(act.length === 1 && st.length === 1, "a scheduled activity and an agent state each map to a time component by one relationship"); return `scheduled activity ${m.label(act[0])} a time component; agent state ${m.label(st[0])} one`; } },
+  34: { status: "answered", test: () => { ok(m.countsWhat(W("0034")) === W("0109") && m.countsWhat(W("0059")) === W("0109"), "handled contacts and short abandons both count contacts"); const n = m.counts.filter(c => m.countsWhat(c)).length; return `${n} of ${m.counts.length} counts say what they count; the workforce counts do not yet`; } },
+  35: { status: "answered", test: () => { const f = rels.filter(r => from(r).includes(W("0116"))).flatMap(to).map(m.label).sort(); ok(f.join() === "Interval,Queue", "a forecast is made for a queue and covers intervals"); const sr = path(W("0117"), W("0116")); ok(!!sr && sr.length === 1, "a staffing requirement is worked out from a forecast"); return "a forecast is for a queue and an interval; a staffing requirement is worked out from it"; } },
+  36: { status: "open", why: "Which things a measure can be reported by is not modelled; the roll-up rule says how to combine, not what may be combined." },
   30: { status: "answered", test: () => { const r = Bun.spawnSync(["bun", "tools/check.ts"]); ok(r.exitCode === 0, "bun tools/check.ts reports problems"); return "the full structural check passes"; } },
 };
 

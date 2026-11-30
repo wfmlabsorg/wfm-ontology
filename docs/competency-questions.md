@@ -2,7 +2,7 @@
 
 The questions the ontology must be able to answer. They are the acceptance test for a release: a question counts as passed when it can be answered from the ontology alone, by a query, without reading prose.
 
-Draft 0.1. The questions are run by `bun tools/questions.ts`, which answers each from the data for a concrete case, checks the answer, and reports each question as answered, partly answered or not yet answerable. It runs on every pull request. As of 29 November 2026: 26 answered, 3 partly, 1 not yet.
+Draft 0.1. The questions are run by `bun tools/questions.ts`, which answers each from the data for a concrete case, checks the answer, and reports each question as answered, partly answered or not yet answerable. It runs on every pull request. As of 29 November 2026: 31 answered, 3 partly, 2 not yet.
 
 ## Terms and names
 
@@ -48,3 +48,12 @@ Draft 0.1. The questions are run by `bun tools/questions.ts`, which answers each
 ## The ontology itself
 
 30. Does every measure have a formula, does every formula input exist as a time component or a count, and does every concept have exactly one preferred label?
+
+## Things and relationships
+
+31. What kinds of thing does the ontology describe, and is each linked to at least one other?
+32. How is an agent connected to a queue?
+33. What must an operation map its own activity codes and agent states to, so that its time can be counted?
+34. What kind of thing does a given count count?
+35. For which things is a forecast made, and what is a staffing requirement worked out from?
+36. Which things can a given measure be reported by: agent, queue, interval, team or site?

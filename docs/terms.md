@@ -257,53 +257,62 @@ Channel: [Asynchronous work](#wfm-0101).
 
 The number of contacts an agent worked to an end in the period, on one channel.  
 Also called: Calls handled, Contacts handled, Handled volume.  
-Note: What one contact is, across voice, chat, email and case work, is not yet defined here.
+Note: How a transferred or reopened contact is counted is not yet stated.  
+Counts: [Contact](#wfm-0109).
 
 ### <a id="wfm-0054"></a>Offered contacts `WFM-0054`
 
 Every contact that entered a queue in the period: answered contacts plus abandoned contacts.  
-Also called: Calls offered, Contacts offered, Offered volume.
+Also called: Calls offered, Contacts offered, Offered volume.  
+Counts: [Contact](#wfm-0109).
 
 ### <a id="wfm-0055"></a>Answered contacts `WFM-0055`
 
 Offered contacts that were connected to an agent.  
 Also called: Calls answered, Contacts answered.  
-Part of: [Offered contacts](#wfm-0054).
+Part of: [Offered contacts](#wfm-0054).  
+Counts: [Contact](#wfm-0109).
 
 ### <a id="wfm-0056"></a>Contacts answered within the service threshold `WFM-0056`
 
 Answered contacts whose wait was no longer than the service threshold.  
 Part of: [Answered contacts](#wfm-0055).  
+Counts: [Contact](#wfm-0109).  
 Depends on: [Service threshold](#wfm-0062).
 
 ### <a id="wfm-0057"></a>Contacts answered after the service threshold `WFM-0057`
 
 Answered contacts whose wait was longer than the service threshold.  
 Part of: [Answered contacts](#wfm-0055).  
+Counts: [Contact](#wfm-0109).  
 Depends on: [Service threshold](#wfm-0062).
 
 ### <a id="wfm-0058"></a>Abandoned contacts `WFM-0058`
 
 Offered contacts where the customer left the queue before being answered.  
 Also called: Abandoned calls, Abandons.  
-Part of: [Offered contacts](#wfm-0054).
+Part of: [Offered contacts](#wfm-0054).  
+Counts: [Contact](#wfm-0109).
 
 ### <a id="wfm-0059"></a>Short abandons `WFM-0059`
 
 Abandoned contacts whose wait was no longer than the short-abandon threshold.  
 Part of: [Abandoned contacts](#wfm-0058).  
+Counts: [Contact](#wfm-0109).  
 Depends on: [Short-abandon threshold](#wfm-0063).
 
 ### <a id="wfm-0060"></a>Contacts abandoned within the service threshold `WFM-0060`
 
 Abandoned contacts whose wait was longer than the short-abandon threshold and no longer than the service threshold.  
 Part of: [Abandoned contacts](#wfm-0058).  
+Counts: [Contact](#wfm-0109).  
 Depends on: [Service threshold](#wfm-0062), [Short-abandon threshold](#wfm-0063).
 
 ### <a id="wfm-0061"></a>Contacts abandoned after the service threshold `WFM-0061`
 
 Abandoned contacts whose wait was longer than the service threshold.  
 Part of: [Abandoned contacts](#wfm-0058).  
+Counts: [Contact](#wfm-0109).  
 Depends on: [Service threshold](#wfm-0062).
 
 ### <a id="wfm-0071"></a>Employee separations `WFM-0071`
@@ -330,6 +339,215 @@ Note: A level over a period, not a flow: it does not add up across periods.
 
 The mean of the month-end numbers of employees across the period.  
 Note: A level over a period, not a flow: it does not add up across periods. Used where headcount swings through the year.
+
+## Things
+
+### <a id="wfm-0104"></a>Agent `WFM-0104`
+
+A person employed to handle contacts.  
+Also called: Advisor, CSR, Customer service representative, Representative.  
+Note: Software that handles contacts without a person is not an agent in this sense and is not yet recorded.  
+Agent is a member of: [Team](#wfm-0105) `WFM-0118`.  
+Agent is based at: [Site](#wfm-0106) `WFM-0119`.  
+Agent has skill: [Skill](#wfm-0107) `WFM-0120`.  
+Agent can be in state: [Agent state](#wfm-0112) `WFM-0131`.  
+Linked from: [Contact](#wfm-0109) ([is handled by](#wfm-0124)); [Shift](#wfm-0113) ([is assigned to](#wfm-0125)).
+
+### <a id="wfm-0105"></a>Team `WFM-0105`
+
+A group of agents who report to one supervisor.  
+Team is based at: [Site](#wfm-0106) `WFM-0119`.  
+Linked from: [Agent](#wfm-0104) ([is a member of](#wfm-0118)).
+
+### <a id="wfm-0106"></a>Site `WFM-0106`
+
+A place, physical or virtual, that agents are attached to for planning and reporting.  
+Also called: Location.  
+Linked from: [Agent](#wfm-0104) or [Team](#wfm-0105) ([is based at](#wfm-0119)).
+
+### <a id="wfm-0107"></a>Skill `WFM-0107`
+
+An ability to handle one kind of work, recorded against an agent so that routing and scheduling can match agents to work.  
+Linked from: [Agent](#wfm-0104) ([has skill](#wfm-0120)); [Queue](#wfm-0108) ([requires skill](#wfm-0121)).
+
+### <a id="wfm-0108"></a>Queue `WFM-0108`
+
+A line of contacts of one kind waiting for an agent. It is the level at which demand is forecast and service is measured.  
+Note: Systems differ on whether a queue, a skill and a work type are one thing or three. Here a queue holds waiting contacts and a skill belongs to an agent.  
+Queue requires skill: [Skill](#wfm-0107) `WFM-0121`.  
+Queue is on channel: a channel `WFM-0122`.  
+Linked from: [Contact](#wfm-0109) ([waits in](#wfm-0123)); [Forecast](#wfm-0116) or [Staffing requirement](#wfm-0117) ([is made for queue](#wfm-0132)).
+
+### <a id="wfm-0109"></a>Contact `WFM-0109`
+
+One piece of customer work on one channel: a call, a chat session, an email or a case.  
+Also called: Interaction.  
+Note: Whether a transferred call is one contact or two, and whether a reopened case is a new contact, are counting rules not yet recorded.  
+Contact is on channel: a channel `WFM-0122`.  
+Contact waits in: [Queue](#wfm-0108) `WFM-0123`.  
+Contact is handled by: [Agent](#wfm-0104) `WFM-0124`.
+
+### <a id="wfm-0110"></a>Interval `WFM-0110`
+
+One of the equal periods a day is divided into for forecasting, staffing and reporting, usually 15 or 30 minutes long.  
+Also called: Planning interval, Reporting interval.  
+Linked from: [Forecast](#wfm-0116) or [Staffing requirement](#wfm-0117) ([covers interval](#wfm-0133)).
+
+### <a id="wfm-0111"></a>Scheduled activity `WFM-0111`
+
+A kind of work or time away that a schedule can assign, such as taking contacts, a break or training. It is what the plan says an agent should be doing.  
+Also called: Activity code, Schedule activity.  
+Scheduled activity is planned as: a time component `WFM-0129`.  
+Linked from: [Shift segment](#wfm-0114) ([is scheduled as](#wfm-0128)).
+
+### <a id="wfm-0112"></a>Agent state `WFM-0112`
+
+A condition the contact platform records an agent as being in at a moment, such as available, on a contact or not ready. It is what the agent is recorded as actually doing.  
+Also called: Agent status, Real-time state.  
+Note: For asynchronous work the tool that holds the item records the state of the item, not of the agent. That third system is not yet recorded.  
+Agent state is counted as: a time component `WFM-0130`.  
+Linked from: [Agent](#wfm-0104) ([can be in state](#wfm-0131)).
+
+### <a id="wfm-0113"></a>Shift `WFM-0113`
+
+One agent's scheduled working period on one day, with a start, a length and the placement of breaks and other activities.  
+Shift is assigned to: [Agent](#wfm-0104) `WFM-0125`.  
+Shift belongs to schedule: [Schedule](#wfm-0115) `WFM-0126`.  
+Linked from: [Shift segment](#wfm-0114) ([is a segment of](#wfm-0127)).
+
+### <a id="wfm-0114"></a>Shift segment `WFM-0114`
+
+A continuous stretch of a shift assigned to one scheduled activity.  
+Also called: Activity block.  
+Shift segment is a segment of: [Shift](#wfm-0113) `WFM-0127`.  
+Shift segment is scheduled as: [Scheduled activity](#wfm-0111) `WFM-0128`.
+
+### <a id="wfm-0115"></a>Schedule `WFM-0115`
+
+The shifts assigned to a group of agents over a period.  
+Also called: Roster.  
+Linked from: [Shift](#wfm-0113) ([belongs to schedule](#wfm-0126)).
+
+### <a id="wfm-0116"></a>Forecast `WFM-0116`
+
+A prediction of the contacts a queue will receive and the time each will take, for each interval of a future period.  
+Also called: Demand forecast, Workload forecast.  
+Forecast is made for queue: [Queue](#wfm-0108) `WFM-0132`.  
+Forecast covers interval: [Interval](#wfm-0110) `WFM-0133`.  
+Linked from: [Staffing requirement](#wfm-0117) ([is worked out from](#wfm-0134)).
+
+### <a id="wfm-0117"></a>Staffing requirement `WFM-0117`
+
+The number of agents needed on a queue in an interval to meet its service target, worked out from the forecast.  
+Also called: Agent requirement, Required staff.  
+Staffing requirement is made for queue: [Queue](#wfm-0108) `WFM-0132`.  
+Staffing requirement covers interval: [Interval](#wfm-0110) `WFM-0133`.  
+Staffing requirement is worked out from: [Forecast](#wfm-0116) `WFM-0134`.
+
+## Relationships
+
+### <a id="wfm-0118"></a>is a member of `WFM-0118`
+
+The agent belongs to the team.  
+From: [Agent](#wfm-0104).  
+To: [Team](#wfm-0105).
+
+### <a id="wfm-0119"></a>is based at `WFM-0119`
+
+The agent or team is attached to the site.  
+From: [Agent](#wfm-0104) or [Team](#wfm-0105).  
+To: [Site](#wfm-0106).
+
+### <a id="wfm-0120"></a>has skill `WFM-0120`
+
+The agent is recorded as able to handle the kind of work the skill names.  
+From: [Agent](#wfm-0104).  
+To: [Skill](#wfm-0107).
+
+### <a id="wfm-0121"></a>requires skill `WFM-0121`
+
+Contacts in the queue may be given only to agents who have the skill.  
+From: [Queue](#wfm-0108).  
+To: [Skill](#wfm-0107).
+
+### <a id="wfm-0122"></a>is on channel `WFM-0122`
+
+The contact arrives and is worked on the channel, or the queue holds contacts of the channel.  
+From: [Contact](#wfm-0109) or [Queue](#wfm-0108).  
+To: a channel.
+
+### <a id="wfm-0123"></a>waits in `WFM-0123`
+
+The contact is placed in the queue until an agent takes it or the customer gives up.  
+From: [Contact](#wfm-0109).  
+To: [Queue](#wfm-0108).
+
+### <a id="wfm-0124"></a>is handled by `WFM-0124`
+
+The agent works the contact. A contact can be handled by more than one agent, one after another.  
+From: [Contact](#wfm-0109).  
+To: [Agent](#wfm-0104).
+
+### <a id="wfm-0125"></a>is assigned to `WFM-0125`
+
+The shift is to be worked by the agent.  
+From: [Shift](#wfm-0113).  
+To: [Agent](#wfm-0104).
+
+### <a id="wfm-0126"></a>belongs to schedule `WFM-0126`
+
+The shift is one of the shifts the schedule is made of.  
+From: [Shift](#wfm-0113).  
+To: [Schedule](#wfm-0115).
+
+### <a id="wfm-0127"></a>is a segment of `WFM-0127`
+
+The shift segment is one stretch of the shift. The segments of a shift do not overlap and together fill it.  
+From: [Shift segment](#wfm-0114).  
+To: [Shift](#wfm-0113).
+
+### <a id="wfm-0128"></a>is scheduled as `WFM-0128`
+
+The shift segment is assigned to the scheduled activity.  
+From: [Shift segment](#wfm-0114).  
+To: [Scheduled activity](#wfm-0111).
+
+### <a id="wfm-0129"></a>is planned as `WFM-0129`
+
+Time scheduled for the activity is planned as the time component. Each scheduled activity is planned as exactly one time component: a leaf where one fits, such as break, and otherwise the smallest component that holds all of it. Time scheduled for taking contacts is planned as productive time, because a plan cannot say how it will divide between work and waiting.  
+From: [Scheduled activity](#wfm-0111).  
+To: a time component.
+
+### <a id="wfm-0130"></a>is counted as `WFM-0130`
+
+Time an agent spends in the state is counted in the time component. Each stretch of time in a state is counted in exactly one leaf time component. The state usually settles which; where it does not, the schedule does: time in a break state up to the scheduled length is break, and time beyond it is break overrun.  
+Note: This is the mapping an operation makes from its own state and reason codes to the time components. Until it is made, figures from two platforms cannot be compared.  
+From: [Agent state](#wfm-0112).  
+To: a time component.
+
+### <a id="wfm-0131"></a>can be in state `WFM-0131`
+
+The agent is recorded in the agent state for a stretch of time. An agent is in one state at a time.  
+From: [Agent](#wfm-0104).  
+To: [Agent state](#wfm-0112).
+
+### <a id="wfm-0132"></a>is made for queue `WFM-0132`
+
+The forecast or staffing requirement is for the queue.  
+From: [Forecast](#wfm-0116) or [Staffing requirement](#wfm-0117).  
+To: [Queue](#wfm-0108).
+
+### <a id="wfm-0133"></a>covers interval `WFM-0133`
+
+The forecast or staffing requirement holds a value for the interval.  
+From: [Forecast](#wfm-0116) or [Staffing requirement](#wfm-0117).  
+To: [Interval](#wfm-0110).
+
+### <a id="wfm-0134"></a>is worked out from `WFM-0134`
+
+The staffing requirement is computed from the forecast.  
+From: [Staffing requirement](#wfm-0117).  
+To: [Forecast](#wfm-0116).
 
 ## Channels
 

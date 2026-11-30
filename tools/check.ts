@@ -9,7 +9,8 @@ const errors = m.problems;
 
 const measures = m.ofType("Measure"), variants = m.ofType("MeasureVariant"), parameters = m.ofType("Parameter");
 const channels = m.ofType("Channel");
-const terms = [...components, ...measures, ...variants, ...counts, ...parameters, ...channels];
+const things = m.ofType("EntityType"), relationships = m.ofType("Relationship");
+const terms = [...components, ...measures, ...variants, ...counts, ...parameters, ...channels, ...things, ...relationships];
 const isParameter = new Set(parameters);
 
 // Every content term: identifier, one preferred label, one definition, a status, and names that are its own.
@@ -91,6 +92,30 @@ for (const c of components) {
   if (own.length > 1) fail(c, "has more than one channel");
   if (own.length && up.length) fail(c, `states a channel but already lies inside ${short(up[0])}, which states one; a channel is stated once, on the outermost component it applies to`);
 }
+
+// Things and relationships: each sourced; a relationship runs from kinds of thing to kinds of thing,
+// to channels or to time components; no kind of thing stands alone.
+const isThing = new Set(things), SCHEMA = "https://schema.org/", DCT_SOURCE = "http://purl.org/dc/terms/source";
+const endClasses = new Set([WFM + "Channel", WFM + "TimeComponent"]);
+const linked = new Set<string>();
+for (const t of [...things, ...relationships]) if (!m.store.getObjects(t, DCT_SOURCE, null).length) fail(t, "needs at least one source");
+for (const rel of relationships) {
+  const from = refs(rel, SCHEMA + "domainIncludes"), to = refs(rel, SCHEMA + "rangeIncludes");
+  if (!from.length) fail(rel, "must say which kind of thing it starts from");
+  if (!to.length) fail(rel, "must say which kind of thing it ends at");
+  for (const f of from) { if (!isThing.has(f)) fail(rel, `starts from ${short(f)}, which is not a kind of thing`); linked.add(f); }
+  for (const t of to) { if (!isThing.has(t) && !endClasses.has(t)) fail(rel, `ends at ${short(t)}, which is not a kind of thing, wfm:Channel or wfm:TimeComponent`); linked.add(t); }
+}
+for (const c of new Set(m.store.getSubjects(WFM + "counts", null, null).map(s => s.value))) {
+  const what = refs(c, WFM + "counts");
+  if (!m.isCount.has(c)) fail(c, "says what it counts, but is not a count");
+  else if (parent.has(c)) fail(c, "says what it counts but is part of another count; state it on the whole count only");
+  if (what.length > 1) fail(c, "counts more than one kind of thing");
+  for (const t of what) { if (!isThing.has(t)) fail(c, `counts ${short(t)}, which is not a kind of thing`); else linked.add(t); }
+}
+for (const t of things) if (!linked.has(t)) fail(t, "is not linked to anything by a relationship or a count");
+for (const p of ["domainIncludes", "rangeIncludes"]) for (const q of m.store.getQuads(null, SCHEMA + p, null, null))
+  if (!relationships.includes(q.subject.value)) fail(q.subject.value, `uses ${p} but is not a relationship`);
 
 // Units and directions.
 const units = new Set(m.ofType("Unit")), directions = new Set(m.ofType("Direction"));
@@ -209,4 +234,4 @@ for (const d of definitions) {
 
 const leafCount = components.filter(c => !children.has(c)).length;
 if (errors.length) { console.error(errors.map(e => "✗ " + e).join("\n")); console.error(`\n${errors.length} problem(s)`); process.exit(1); }
-console.log(`✓ ${m.store.size} statements · ${components.length} time components (${leafCount} leaves) · ${counts.length} counts · ${parameters.length} parameters · ${channels.length} channels · ${measures.length} measures · ${variants.length} variants · ${definitions.length} published definitions · ${labelOwner.size} distinct labels · 0 problems`);
+console.log(`✓ ${m.store.size} statements · ${components.length} time components (${leafCount} leaves) · ${counts.length} counts · ${parameters.length} parameters · ${channels.length} channels · ${things.length} kinds of thing · ${relationships.length} relationships · ${measures.length} measures · ${variants.length} variants · ${definitions.length} published definitions · ${labelOwner.size} distinct labels · 0 problems`);
