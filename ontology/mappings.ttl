@@ -691,8 +691,8 @@ wfm:DEF-0099 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0140 ;
     wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Average Speed of Answer" ;
     wfm:reading "Total customer wait over calls answered, the clock starting after the menu; abandoned calls left out"@en ;
     dct:source <https://www.callcentrehelper.com/average-speed-of-answer-89615.htm> ; wfm:accessed "2026-12-01"^^xsd:date ;
-    wfm:matchesExactly wfm:WFM-0141 ;
-    skos:note "The formula on the page multiplies by 100, which does not apply to a duration."@en .
+    wfm:matchesClosely wfm:WFM-0141 ;
+    skos:note "The parts match, but the formula on the page multiplies by 100, which does not apply to a duration."@en .
 
 wfm:DEF-0100 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0140 ;
     wfm:publisher "Peopleware" ; wfm:sourceTerm "Average speed of answer" ;
@@ -800,7 +800,8 @@ wfm:DEF-0115 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0149 ;
     wfm:publisher "HiveDesk" ; wfm:sourceTerm "Overtime %" ;
     wfm:reading "Overtime hours over total hours, read weekly"@en ;
     dct:source <https://www.hivedesk.com/blog/contact-center/how-increase-productivity-with-employee-analytics> ; wfm:accessed "2026-12-01"^^xsd:date ;
-    wfm:matchesExactly wfm:WFM-0150 .
+    wfm:matchesClosely wfm:WFM-0150 ;
+    skos:note "The source says total hours and does not say whether paid absence is in them; read here as hours worked."@en .
 
 wfm:DEF-0116 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0149 ;
     wfm:publisher "US Bureau of Labor Statistics" ; wfm:sourceTerm "Average weekly overtime hours" ;

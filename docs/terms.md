@@ -1096,17 +1096,17 @@ Direction: best within a range. Basis: [1](https://www.copc.com/service-level-ar
 
 #### <a id="wfm-0141"></a><a id="WFM-0141"></a>Average speed of answer: queue wait of answered contacts over answered contacts `WFM-0141` (recommended)
 
-The total queue wait of answered contacts, counting a contact answered at once as zero, divided by answered contacts. The wait runs from entering the queue to being connected to an agent; menus and announcements before the queue are outside it.  
-Note: Abandoned contacts are in neither part. Where a contact overflows from one queue to another, the wait runs from the first queue it entered. ICMI advises reading it by interval: a figure for a whole day averages away the intervals that matter.  
+The total queue wait of answered contacts, counting a contact answered at once as zero, divided by answered contacts. The wait runs from entering the queue to being routed to an agent; menus and announcements before the queue, and any time the contact rings at the agent, are outside it.  
+Note: Sources say connected to an agent; it is read here as routed, because the sources that count ringing at the agent add it as an extra part. Abandoned contacts are in neither part. Where a contact overflows from one queue to another, the wait runs from the first queue it entered. ICMI advises reading it by interval: a figure for a whole day averages away the intervals that matter.  
 Recommended because: ICMI defines it this way in both its metrics tutorial and its guide to contact-centre metrics: the queue wait of every answered contact, including those answered at once, over answered contacts, with the clock starting when the contact enters the queue. Most other sources read agree. The ICMI tutorial's summary box divides by all calls, which its own text contradicts; some vendors add ring time or measure from the start of the contact. Basis: [1](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf), [2](https://www.icmi.com/files/StudentResourcePage/CCF/CCMetricsKPIs.pdf).  
-Formula: sum over answered contacts c of w(c), divided by the number of answered contacts; w(c) is the time from c entering the queue to c being connected to an agent.  
+Formula: sum over answered contacts c of w(c), divided by the number of answered contacts; w(c) is the time from c entering the queue to c being routed to an agent.  
 Unit: time per contact.  
 Roll-up: Ratio of sums.  
-Published definitions: 4 exact, 4 close, 1 possible.
+Published definitions: 3 exact, 5 close, 1 possible.
 
 #### <a id="wfm-0142"></a><a id="WFM-0142"></a>Average speed of answer: ring time included `WFM-0142`
 
-As the queue-wait form, but the wait ends when the agent picks up rather than when the contact is routed to the agent, so the time the agent's phone rings is in it.  
+The queue wait of answered contacts plus the time each rang at the agent before being picked up, divided by answered contacts. It differs from the queue-wait form only where contacts ring at the agent; with automatic answer the two are equal.  
 Formula: sum over answered contacts c of w(c), divided by the number of answered contacts; w(c) is the time from c entering the queue to the agent picking up, including the time it rings at the agent.  
 Unit: time per contact.  
 Roll-up: Ratio of sums.  
@@ -1114,9 +1114,9 @@ Published definitions: 2 exact, 0 close, 0 possible.
 
 #### <a id="wfm-0143"></a><a id="WFM-0143"></a>Average speed of answer: measured from the start of the contact `WFM-0143`
 
-The time from the contact arriving, including any menu or announcement before the queue, to its being connected to an agent, over answered contacts.  
+The time from the contact arriving, including any menu or announcement before the queue, to its being routed to an agent, over answered contacts.  
 Note: Usually reported where the customer's whole wait matters more than the queue alone. It is longer than the queue-wait form by the time spent in the menu, which the staffing plan does not control.  
-Formula: sum over answered contacts c of w(c), divided by the number of answered contacts; w(c) is the time from c arriving to c being connected to an agent, including time in menus before the queue.  
+Formula: sum over answered contacts c of w(c), divided by the number of answered contacts; w(c) is the time from c arriving to c being routed to an agent, including time in menus before the queue.  
 Unit: time per contact.  
 Roll-up: Ratio of sums.  
 Published definitions: none recorded.
@@ -1125,8 +1125,8 @@ Published definitions: none recorded.
 
 The queue wait of answered contacts plus the time abandoned contacts waited before leaving, divided by offered contacts.  
 Also called: Average wait including abandons.  
-Note: Koole presents this as one of the choices an average wait must make about abandons. It is shorter than the answered-only form when customers who would have waited longest leave first.  
-Formula: (sum over answered contacts c of w(c) plus sum over abandoned contacts d of v(d)), divided by the number of offered contacts; w(c) is the time from c entering the queue to being connected, v(d) the time from d entering the queue to leaving it.  
+Note: Koole presents this as one of the choices an average wait must make about abandons. It is shorter than the answered-only form when abandoned contacts leave, on average, sooner than answered contacts are routed, and longer when they leave later.  
+Formula: (sum over answered contacts c of w(c) plus sum over abandoned contacts d of v(d)), divided by the number of offered contacts; w(c) is the time from c entering the queue to being routed to an agent, v(d) the time from d entering the queue to leaving it.  
 Unit: time per contact.  
 Roll-up: Ratio of sums.  
 Published definitions: 0 exact, 0 close, 1 possible.
@@ -1142,7 +1142,7 @@ Direction: lower is better. Basis: [1](https://www.callcentrehelper.com/calculat
 #### <a id="wfm-0146"></a><a id="WFM-0146"></a>Absenteeism rate: missed shifts in hours over scheduled time `WFM-0146`
 
 Scheduled time on shifts the agent did not work at all, divided by scheduled time. Late starts and early finishes are in neither the numerator nor a separate term; they count as scheduled time worked short.  
-Note: Unpaid absence is counted here as scheduled time missed, although it is not paid; where payroll hours are the base it drops out of both parts.  
+Note: Both parts are paid time. A missed shift that is not paid is outside the partition of paid time and so in neither part; an operation that wants unpaid absence counted must report it beside this figure.  
 Numerator: [Absence against a scheduled shift](#wfm-0009).  
 Denominator: [Scheduled time](#wfm-0007).  
 Unit: proportion.  
@@ -1152,7 +1152,7 @@ Published definitions: 0 exact, 2 close, 3 possible.
 #### <a id="wfm-0147"></a><a id="WFM-0147"></a>Absenteeism rate: absence, late starts and early finishes over scheduled time `WFM-0147`
 
 Scheduled time the agent was not signed in, whether from a missed shift, a late start or an early finish, divided by scheduled time.  
-Note: Counts any scheduled time not signed in, so a platform outage that keeps agents logged out also lands here unless it is coded separately.  
+Note: Both parts are paid time, so unpaid absence is in neither. Counts any scheduled time not signed in, so a platform outage that keeps agents logged out also lands here unless it is coded separately.  
 Numerator: [Scheduled-not-logged time](#wfm-0008).  
 Denominator: [Scheduled time](#wfm-0007).  
 Unit: proportion.  
@@ -1178,12 +1178,12 @@ Direction: best within a range. Basis: [1](https://blog.peopleware.com/forecasti
 
 #### <a id="wfm-0150"></a><a id="WFM-0150"></a>Overtime rate: overtime hours over total hours `WFM-0150`
 
-Hours worked as overtime in the period, divided by all hours worked or paid in the period, overtime included.  
+Hours worked as overtime in the period, divided by all hours worked in the period, overtime included. Paid absence, such as leave and holidays, is in neither part.  
 Note: The source reads it weekly and treats a high share held over several weeks as a structural staffing gap rather than a passing one.  
-Formula: O divided by H; O is the hours worked as overtime in the period and H is all hours in the period, overtime included.  
+Formula: O divided by H; O is the hours worked as overtime in the period and H is all hours worked in the period, overtime included and paid absence excluded.  
 Unit: proportion.  
 Roll-up: Ratio of sums.  
-Published definitions: 1 exact, 0 close, 0 possible.
+Published definitions: 0 exact, 1 close, 0 possible.
 
 #### <a id="wfm-0151"></a><a id="WFM-0151"></a>Overtime rate: average overtime hours per employee `WFM-0151`
 

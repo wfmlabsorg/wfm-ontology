@@ -239,7 +239,7 @@ wfm:WFM-0146 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:numeratorIncludes wfm:WFM-0009 ;
     wfm:denominatorIncludes wfm:WFM-0007 ;
     wfm:rollUp wfm:RatioOfSums ;
-    skos:scopeNote "Unpaid absence is counted here as scheduled time missed, although it is not paid; where payroll hours are the base it drops out of both parts."@en ;
+    skos:scopeNote "Both parts are paid time. A missed shift that is not paid is outside the partition of paid time and so in neither part; an operation that wants unpaid absence counted must report it beside this figure."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Contact_Center_Metrics_Glossary> , <https://wiki.wfmlabs.org/wiki/Shrinkage> .
 
 wfm:WFM-0147 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
@@ -250,7 +250,7 @@ wfm:WFM-0147 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:numeratorIncludes wfm:WFM-0008 ;
     wfm:denominatorIncludes wfm:WFM-0007 ;
     wfm:rollUp wfm:RatioOfSums ;
-    skos:scopeNote "Counts any scheduled time not signed in, so a platform outage that keeps agents logged out also lands here unless it is coded separately."@en ;
+    skos:scopeNote "Both parts are paid time, so unpaid absence is in neither. Counts any scheduled time not signed in, so a platform outage that keeps agents logged out also lands here unless it is coded separately."@en ;
     dct:source <https://www.callcentrehelper.com/calculate-absenteeism-132266.htm> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
 
 wfm:WFM-0148 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
@@ -282,8 +282,8 @@ wfm:WFM-0150 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0149 ;
     skos:prefLabel "Overtime rate: overtime hours over total hours"@en ;
-    skos:definition "Hours worked as overtime in the period, divided by all hours worked or paid in the period, overtime included."@en ;
-    wfm:formula "O divided by H; O is the hours worked as overtime in the period and H is all hours in the period, overtime included" ;
+    skos:definition "Hours worked as overtime in the period, divided by all hours worked in the period, overtime included. Paid absence, such as leave and holidays, is in neither part."@en ;
+    wfm:formula "O divided by H; O is the hours worked as overtime in the period and H is all hours worked in the period, overtime included and paid absence excluded" ;
     wfm:rollUp wfm:RatioOfSums ;
     skos:scopeNote "The source reads it weekly and treats a high share held over several weeks as a structural staffing gap rather than a passing one."@en ;
     dct:source <https://www.hivedesk.com/blog/contact-center/how-increase-productivity-with-employee-analytics> .
