@@ -51,7 +51,7 @@ The rules for adding or changing terms are in [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Wiki pages
 
-`bun run wiki` generates the reading pages for the WFM Labs wiki into `dist/wiki/`: a hub page, `WFM Ontology`, one page per measure and one per layer, all under `WFM Ontology/`. Each page says it is generated and links back here; nothing is edited on the wiki. The pages are kept apart from the wiki's articles, and the harvest script skips them, so the ontology never cites itself. The script does not publish; publishing is a separate step. CI fails if `dist/wiki/` is out of date.
+`bun run wiki` generates the reading pages for the WFM Labs wiki into `dist/wiki/`: a hub page, `WFM Ontology`, one page per measure and one per layer, all under `WFM Ontology/`. Each page says it is generated and links back here; nothing is edited on the wiki. The pages are kept apart from the wiki's articles, and the harvest script skips them, so the ontology never cites itself. The script does not publish; publishing is a separate step. `dist/` is not committed, so the pages are always generated fresh from the ontology; CI confirms they generate.
 
 ## Comparing two variants
 
