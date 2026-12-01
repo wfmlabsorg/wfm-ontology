@@ -74,6 +74,14 @@ Paid training days that are not on the roster.
 Also called: Off-roster paid training.  
 Part of: [Off-schedule paid time](#wfm-0002).
 
+### <a id="wfm-0152"></a><a id="WFM-0152"></a>Unscheduled overtime `WFM-0152`
+
+Paid time worked beyond the roster and not added to it: a shift extended on the day, or an extra stint worked without being rostered.  
+Also called: Same-day overtime, Shift extension, Unplanned overtime.  
+Note: Overtime planned and added to the roster in advance is scheduled time, and its activities fall in the scheduled-time components like any other shift. Only overtime that never reaches the roster sits here.  
+Note: This component is held as one figure, without its own split into handling, waiting, breaks and so on. Measures built from productive time or in-work time therefore do not see the work done in it, and a measure that takes paid time less productive time counts it as not available unless it is taken out. Shrinkage and utilization over paid time take it out: shrinkage from both parts, utilization from the base, since its numerators never contain it.  
+Part of: [Off-schedule paid time](#wfm-0002).
+
 ### <a id="wfm-0007"></a><a id="WFM-0007"></a>Scheduled time `WFM-0007`
 
 The paid hours the agent is rostered to work, across all scheduled activities.  
@@ -239,14 +247,6 @@ In-work time on items that are not live conversations, such as email and cases, 
 Also called: Touch time.  
 Part of: [In-work time](#wfm-0027).  
 Channel: [Asynchronous work](#wfm-0101).
-
-### <a id="wfm-0152"></a><a id="WFM-0152"></a>Unscheduled overtime `WFM-0152`
-
-Paid time worked beyond the roster and not added to it: a shift extended on the day, or an extra stint worked without being rostered.  
-Also called: Same-day overtime, Shift extension, Unplanned overtime.  
-Note: Overtime planned and added to the roster in advance is scheduled time, and its activities fall in the scheduled-time components like any other shift. Only overtime that never reaches the roster sits here.  
-Note: This component is held as one figure, without its own split into handling, waiting, breaks and so on. Measures built from productive time or in-work time therefore do not see the work done in it, and a measure that takes paid time less productive time counts it as not available unless it is taken out. Shrinkage and utilization over paid time take it out: shrinkage from both parts, utilization from the base, since its numerators never contain it.  
-Part of: [Off-schedule paid time](#wfm-0002).
 
 ## Counts
 
@@ -752,12 +752,12 @@ Direction: best within a range. Basis: [1](https://www.gerkoole.com/CCO/download
 
 Paid time less productive time, divided by paid time. Unscheduled overtime is left out of both parts.  
 Note: Unscheduled overtime (WFM-0152) is time worked, not time away, but it carries no split into productive and other time; left in, it would count as not available and push shrinkage up whenever overtime is worked. This project takes it out of both parts. Sources do not address it.  
-Recommended because: Sources treat shrinkage as the share of paid time not available for contacts, counting leave and holidays as well as training, coaching and meetings. Some vendors divide by scheduled time instead. Basis: [1](https://www.callcentrehelper.com/how-to-calculate-contact-centre-shrinkage-90353.htm), [2](https://blog.peopleware.com/wfm-fundamentals/occupancy-utilization-productivity-whats-the-difference), [3](https://arxiv.org/abs/2101.10122).  
+Recommended because: ICMI defines shrinkage as the time employees are paid but are not available to handle contacts, which makes paid time the base. Other sources read agree, counting leave and holidays as well as training, coaching and meetings. Some vendors divide by scheduled time instead. Basis: [1](https://www.icmi.com/resources/2015/workforce-management-metrics-that-impact-your-organizations-culture), [2](https://arxiv.org/abs/2101.10122), [3](https://blog.peopleware.com/wfm-fundamentals/occupancy-utilization-productivity-whats-the-difference), [4](https://www.callcentrehelper.com/how-to-calculate-contact-centre-shrinkage-90353.htm).  
 Numerator: [Paid time](#wfm-0001) less [Productive time](#wfm-0025), [Unscheduled overtime](#wfm-0152).  
 Denominator: [Paid time](#wfm-0001) less [Unscheduled overtime](#wfm-0152).  
 Unit: proportion.  
 Roll-up: Ratio of sums.  
-Published definitions: 1 exact, 4 close, 0 possible.
+Published definitions: 1 exact, 5 close, 0 possible.
 
 #### <a id="wfm-0047"></a><a id="WFM-0047"></a>Shrinkage: on scheduled time `WFM-0047`
 
@@ -793,7 +793,7 @@ Published definitions: none recorded.
 
 The mean agent time spent per handled contact.  
 Also called: AHT, Average handling time.  
-Direction: no preferred direction. Basis: [1](https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf), [2](https://www.callcentrehelper.com/should-you-remove-aht-as-an-agent-target-216915.htm), [3](https://www.icmi.com/resources/2022/average-handle-time-matters).
+Direction: no preferred direction. Basis: [1](https://www.icmi.com/resources/2022/average-handle-time-matters), [2](https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf), [3](https://www.callcentrehelper.com/should-you-remove-aht-as-an-agent-target-216915.htm).
 
 #### <a id="wfm-0051"></a><a id="WFM-0051"></a>Average handle time: voice, talk plus hold plus after-contact work `WFM-0051` (recommended)
 
@@ -858,7 +858,7 @@ Published definitions: 1 exact, 0 close, 2 possible.
 #### <a id="wfm-0067"></a><a id="WFM-0067"></a>Service level: abandons within the threshold counted as met `WFM-0067` (recommended)
 
 Contacts answered within the service threshold plus contacts that abandoned within it, divided by offered contacts.  
-Recommended because: ICMI prefers the method that credits contacts abandoned within the threshold and divides by every offered contact, because it shows the whole picture. This variant is a reading of that method, not a copy: ICMI prints the numerator as all answered contacts, which would count late answers as met, and it is read here as contacts answered within the threshold, in line with ICMI's own definition of service level. The printed form is recorded as DEF-0094. The dissent is substantial: Call Centre Helper prefers counting every abandon as a miss and regards crediting early abandons as flattering the result. Basis: [1](https://www.icmi.com/files/StudentResourcePage/CCMetrics/Service_Level_Calculations_Handout.pdf), [2](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf).  
+Recommended because: ICMI prefers the method that credits contacts abandoned within the threshold and divides by every offered contact, because it shows the whole picture. This variant is a reading of that method, not a copy: ICMI prints the numerator as all answered contacts, which would count late answers as met, and it is read here as contacts answered within the threshold, in line with ICMI's own definition of service level. The printed form is recorded as DEF-0094. The dissent is substantial: Call Centre Helper prefers counting every abandon as a miss and regards crediting early abandons as flattering the result. Basis: [1](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf), [2](https://www.icmi.com/files/StudentResourcePage/CCMetrics/Service_Level_Calculations_Handout.pdf).  
 Numerator: [Contacts answered within the service threshold](#wfm-0056) + [Short abandons](#wfm-0059) + [Contacts abandoned after the short-abandon threshold and within the service threshold](#wfm-0060).  
 Denominator: [Offered contacts](#wfm-0054).  
 Unit: proportion.  
@@ -892,7 +892,7 @@ Published definitions: none recorded.
 The share of offered contacts that abandoned the queue.  
 Also called: ABA, Abandon rate, Abandonment.  
 Note: A low figure is not proof of good service: callers' patience changes, so the rate can fall while waits grow. It is read with service level.  
-Direction: lower is better. Basis: [1](https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf), [2](https://www.icmi.com/resources/2018/putting-abandonment-in-perspective).
+Direction: lower is better. Basis: [1](https://www.icmi.com/resources/2018/putting-abandonment-in-perspective), [2](https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf).
 
 #### <a id="wfm-0069"></a><a id="WFM-0069"></a>Abandonment rate: all abandons `WFM-0069`
 
@@ -917,7 +917,7 @@ Published definitions: 0 exact, 0 close, 1 possible.
 #### <a id="wfm-0096"></a><a id="WFM-0096"></a>Abandonment rate: short abandons left out of both parts `WFM-0096` (recommended)
 
 Abandoned contacts less short abandons, divided by offered contacts less short abandons.  
-Recommended because: Sources describe leaving out very short abandons as normal practice, since those callers left before the centre could have answered. ICMI lists the unadjusted rate first and advises against using abandonment as a target on its own. Basis: [1](https://www.callcentrehelper.com/measure-call-abandon-rate-75869.htm), [2](https://www.nice.com/glossary/abandonment-rate), [3](https://www.geckoboard.com/resources/kpi-examples/call-abandonment-rate/).  
+Recommended because: Sources describe leaving out very short abandons as normal practice, since those callers left before the centre could have answered. ICMI lists the unadjusted rate first and advises against using abandonment as a target on its own. Basis: [1](https://www.callcentrehelper.com/measure-call-abandon-rate-75869.htm), [2](https://www.geckoboard.com/resources/kpi-examples/call-abandonment-rate/), [3](https://www.nice.com/glossary/abandonment-rate).  
 Numerator: [Abandoned contacts](#wfm-0058) less [Short abandons](#wfm-0059).  
 Denominator: [Offered contacts](#wfm-0054) less [Short abandons](#wfm-0059).  
 Unit: proportion.  
@@ -941,7 +941,7 @@ The rate at which employees leave the organization.
 Also called: Annual attrition, Attrition rate.  
 Note: The first source linked treats turnover as a cost to be reduced, which is the usual view. The second qualifies it: some departures are for good reasons, and pushing the figure down is not the same as keeping people engaged. A minority hold that it can be too low, where nobody moves on and there is no room to advance.  
 Note: Turnover is used for the same idea in some organizations and for a different one in others; it is not recorded as a label. Average headcount, unqualified, is ambiguous between the two ways of taking the average. No variant is recommended: only one source read spells out how the average is taken, and none argues for one way over the other.  
-Direction: lower is better. Basis: [1](https://doi.org/10.1287/msom.5.2.79.16071), [2](https://www.icmi.com/resources/2017/the-truth-about-attrition-in-the-contact-center).
+Direction: lower is better. Basis: [1](https://www.icmi.com/resources/2017/the-truth-about-attrition-in-the-contact-center), [2](https://doi.org/10.1287/msom.5.2.79.16071).
 
 #### <a id="wfm-0076"></a><a id="WFM-0076"></a>Attrition: separations over start-and-end average headcount `WFM-0076`
 
@@ -977,7 +977,7 @@ Published definitions: none recorded.
 Whether agents were in the scheduled activity at the scheduled time.  
 Also called: Adherence, Adherence to schedule.  
 Note: Higher is better up to a ceiling a little below the whole shift. Holding agents to all of it means contacts are cut short or left to keep to the clock.  
-Direction: best within a range. Basis: [1](https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm), [2](https://www.verint.com/blog/what-is-schedule-adherence-and-why-is-it-important-in-the-call-center/), [3](https://www.assembled.com/blog/schedule-adherence-finding-the-sweet-spot).
+Direction: best within a range. Basis: [1](https://www.assembled.com/blog/schedule-adherence-finding-the-sweet-spot), [2](https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm), [3](https://www.verint.com/blog/what-is-schedule-adherence-and-why-is-it-important-in-the-call-center/).
 
 #### <a id="wfm-0078"></a><a id="WFM-0078"></a>Schedule adherence: share of the shift in the scheduled activity `WFM-0078` (recommended)
 
@@ -1000,7 +1000,7 @@ Published definitions: 1 exact, 1 close, 0 possible.
 Whether agents spent the scheduled amount of time in scheduled activities, regardless of when.  
 Also called: Conformance.  
 Note: Working less than the scheduled time and working more than it are both departures from the plan.  
-Direction: best within a range. Basis: [1](https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm), [2](https://www.assembled.com/blog/conformance-vs-adherence).
+Direction: best within a range. Basis: [1](https://www.assembled.com/blog/conformance-vs-adherence), [2](https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm).
 
 #### <a id="wfm-0080"></a><a id="WFM-0080"></a>Schedule conformance: by activity, each capped at its schedule `WFM-0080`
 
@@ -1153,7 +1153,7 @@ How much scheduled work is lost because agents are not there when rostered.
 Also called: Absence rate, Unplanned absence rate.  
 Note: Lower is better, with two cautions from the sources: some unplanned absence is unavoidable, so the figure never reaches zero, and a fall can mean people are coming to work ill rather than that absence is being managed better. A low figure for a whole centre can also hide one team with high absence; the trend by team says more than the level.  
 Note: Planned leave is outside it in every contact-centre source read except one platform, where it depends on configuration. Sources split on lateness and leaving early: some count them as absenteeism, others report them separately as tardiness. ICMI publishes no formula, and the WFM Labs wiki gave both forms until 1 December 2026. National statistics use different measures again: persons with an absence over employment, or hours lost over hours usually worked.  
-Direction: lower is better. Basis: [1](https://www.callcentrehelper.com/calculate-absenteeism-132266.htm), [2](https://www.verint.com/blog/how-to-keep-call-center-absenteeism-under-control/), [3](https://www.personneltoday.com/hr/employees-bring-sickness-to-work-as-absence-levels-drop).
+Direction: lower is better. Basis: [1](https://www.callcentrehelper.com/calculate-absenteeism-132266.htm), [2](https://www.personneltoday.com/hr/employees-bring-sickness-to-work-as-absence-levels-drop), [3](https://www.verint.com/blog/how-to-keep-call-center-absenteeism-under-control/).
 
 #### <a id="wfm-0146"></a><a id="WFM-0146"></a>Absenteeism rate: missed shifts in hours over scheduled time `WFM-0146` (recommended)
 
@@ -1192,7 +1192,7 @@ Also called: Overtime percentage.
 Note: Sources disagree on what overtime hours are: hours beyond the scheduled shift, hours beyond contracted hours, hours beyond a legal weekly limit (40 in the United States), or hours paid at a premium. The variants here say how the rate is formed; which hours count as overtime must be stated beside the figure. Overtime planned and added to the roster in advance and overtime worked on the day past the end of a shift are often reported separately.  
 Note: Some overtime is a cheap and flexible way to cover a short gap; a lot of it, week after week, signals that the operation is understaffed, and long weeks are followed by higher absence. Sources cap it rather than minimize it, so the figure is judged against a band. No variant is recommended: none of the contact-centre bodies read publishes an overtime rate, and the forms found come from a vendor and from national statistics.  
 Note: In the partition of paid time, overtime worked on the day and never rostered is the component WFM-0152, under off-schedule paid time. Overtime rostered in advance is part of scheduled time.  
-Direction: best within a range. Basis: [1](https://blog.peopleware.com/forecasting/contact-center-forecasting-fundamentals-part-3), [2](https://www.icmi.com/resources/2025/how-to-build-better-contact-center-attendance-policy), [3](https://www.nice.com/blog/eem-solving-understaffing-without-overtime-pay-2524).
+Direction: best within a range. Basis: [1](https://www.icmi.com/resources/2025/how-to-build-better-contact-center-attendance-policy), [2](https://blog.peopleware.com/forecasting/contact-center-forecasting-fundamentals-part-3), [3](https://www.nice.com/blog/eem-solving-understaffing-without-overtime-pay-2524).
 
 #### <a id="wfm-0150"></a><a id="WFM-0150"></a>Overtime rate: overtime hours over total hours `WFM-0150`
 

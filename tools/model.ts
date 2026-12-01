@@ -22,6 +22,11 @@ export function load(dir = "ontology") {
     fail(s, `${short(p)} must point to a term, not the text "${o.value}"`);
     return false;
   }).map(o => o.value);
+  // Sources in order of authority: ICMI and its founders' texts; COPC; peer-reviewed and statistical
+  // sources; the WFM Labs wiki; then vendors and practitioner sites. Ties keep a stable URL order.
+  const RANK: [RegExp, number][] = [[/icmi\.com|bradcleveland\.com/, 0], [/copc\.com/, 1], [/doi\.org|arxiv\.org|otexts\.com|gerkoole\.com|bls\.gov|pubsonline\.informs/, 2], [/wiki\.wfmlabs\.org/, 3]];
+  const rank = (u: string) => RANK.find(([r]) => r.test(u))?.[1] ?? 4;
+  const sources = (s: string, p: string) => refs(s, p).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
   const XSD = "http://www.w3.org/2001/XMLSchema#";
   // True only for a real boolean true ("true" or "1" typed xsd:boolean). Text that spells true is reported.
   const isTrue = (s: string, p: string) => store.getObjects(s, p, null).some(o => {
@@ -85,7 +90,7 @@ export function load(dir = "ontology") {
     for (const n of [c, ...ancestors(c).path]) { const t = refs(n, WFM + "counts"); if (t.length) return t[0]; }
   };
 
-  return { countsWhat, channelOf, direction, store, problems, fail, values, refs, isTrue, isDate, ofType, label, components, counts, quantities, isComponent, isCount, kind, parent, children, ancestors, within, root, leaves, quantity };
+  return { countsWhat, channelOf, direction, store, problems, fail, values, refs, sources, isTrue, isDate, ofType, label, components, counts, quantities, isComponent, isCount, kind, parent, children, ancestors, within, root, leaves, quantity };
 }
 export type Model = ReturnType<typeof load>;
 
