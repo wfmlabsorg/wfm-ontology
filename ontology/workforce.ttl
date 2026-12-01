@@ -278,7 +278,8 @@ wfm:WFM-0149 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     skos:altLabel "Overtime percentage"@en ;
     skos:definition "How much work is done as overtime: hours beyond what the agent was rostered or contracted to work."@en ;
     skos:scopeNote "Sources disagree on what overtime hours are: hours beyond the scheduled shift, hours beyond contracted hours, hours beyond a legal weekly limit (40 in the United States), or hours paid at a premium. The variants here say how the rate is formed; which hours count as overtime must be stated beside the figure. Overtime planned and added to the roster in advance and overtime worked on the day past the end of a shift are often reported separately."@en ;
-    skos:scopeNote "Some overtime is a cheap and flexible way to cover a short gap; a lot of it, week after week, signals that the operation is understaffed, and long weeks are followed by higher absence. Sources cap it rather than minimize it, so the figure is judged against a band. No variant is recommended: none of the contact-centre bodies read publishes an overtime rate, and the forms found come from a vendor and from national statistics."@en .
+    skos:scopeNote "Some overtime is a cheap and flexible way to cover a short gap; a lot of it, week after week, signals that the operation is understaffed, and long weeks are followed by higher absence. Sources cap it rather than minimize it, so the figure is judged against a band. No variant is recommended: none of the contact-centre bodies read publishes an overtime rate, and the forms found come from a vendor and from national statistics."@en ;
+    skos:scopeNote "In the partition of paid time, overtime worked on the day and never rostered is the component WFM-0152, under off-schedule paid time. Overtime rostered in advance is part of scheduled time."@en .
 
 wfm:WFM-0150 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ;
