@@ -6,6 +6,7 @@
     "check": "bun tools/check.ts",
     "questions": "bun tools/questions.ts",
     "build": "bun tools/build.ts",
+    "wiki": "bun tools/wiki.ts",
     "compare": "bun tools/compare.ts",
     "coverage": "bun tools/coverage.ts",
     "harvest": "bun tools/harvest-wiki.ts"

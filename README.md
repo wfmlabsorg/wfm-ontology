@@ -49,6 +49,10 @@ The rules for adding or changing terms are in [CONTRIBUTING.md](CONTRIBUTING.md)
 
 `bun tools/questions.ts` runs the [competency questions](docs/competency-questions.md) against the ontology and reports which are answered, partly answered, or not yet answerable. Each question is tested on one concrete case, and the run fails if that case stops working. It runs on every pull request.
 
+## Wiki pages
+
+`bun run wiki` generates the reading pages for the WFM Labs wiki into `dist/wiki/`: a hub page, `WFM Ontology`, one page per measure and one per layer, all under `WFM Ontology/`. Each page says it is generated and links back here; nothing is edited on the wiki. The pages are kept apart from the wiki's articles, and the harvest script skips them, so the ontology never cites itself. The script does not publish; publishing is a separate step. `dist/` is not committed, so the pages are always generated fresh from the ontology; CI confirms they generate.
+
 ## Comparing two variants
 
 `bun tools/compare.ts WFM-0036 WFM-0037` says whether two variants are comparable and, if not, which time components or rules differ. `bun tools/compare.ts --measure WFM-0038` compares every pair of one measure's variants.
