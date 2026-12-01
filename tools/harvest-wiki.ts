@@ -30,7 +30,8 @@ const csv = (rows: string[][]) => rows.map(r => r.map(c => /[",\n]/.test(c) ? `"
 
 // 1. Seed pages: articles whose titles name a measure, a time concept or a definitions tool.
 const titles: string[] = (await list("allpages", "ap", "apfilterredir=nonredirects")).map(p => p.title);
-const seeds = titles.filter(t => SEED.test(t)).sort();
+// The ontology's own generated pages are never harvested: the ontology must not cite itself.
+const seeds = titles.filter(t => SEED.test(t) && !/^WFM Ontology(\/|$)/.test(t)).sort();
 await Bun.write("harvest/seed-pages.csv", csv([["title", "url"], ...seeds.map(t => [t, PAGE(t)])]));
 
 // 2. Redirects: each is a name people use for something the wiki files under another title.
