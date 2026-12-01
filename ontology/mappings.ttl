@@ -656,3 +656,184 @@ wfm:DEF-0094 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0064 ;
     dct:source <https://www.icmi.com/files/StudentResourcePage/CCMetrics/Service_Level_Calculations_Handout.pdf> ; wfm:accessed "2026-11-30"^^xsd:date ;
     wfm:unmatched true ;
     skos:note "As printed, a call answered after the threshold counts as met, which does not fit the source's own definition of service level as the share answered within the threshold. WFM-0067 reads the numerator as calls answered within the threshold."@en .
+
+
+# ---- Average speed of answer, absenteeism and overtime (read 2026-12-01) -----
+
+wfm:DEF-0095 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0140 ;
+    wfm:publisher "ICMI" ; wfm:sourceTerm "Average Speed of Answer (ASA)" ;
+    wfm:reading "The queue wait of every answered call, those answered at once counted as zero, added up and divided by answered calls; the clock starts when the call enters the queue"@en ;
+    dct:source <https://www.icmi.com/files/StudentResourcePage/CCF/CCMetricsKPIs.pdf> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0141 ;
+    skos:note "The text gives answered calls as the base; the summary box on the same page divides by total calls. Advises reading it by half-hour."@en .
+
+wfm:DEF-0096 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0140 ;
+    wfm:publisher "ICMI" ; wfm:sourceTerm "Speed of Answer" ;
+    wfm:reading "The delay of all answered contacts, zero delays included, over answered contacts, for every assisted inbound channel"@en ;
+    dct:source <https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0141 .
+
+wfm:DEF-0097 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0140 ;
+    wfm:publisher "ICMI" ; wfm:sourceTerm "Average Speed of Answer (ASA)" ;
+    wfm:reading "The average time in queue across callers, counting those connected at once; presented as a supplement to service level"@en ;
+    dct:source <https://www.icmi.com/resources/2022/average-speed-of-answer-pros-and-cons> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0141 ;
+    skos:note "The base is not stated, nor whether abandons or menu time are included."@en .
+
+wfm:DEF-0098 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0140 ;
+    wfm:publisher "Ger Koole" ; wfm:sourceTerm "Average speed of answer" ;
+    wfm:reading "The mean of waiting times, with the treatment of abandoned calls named as a choice: connected calls only, all calls, or an estimate that treats abandons as unfinished waits"@en ;
+    dct:source <https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:candidate wfm:WFM-0141 , wfm:WFM-0144 ;
+    skos:note "The third option, an estimate of the wait abandoned calls would have had, is not recorded as a variant."@en .
+
+wfm:DEF-0099 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0140 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Average Speed of Answer" ;
+    wfm:reading "Total customer wait over calls answered, the clock starting after the menu; abandoned calls left out"@en ;
+    dct:source <https://www.callcentrehelper.com/average-speed-of-answer-89615.htm> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0141 ;
+    skos:note "The parts match, but the formula on the page multiplies by 100, which does not apply to a duration."@en .
+
+wfm:DEF-0100 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0140 ;
+    wfm:publisher "Peopleware" ; wfm:sourceTerm "Average speed of answer" ;
+    wfm:reading "Wait time of answered calls over answered calls in the period, without abandons or menu time"@en ;
+    dct:source <https://blog.peopleware.com/wfm-strategy/how-wfm-software-improves-your-top-kpis> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0141 .
+
+wfm:DEF-0101 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0140 ;
+    wfm:publisher "NICE" ; wfm:sourceTerm "Average speed of answer" ;
+    wfm:reading "Wait of answered calls from entering the queue, over answered calls"@en ;
+    dct:source <https://www.nice.com/glossary/average-speed-of-answer-asa> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0141 ;
+    skos:note "The worked example on the same page divides by calls received, not calls answered."@en .
+
+wfm:DEF-0102 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0140 ;
+    wfm:publisher "Talkdesk" ; wfm:sourceTerm "Average speed of answer" ;
+    wfm:reading "Queue time plus the time the call rings at the agent, for answered calls, over answered calls; menu time and abandons left out"@en ;
+    dct:source <https://www.talkdesk.com/blog/an-overview-of-average-speed-of-answer-in-the-call-center/> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0142 .
+
+wfm:DEF-0103 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0140 ;
+    wfm:publisher "Dialpad" ; wfm:sourceTerm "Average speed of answer" ;
+    wfm:reading "Queue wait of answered calls, ring time included and menu time left out, over answered calls"@en ;
+    dct:source <https://www.dialpad.com/blog/call-asa-average-speed-of-answer/> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0142 .
+
+wfm:DEF-0104 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0140 ;
+    wfm:publisher "Assembled" ; wfm:sourceTerm "Average speed of answer" ;
+    wfm:reading "The mean time to first response across channels"@en ;
+    dct:source <https://www.assembled.com/wfm-glossary/average-speed-of-answer-asa> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "Framed as first response time across channels; gives neither part and does not mention abandons."@en .
+
+wfm:DEF-0105 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0140 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Average Speed of Answer (ASA)" ;
+    wfm:reading "Wait of answered contacts over answered contacts, measured from entering the queue after the menu; also notes a form measured from the start of the contact and recommends reporting a form with abandons beside it"@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Average_Speed_of_Answer_(ASA)> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0141 ;
+    skos:note "The form measured from the start of the contact is WFM-0143. The form with abandons is named but not defined."@en .
+
+wfm:DEF-0106 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0140 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Average Speed of Answer" ;
+    wfm:reading "The average time a caller waits in queue before being connected to an agent"@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0141 ;
+    skos:note "The base is not stated, nor are abandons."@en .
+
+wfm:DEF-0107 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0145 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Absenteeism Rate" ;
+    wfm:reading "Unscheduled absent hours over total scheduled hours; the prose describes it as the share of scheduled shifts missed, approved leave excluded"@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Contact_Center_Metrics_Glossary> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:candidate wfm:WFM-0146 , wfm:WFM-0147 , wfm:WFM-0148 ;
+    skos:note "The formula counts hours and the prose counts shifts. Whether lateness is in the absent hours is not stated."@en .
+
+wfm:DEF-0108 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0145 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Absenteeism" ;
+    wfm:reading "Unplanned absence from scheduled work, counted as part of unplanned shrinkage; no rate given"@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:candidate wfm:WFM-0146 , wfm:WFM-0147 , wfm:WFM-0148 ;
+    skos:note "Gives no rate, so neither the base nor the treatment of lateness is stated."@en .
+
+wfm:DEF-0109 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0145 ;
+    wfm:publisher "Call Centre Helper" ; wfm:sourceTerm "Absenteeism" ;
+    wfm:reading "Hours lost to unplanned absence, sickness and lateness included, over the scheduled hours of the workforce; paid holiday and jury service left out"@en ;
+    dct:source <https://www.callcentrehelper.com/calculate-absenteeism-132266.htm> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0147 ;
+    skos:note "Leaving early is not mentioned. Called unauthorised absence while counting authorised sick leave."@en .
+
+wfm:DEF-0110 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0145 ;
+    wfm:publisher "Calabrio" ; wfm:sourceTerm "Absenteeism (%)" ;
+    wfm:reading "Scheduled absence time over scheduled contract time, with the absence types counted set by the administrator"@en ;
+    dct:source <https://help.calabrio.com/doc/Content/insights-dataset-dictionary/wfm-scheduled-agent-time.htm> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "Planned and unplanned absence are not separated, so vacation can be in the numerator. Lateness is not in it."@en .
+
+wfm:DEF-0111 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0145 ;
+    wfm:publisher "Peopleware" ; wfm:sourceTerm "Agent absenteeism rate" ;
+    wfm:reading "The share of hours agents are not at work through sickness or unexplained absence"@en ;
+    dct:source <https://blog.peopleware.com/wfm-fundamentals/an-introduction-to-contact-center-kpis> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:candidate wfm:WFM-0146 , wfm:WFM-0147 ;
+    skos:note "The base and the treatment of lateness are not stated."@en .
+
+wfm:DEF-0112 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0145 ;
+    wfm:publisher "US Bureau of Labor Statistics" ; wfm:sourceTerm "Absence rate" ;
+    wfm:reading "Full-time workers who worked short in the week for illness, family or civic reasons, over full-time employment; vacation and holidays excluded"@en ;
+    dct:source <https://www.bls.gov/cps/cpsaat46.htm> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "Counts persons, not time. The same table's lost worktime rate is recorded separately."@en .
+
+wfm:DEF-0113 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0145 ;
+    wfm:publisher "US Bureau of Labor Statistics" ; wfm:sourceTerm "Lost worktime rate" ;
+    wfm:reading "Hours absent over hours usually worked, for full-time workers, for the same reasons as the absence rate"@en ;
+    dct:source <https://www.bls.gov/cps/cpsaat46.htm> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0146 ;
+    skos:note "The base is hours usually worked, not scheduled hours, and only full-time workers are counted."@en .
+
+wfm:DEF-0114 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0145 ;
+    wfm:publisher "UK Office for National Statistics" ; wfm:sourceTerm "Sickness absence rate" ;
+    wfm:reading "Hours lost to sickness or injury over total hours"@en ;
+    dct:source <https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/labourproductivity/articles/sicknessabsenceinthelabourmarket/2022> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0146 ;
+    skos:note "Sickness only, and the base is hours worked across the labour market, not scheduled hours."@en .
+
+wfm:DEF-0115 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0149 ;
+    wfm:publisher "HiveDesk" ; wfm:sourceTerm "Overtime %" ;
+    wfm:reading "Overtime hours over total hours, read weekly"@en ;
+    dct:source <https://www.hivedesk.com/blog/contact-center/how-increase-productivity-with-employee-analytics> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0150 ;
+    skos:note "The source says total hours and does not say whether paid absence is in them; read here as hours worked."@en .
+
+wfm:DEF-0116 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0149 ;
+    wfm:publisher "US Bureau of Labor Statistics" ; wfm:sourceTerm "Average weekly overtime hours" ;
+    wfm:reading "Hours beyond regular hours that earned a premium, summed and divided by all employees, including those with none"@en ;
+    dct:source <https://www.bls.gov/opub/hom/ces/concepts.htm> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0151 ;
+    skos:note "Published for manufacturing."@en .
+
+wfm:DEF-0117 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0149 ;
+    wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Overtime" ;
+    wfm:reading "Hours authorized beyond the schedule to close a staffing gap, split into overtime offered on the day and overtime planned days ahead; to be tracked as hours by week, team and agent"@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Overtime_and_Voluntary_Time_Off_(VTO)_Management> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "Defines overtime hours and the split between planned and same-day overtime; gives no rate."@en .
+
+wfm:DEF-0118 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0149 ;
+    wfm:publisher "Zendesk" ; wfm:sourceTerm "Overtime" ;
+    wfm:reading "Time clocked outside scheduled hours, reported as a duration and as a count of occurrences"@en ;
+    dct:source <https://support.zendesk.com/hc/en-us/articles/6443331680538-WFM-system-report-metrics> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "Measures overtime worked past the schedule, as totals; gives no rate."@en .
+
+wfm:DEF-0119 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0149 ;
+    wfm:publisher "Peopleware" ; wfm:sourceTerm "Overtime" ;
+    wfm:reading "Overtime planned as a share of the capacity needed, sized from how much overtime agents took up in past peaks"@en ;
+    dct:source <https://blog.peopleware.com/forecasting/contact-center-forecasting-fundamentals-part-3> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "The base is required capacity, a planning figure, not hours worked."@en .
+
+wfm:DEF-0120 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0149 ;
+    wfm:publisher "US Department of Labor" ; wfm:sourceTerm "Overtime" ;
+    wfm:reading "Hours actually worked beyond 40 in a fixed workweek, for employees the law covers, paid at no less than one and a half times the regular rate"@en ;
+    dct:source <https://www.dol.gov/agencies/whd/overtime> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:unmatched true ;
+    skos:note "A legal definition of overtime hours; gives no rate. Scheduled and contracted hours play no part."@en .
