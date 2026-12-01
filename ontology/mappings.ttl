@@ -837,3 +837,10 @@ wfm:DEF-0120 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0149 ;
     dct:source <https://www.dol.gov/agencies/whd/overtime> ; wfm:accessed "2026-12-01"^^xsd:date ;
     wfm:unmatched true ;
     skos:note "A legal definition of overtime hours; gives no rate. Scheduled and contracted hours play no part."@en .
+
+wfm:DEF-0121 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0045 ;
+    wfm:publisher "ICMI" ; wfm:sourceTerm "Shrinkage" ;
+    wfm:reading "The amount of time employees are paid but are not available to handle contacts; scheduled staff are base staff divided by one minus the shrinkage factor"@en ;
+    dct:source <https://www.icmi.com/resources/2015/workforce-management-metrics-that-impact-your-organizations-culture> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0046 ;
+    skos:note "Defines the shrinkage time against paid time but states no rate; the paid-time base is read from the definition. Author JaNae Forshee, 2015."@en .

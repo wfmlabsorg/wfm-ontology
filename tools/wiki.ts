@@ -122,11 +122,11 @@ function measureWiki(me: string): string {
 
   out.push("== Recommendation ==", "");
   if (rec.length) for (const v of rec)
-    out.push(`The ontology recommends ${L(v, `'''${m.label(v)}'''`)} (${code(v)}). ${m.values(v, WFM + "recommendedReason")[0] ?? ""}${m.refs(v, WFM + "recommendedBasis").map(R).join("")}`, "",
+    out.push(`The ontology recommends ${L(v, `'''${m.label(v)}'''`)} (${code(v)}). ${m.values(v, WFM + "recommendedReason")[0] ?? ""}${m.sources(v, WFM + "recommendedBasis").map(R).join("")}`, "",
       `A recommendation is an editorial position, not a ruling on the other variants. An operation that reports a different variant is not wrong; it should say which one it reports.`, "");
   else out.push(`The ontology does not recommend a variant of ${lower(m.label(me))}.`, "");
 
-  if (dir) out.push("== Direction ==", "", `${m.label(dir)}.${m.refs(me, WFM + "directionBasis").map(R).join("")}`, "");
+  if (dir) out.push("== Direction ==", "", `${m.label(dir)}.${m.sources(me, WFM + "directionBasis").map(R).join("")}`, "");
 
   out.push("== Each variant ==", "");
   for (const v of vs) {
@@ -145,7 +145,7 @@ function measureWiki(me: string): string {
     if (s.params.size) rows.push(["Depends on", [...s.params].map(t => L(t)).join(", ")]);
     out.push(`{| class="wikitable" style="font-size:92%"`, ...rows.map(([k, x]) => `|-\n! style="text-align:left; width:10em" | ${k}\n| ${x}`), "|}", "");
     for (const n of notes(v)) out.push(n, "");
-    const src = m.refs(v, DCT + "source"); if (src.length) out.push(`Sources: ${src.map(R).join("")}`, "");
+    const src = m.sources(v, DCT + "source"); if (src.length) out.push(`Sources: ${src.map(R).join("")}`, "");
   }
 
   const ds = defsFor(me);
@@ -171,14 +171,16 @@ function quantityWiki(here: string, kind: "time" | "count", intro: string): stri
   const L = linker(here), R = refs();
   const out: string[] = [banner(here), "", intro, "", kind === "time" ? "== The partition ==" : "== The counts ==", ""];
   const all = m.quantities.filter(q => m.kind(q) === kind);
+  const order: string[] = [];
   const walk = (q: string, depth: number) => {
+    order.push(q);
     const plan = m.refs(q, WFM + "planningClass").map(p => m.label(p)).join("");
     out.push(`${"*".repeat(depth + 1)} ${L(q)} ${code(q)}${plan ? ` <small>(${lower(plan)})</small>` : ""}`);
     for (const k of (m.children.get(q) ?? []).sort()) walk(k, depth + 1);
   };
   for (const r of all.filter(q => !m.parent.has(q)).sort()) walk(r, 0);
   out.push("", "== Definitions ==", "");
-  for (const q of all) {
+  for (const q of order) {
     out.push(`=== ${anchor(q)}${m.label(q)} ===`, "", `${one(q, SKOS + "definition")} ${code(q)}`, "");
     const facts: string[] = [];
     if (alt(q).length) facts.push(`Also called: ${alt(q).join(", ")}.`);
@@ -190,7 +192,7 @@ function quantityWiki(here: string, kind: "time" | "count", intro: string): stri
     const used = variants.filter(v => ["numeratorIncludes", "denominatorIncludes", "numeratorExcludes", "denominatorExcludes"].some(pr => m.refs(v, WFM + pr).includes(q)));
     if (used.length) facts.push(`Used by: ${used.map(v => L(v, id(v))).join(", ")}.`);
     out.push(...facts.map(f => `* ${f}`), ...notes(q).map(n => "\n" + n), "");
-    const src = m.refs(q, DCT + "source"); if (src.length) out.push(`Sources: ${src.map(R).join("")}`, "");
+    const src = m.sources(q, DCT + "source"); if (src.length) out.push(`Sources: ${src.map(R).join("")}`, "");
   }
   if (kind === "count") {
     out.push("== Parameters ==", "");

@@ -30,14 +30,16 @@ const out: string[] = ["# Terms", "", "Generated from `ontology/` by `bun tools/
 const tree = (title: string, kind: "time" | "count") => {
   out.push(`## ${title}`, "");
   const roots = m.quantities.filter(q => m.kind(q) === kind && !m.parent.has(q));
+  const order: string[] = [];
   const walk = (q: string, depth: number) => {
+    order.push(q);
     const plan = m.refs(q, WFM + "planningClass").map(short).join("").replace("wfm:", "").toLowerCase();
     out.push(`${"  ".repeat(depth)}- ${link(q)} \`${id(q)}\`${plan ? ` (${plan})` : ""}`);
     for (const k of (m.children.get(q) ?? []).sort()) walk(k, depth + 1);
   };
   for (const r of roots.sort()) walk(r, 0);
   out.push("");
-  for (const q of m.quantities.filter(q => m.kind(q) === kind)) {
+  for (const q of order) {
     out.push(head(q), "", ...body(q));
     const p = m.parent.get(q); if (p) out.push(`Part of: ${link(p)}.`);
     const cw = kind === "count" ? m.countsWhat(q) : undefined; if (cw) out.push(`Counts: ${link(cw)}.`);
@@ -76,12 +78,12 @@ for (const p of m.ofType("Parameter")) out.push(head(p), "", ...body(p), "");
 out.push("## Measures", "");
 const list = (inc: string[], exc: string[]) => inc.map(link).join(" + ") + (exc.length ? " less " + exc.map(link).join(", ") : "");
 for (const me of m.ofType("Measure")) {
-  out.push(head(me), "", ...body(me), `Direction: ${m.label(m.direction(me)!).toLowerCase()}. Basis: ${m.refs(me, WFM + "directionBasis").map((u, i) => `[${i + 1}](${u})`).join(", ")}.`, "");
+  out.push(head(me), "", ...body(me), `Direction: ${m.label(m.direction(me)!).toLowerCase()}. Basis: ${m.sources(me, WFM + "directionBasis").map((u, i) => `[${i + 1}](${u})`).join(", ")}.`, "");
   for (const v of m.ofType("MeasureVariant").filter(v => m.refs(v, WFM + "variantOf").includes(me))) {
     const s = sides(m, v);
     const rec = m.isTrue(v, WFM + "recommended");
     out.push(head(v, "####") + (rec ? " (recommended)" : ""), "", ...body(v));
-    if (rec) out.push(`Recommended because: ${m.values(v, WFM + "recommendedReason")[0]} Basis: ${m.refs(v, WFM + "recommendedBasis").map((u, i) => `[${i + 1}](${u})`).join(", ")}.`);
+    if (rec) out.push(`Recommended because: ${m.values(v, WFM + "recommendedReason")[0]} Basis: ${m.sources(v, WFM + "recommendedBasis").map((u, i) => `[${i + 1}](${u})`).join(", ")}.`);
     if (s.formula.length) out.push(`Formula: ${s.formula[0]}.`);
     else out.push(`Numerator: ${list(s.num.inc, s.num.exc)}.`, `Denominator: ${list(s.den.inc, s.den.exc)}.`);
     const ch = m.refs(v, WFM + "channel"), own = m.refs(v, WFM + "direction");
