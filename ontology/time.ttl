@@ -22,7 +22,7 @@ wfm:WFM-0001 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
 wfm:WFM-0002 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
     wfm:partOf wfm:WFM-0001 ;
     skos:prefLabel "Off-schedule paid time"@en ;
-    skos:definition "Paid time that is not on the roster as working time."@en .
+    skos:definition "Paid time that is not on the roster as working time: paid absence off the roster, and time worked beyond it."@en .
 
 wfm:WFM-0003 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
     wfm:partOf wfm:WFM-0002 ; wfm:planningClass wfm:Planned ;
@@ -45,6 +45,14 @@ wfm:WFM-0006 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
     wfm:partOf wfm:WFM-0002 ; wfm:planningClass wfm:Planned ;
     skos:prefLabel "Off-roster paid training"@en ;
     skos:definition "Paid training days that are not on the roster."@en .
+
+wfm:WFM-0152 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
+    wfm:partOf wfm:WFM-0002 ; wfm:planningClass wfm:Unplanned ;
+    skos:prefLabel "Unscheduled overtime"@en ;
+    skos:altLabel "Unplanned overtime"@en , "Same-day overtime"@en , "Shift extension"@en ;
+    skos:definition "Paid time worked beyond the roster and not added to it: a shift extended on the day, or an extra stint worked without being rostered."@en ;
+    skos:scopeNote "Overtime planned and added to the roster in advance is scheduled time, and its activities fall in the scheduled-time components like any other shift. Only overtime that never reaches the roster sits here."@en ;
+    skos:scopeNote "This component is held as one figure, without its own split into handling, waiting, breaks and so on. Measures built from productive time or in-work time therefore do not see the work done in it, and a measure that takes paid time less productive time, such as shrinkage on paid time, counts it as not available. State the treatment beside any such figure where unscheduled overtime is material."@en .
 
 # ---- Tier 2 ---------------------------------------------------------------
 

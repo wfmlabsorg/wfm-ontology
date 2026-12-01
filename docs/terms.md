@@ -12,6 +12,7 @@ Every term is draft until the first release. Identifiers are permanent once rele
     - [Paid public holiday](#wfm-0004) `WFM-0004` (planned)
     - [Off-schedule paid sick absence](#wfm-0005) `WFM-0005` (unplanned)
     - [Off-roster paid training](#wfm-0006) `WFM-0006` (planned)
+    - [Unscheduled overtime](#wfm-0152) `WFM-0152` (unplanned)
   - [Scheduled time](#wfm-0007) `WFM-0007`
     - [Scheduled-not-logged time](#wfm-0008) `WFM-0008`
       - [Absence against a scheduled shift](#wfm-0009) `WFM-0009` (unplanned)
@@ -47,7 +48,7 @@ Also called: Paid hours, Payroll hours.
 
 ### <a id="wfm-0002"></a><a id="WFM-0002"></a>Off-schedule paid time `WFM-0002`
 
-Paid time that is not on the roster as working time.  
+Paid time that is not on the roster as working time: paid absence off the roster, and time worked beyond it.  
 Part of: [Paid time](#wfm-0001).
 
 ### <a id="wfm-0003"></a><a id="WFM-0003"></a>Paid leave `WFM-0003`
@@ -235,6 +236,14 @@ In-work time on items that are not live conversations, such as email and cases, 
 Also called: Touch time.  
 Part of: [In-work time](#wfm-0027).  
 Channel: [Asynchronous work](#wfm-0101).
+
+### <a id="wfm-0152"></a><a id="WFM-0152"></a>Unscheduled overtime `WFM-0152`
+
+Paid time worked beyond the roster and not added to it: a shift extended on the day, or an extra stint worked without being rostered.  
+Also called: Same-day overtime, Shift extension, Unplanned overtime.  
+Note: Overtime planned and added to the roster in advance is scheduled time, and its activities fall in the scheduled-time components like any other shift. Only overtime that never reaches the roster sits here.  
+Note: This component is held as one figure, without its own split into handling, waiting, breaks and so on. Measures built from productive time or in-work time therefore do not see the work done in it, and a measure that takes paid time less productive time, such as shrinkage on paid time, counts it as not available. State the treatment beside any such figure where unscheduled overtime is material.  
+Part of: [Off-schedule paid time](#wfm-0002).
 
 ## Counts
 
@@ -736,6 +745,7 @@ Direction: best within a range. Basis: [1](https://www.gerkoole.com/CCO/download
 #### <a id="wfm-0046"></a><a id="WFM-0046"></a>Shrinkage: on paid time `WFM-0046` (recommended)
 
 Paid time less productive time, divided by paid time.  
+Note: Unscheduled overtime (WFM-0152) is in paid time but not in productive time, so as written it counts as not available. Where it is material, state whether it was left in or taken out of both parts.  
 Recommended because: Sources treat shrinkage as the share of paid time not available for contacts, counting leave and holidays as well as training, coaching and meetings. Some vendors divide by scheduled time instead. Basis: [1](https://www.callcentrehelper.com/how-to-calculate-contact-centre-shrinkage-90353.htm), [2](https://blog.peopleware.com/wfm-fundamentals/occupancy-utilization-productivity-whats-the-difference), [3](https://arxiv.org/abs/2101.10122).  
 Numerator: [Paid time](#wfm-0001) less [Productive time](#wfm-0025).  
 Denominator: [Paid time](#wfm-0001).  
@@ -1175,6 +1185,7 @@ How much work is done as overtime: hours beyond what the agent was rostered or c
 Also called: Overtime percentage.  
 Note: Sources disagree on what overtime hours are: hours beyond the scheduled shift, hours beyond contracted hours, hours beyond a legal weekly limit (40 in the United States), or hours paid at a premium. The variants here say how the rate is formed; which hours count as overtime must be stated beside the figure. Overtime planned and added to the roster in advance and overtime worked on the day past the end of a shift are often reported separately.  
 Note: Some overtime is a cheap and flexible way to cover a short gap; a lot of it, week after week, signals that the operation is understaffed, and long weeks are followed by higher absence. Sources cap it rather than minimize it, so the figure is judged against a band. No variant is recommended: none of the contact-centre bodies read publishes an overtime rate, and the forms found come from a vendor and from national statistics.  
+Note: In the partition of paid time, overtime worked on the day and never rostered is the component WFM-0152, under off-schedule paid time. Overtime rostered in advance is part of scheduled time.  
 Direction: best within a range. Basis: [1](https://blog.peopleware.com/forecasting/contact-center-forecasting-fundamentals-part-3), [2](https://www.icmi.com/resources/2025/how-to-build-better-contact-center-attendance-policy), [3](https://www.nice.com/blog/eem-solving-understaffing-without-overtime-pay-2524).
 
 #### <a id="wfm-0150"></a><a id="WFM-0150"></a>Overtime rate: overtime hours over total hours `WFM-0150`

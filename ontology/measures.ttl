@@ -190,6 +190,7 @@ wfm:WFM-0046 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:recommendedBasis <https://www.callcentrehelper.com/how-to-calculate-contact-centre-shrinkage-90353.htm> , <https://arxiv.org/abs/2101.10122> , <https://blog.peopleware.com/wfm-fundamentals/occupancy-utilization-productivity-whats-the-difference> ;
     skos:prefLabel "Shrinkage: on paid time"@en ;
     skos:definition "Paid time less productive time, divided by paid time."@en ;
+    skos:scopeNote "Unscheduled overtime (WFM-0152) is in paid time but not in productive time, so as written it counts as not available. Where it is material, state whether it was left in or taken out of both parts."@en ;
     wfm:numeratorIncludes wfm:WFM-0001 ; wfm:numeratorExcludes wfm:WFM-0025 ;
     wfm:denominatorIncludes wfm:WFM-0001 ;
     wfm:rollUp wfm:RatioOfSums ;
