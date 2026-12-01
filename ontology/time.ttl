@@ -52,7 +52,7 @@ wfm:WFM-0152 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
     skos:altLabel "Unplanned overtime"@en , "Same-day overtime"@en , "Shift extension"@en ;
     skos:definition "Paid time worked beyond the roster and not added to it: a shift extended on the day, or an extra stint worked without being rostered."@en ;
     skos:scopeNote "Overtime planned and added to the roster in advance is scheduled time, and its activities fall in the scheduled-time components like any other shift. Only overtime that never reaches the roster sits here."@en ;
-    skos:scopeNote "This component is held as one figure, without its own split into handling, waiting, breaks and so on. Measures built from productive time or in-work time therefore do not see the work done in it, and a measure that takes paid time less productive time, such as shrinkage on paid time, counts it as not available. State the treatment beside any such figure where unscheduled overtime is material."@en .
+    skos:scopeNote "This component is held as one figure, without its own split into handling, waiting, breaks and so on. Measures built from productive time or in-work time therefore do not see the work done in it, and a measure that takes paid time less productive time counts it as not available unless it is taken out. Shrinkage on paid time (WFM-0046, WFM-0049) takes it out of both parts; utilization over paid time does not, so state the treatment beside such a figure where unscheduled overtime is material."@en .
 
 # ---- Tier 2 ---------------------------------------------------------------
 

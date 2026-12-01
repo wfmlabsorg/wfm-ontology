@@ -242,7 +242,7 @@ Channel: [Asynchronous work](#wfm-0101).
 Paid time worked beyond the roster and not added to it: a shift extended on the day, or an extra stint worked without being rostered.  
 Also called: Same-day overtime, Shift extension, Unplanned overtime.  
 Note: Overtime planned and added to the roster in advance is scheduled time, and its activities fall in the scheduled-time components like any other shift. Only overtime that never reaches the roster sits here.  
-Note: This component is held as one figure, without its own split into handling, waiting, breaks and so on. Measures built from productive time or in-work time therefore do not see the work done in it, and a measure that takes paid time less productive time, such as shrinkage on paid time, counts it as not available. State the treatment beside any such figure where unscheduled overtime is material.  
+Note: This component is held as one figure, without its own split into handling, waiting, breaks and so on. Measures built from productive time or in-work time therefore do not see the work done in it, and a measure that takes paid time less productive time counts it as not available unless it is taken out. Shrinkage on paid time (WFM-0046, WFM-0049) takes it out of both parts; utilization over paid time does not, so state the treatment beside such a figure where unscheduled overtime is material.  
 Part of: [Off-schedule paid time](#wfm-0002).
 
 ## Counts
@@ -744,11 +744,11 @@ Direction: best within a range. Basis: [1](https://www.gerkoole.com/CCO/download
 
 #### <a id="wfm-0046"></a><a id="WFM-0046"></a>Shrinkage: on paid time `WFM-0046` (recommended)
 
-Paid time less productive time, divided by paid time.  
-Note: Unscheduled overtime (WFM-0152) is in paid time but not in productive time, so as written it counts as not available. Where it is material, state whether it was left in or taken out of both parts.  
+Paid time less productive time, divided by paid time. Unscheduled overtime is left out of both parts.  
+Note: Unscheduled overtime (WFM-0152) is time worked, not time away, but it carries no split into productive and other time; left in, it would count as not available and push shrinkage up whenever overtime is worked. This project takes it out of both parts. Sources do not address it.  
 Recommended because: Sources treat shrinkage as the share of paid time not available for contacts, counting leave and holidays as well as training, coaching and meetings. Some vendors divide by scheduled time instead. Basis: [1](https://www.callcentrehelper.com/how-to-calculate-contact-centre-shrinkage-90353.htm), [2](https://blog.peopleware.com/wfm-fundamentals/occupancy-utilization-productivity-whats-the-difference), [3](https://arxiv.org/abs/2101.10122).  
-Numerator: [Paid time](#wfm-0001) less [Productive time](#wfm-0025).  
-Denominator: [Paid time](#wfm-0001).  
+Numerator: [Paid time](#wfm-0001) less [Productive time](#wfm-0025), [Unscheduled overtime](#wfm-0152).  
+Denominator: [Paid time](#wfm-0001) less [Unscheduled overtime](#wfm-0152).  
 Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: 1 exact, 4 close, 0 possible.
@@ -775,10 +775,10 @@ Published definitions: none recorded.
 
 #### <a id="wfm-0049"></a><a id="WFM-0049"></a>Shrinkage: on paid time, enabling time left out `WFM-0049`
 
-Paid time less productive time, training, coaching and meetings, divided by paid time. Scheduled enabling activity is not treated as shrinkage.  
+Paid time less productive time, training, coaching and meetings, divided by paid time. Scheduled enabling activity is not treated as shrinkage, and unscheduled overtime is left out of both parts.  
 Note: The complement of the productive-and-enabling utilization variant.  
-Numerator: [Paid time](#wfm-0001) less [Productive time](#wfm-0025), [Training](#wfm-0018), [Coaching](#wfm-0019), [Meeting](#wfm-0020).  
-Denominator: [Paid time](#wfm-0001).  
+Numerator: [Paid time](#wfm-0001) less [Productive time](#wfm-0025), [Training](#wfm-0018), [Coaching](#wfm-0019), [Meeting](#wfm-0020), [Unscheduled overtime](#wfm-0152).  
+Denominator: [Paid time](#wfm-0001) less [Unscheduled overtime](#wfm-0152).  
 Unit: proportion.  
 Roll-up: Ratio of sums.  
 Published definitions: none recorded.

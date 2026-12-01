@@ -189,10 +189,10 @@ wfm:WFM-0046 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:recommendedReason "Sources treat shrinkage as the share of paid time not available for contacts, counting leave and holidays as well as training, coaching and meetings. Some vendors divide by scheduled time instead."@en ;
     wfm:recommendedBasis <https://www.callcentrehelper.com/how-to-calculate-contact-centre-shrinkage-90353.htm> , <https://arxiv.org/abs/2101.10122> , <https://blog.peopleware.com/wfm-fundamentals/occupancy-utilization-productivity-whats-the-difference> ;
     skos:prefLabel "Shrinkage: on paid time"@en ;
-    skos:definition "Paid time less productive time, divided by paid time."@en ;
-    skos:scopeNote "Unscheduled overtime (WFM-0152) is in paid time but not in productive time, so as written it counts as not available. Where it is material, state whether it was left in or taken out of both parts."@en ;
-    wfm:numeratorIncludes wfm:WFM-0001 ; wfm:numeratorExcludes wfm:WFM-0025 ;
-    wfm:denominatorIncludes wfm:WFM-0001 ;
+    skos:definition "Paid time less productive time, divided by paid time. Unscheduled overtime is left out of both parts."@en ;
+    skos:scopeNote "Unscheduled overtime (WFM-0152) is time worked, not time away, but it carries no split into productive and other time; left in, it would count as not available and push shrinkage up whenever overtime is worked. This project takes it out of both parts. Sources do not address it."@en ;
+    wfm:numeratorIncludes wfm:WFM-0001 ; wfm:numeratorExcludes wfm:WFM-0025 , wfm:WFM-0152 ;
+    wfm:denominatorIncludes wfm:WFM-0001 ; wfm:denominatorExcludes wfm:WFM-0152 ;
     wfm:rollUp wfm:RatioOfSums ;
     dct:source <https://wiki.wfmlabs.org/wiki/Shrinkage> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
 
@@ -222,10 +222,10 @@ wfm:WFM-0049 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0045 ;
     skos:prefLabel "Shrinkage: on paid time, enabling time left out"@en ;
-    skos:definition "Paid time less productive time, training, coaching and meetings, divided by paid time. Scheduled enabling activity is not treated as shrinkage."@en ;
+    skos:definition "Paid time less productive time, training, coaching and meetings, divided by paid time. Scheduled enabling activity is not treated as shrinkage, and unscheduled overtime is left out of both parts."@en ;
     wfm:numeratorIncludes wfm:WFM-0001 ;
-    wfm:numeratorExcludes wfm:WFM-0025 , wfm:WFM-0018 , wfm:WFM-0019 , wfm:WFM-0020 ;
-    wfm:denominatorIncludes wfm:WFM-0001 ;
+    wfm:numeratorExcludes wfm:WFM-0025 , wfm:WFM-0018 , wfm:WFM-0019 , wfm:WFM-0020 , wfm:WFM-0152 ;
+    wfm:denominatorIncludes wfm:WFM-0001 ; wfm:denominatorExcludes wfm:WFM-0152 ;
     wfm:rollUp wfm:RatioOfSums ;
     skos:scopeNote "The complement of the productive-and-enabling utilization variant."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Agent_Utilization_vs_Occupancy_Definitions_and_Tradeoffs> .
