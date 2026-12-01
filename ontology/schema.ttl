@@ -225,6 +225,10 @@ wfm:TimePerContact a wfm:Unit ;
     skos:prefLabel "Time per contact"@en ;
     skos:definition "A duration for each contact, stated in seconds or minutes."@en .
 
+wfm:TimePerEmployee a wfm:Unit ;
+    skos:prefLabel "Time per employee"@en ;
+    skos:definition "A duration for each employee in the period, stated in hours."@en .
+
 wfm:UnitOfForecastQuantity a wfm:Unit ;
     skos:prefLabel "Unit of the forecast quantity"@en ;
     skos:definition "The same unit as the thing being forecast: contacts when volume is forecast, seconds when handle time is."@en .

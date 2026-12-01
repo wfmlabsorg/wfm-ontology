@@ -219,3 +219,82 @@ wfm:WFM-0138 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:formula "100 times (f(t) - y(t)) / y(t), for each period t" ;
     skos:scopeNote "The sign runs the other way from e(t): a positive figure means the forecast was high. Undefined when an actual is zero."@en ;
     dct:source <https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf> .
+
+# ---- Absenteeism ----------------------------------------------------------
+
+wfm:WFM-0145 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:direction wfm:LowerIsBetter ;
+    wfm:directionBasis <https://www.callcentrehelper.com/calculate-absenteeism-132266.htm> , <https://www.verint.com/blog/how-to-keep-call-center-absenteeism-under-control/> , <https://www.personneltoday.com/hr/employees-bring-sickness-to-work-as-absence-levels-drop> ;
+    skos:prefLabel "Absenteeism rate"@en ;
+    skos:altLabel "Absence rate"@en , "Unplanned absence rate"@en ;
+    skos:definition "How much scheduled work is lost because agents are not there when rostered."@en ;
+    skos:scopeNote "Lower is better, with two cautions from the sources: some unplanned absence is unavoidable, so the figure never reaches zero, and a fall can mean people are coming to work ill rather than that absence is being managed better. A low figure for a whole centre can also hide one team with high absence; the trend by team says more than the level."@en ;
+    skos:scopeNote "Planned leave is outside it in every contact-centre source read except one platform, where it depends on configuration. Sources split on lateness and leaving early: some count them as absenteeism, others report them separately as tardiness. No variant is recommended: the split on lateness is real, ICMI publishes no formula, and the WFM Labs wiki gives both forms on different pages. National statistics use different measures again: persons with an absence over employment, or hours lost over hours usually worked."@en .
+
+wfm:WFM-0146 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:variantOf wfm:WFM-0145 ;
+    skos:prefLabel "Absenteeism rate: missed shifts in hours over scheduled time"@en ;
+    skos:definition "Scheduled time on shifts the agent did not work at all, divided by scheduled time. Late starts and early finishes are in neither the numerator nor a separate term; they count as scheduled time worked short."@en ;
+    wfm:numeratorIncludes wfm:WFM-0009 ;
+    wfm:denominatorIncludes wfm:WFM-0007 ;
+    wfm:rollUp wfm:RatioOfSums ;
+    skos:scopeNote "Unpaid absence is counted here as scheduled time missed, although it is not paid; where payroll hours are the base it drops out of both parts."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Contact_Center_Metrics_Glossary> , <https://wiki.wfmlabs.org/wiki/Shrinkage> .
+
+wfm:WFM-0147 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:variantOf wfm:WFM-0145 ;
+    skos:prefLabel "Absenteeism rate: absence, late starts and early finishes over scheduled time"@en ;
+    skos:definition "Scheduled time the agent was not signed in, whether from a missed shift, a late start or an early finish, divided by scheduled time."@en ;
+    wfm:numeratorIncludes wfm:WFM-0008 ;
+    wfm:denominatorIncludes wfm:WFM-0007 ;
+    wfm:rollUp wfm:RatioOfSums ;
+    skos:scopeNote "Counts any scheduled time not signed in, so a platform outage that keeps agents logged out also lands here unless it is coded separately."@en ;
+    dct:source <https://www.callcentrehelper.com/calculate-absenteeism-132266.htm> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
+
+wfm:WFM-0148 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:variantOf wfm:WFM-0145 ;
+    skos:prefLabel "Absenteeism rate: missed shifts over scheduled shifts"@en ;
+    skos:definition "The number of scheduled shifts not worked at all for unplanned reasons, divided by the number of scheduled shifts."@en ;
+    wfm:formula "M divided by S; M is the number of scheduled shifts in the period the agent did not work at all for unplanned reasons, and S is the number of scheduled shifts in the period" ;
+    wfm:rollUp wfm:RatioOfSums ;
+    skos:scopeNote "Counts shifts, not hours, so a missed short shift weighs the same as a missed long one. The wiki page that gives this form in its definition gives the hours form in its formula."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Contact_Center_Metrics_Glossary> .
+
+# ---- Overtime -------------------------------------------------------------
+# Overtime cuts across the partition of paid time: overtime added to the roster in advance is
+# scheduled time, while time worked past the end of the schedule has no place in the partition
+# yet. The variants therefore carry their formulas as text. Placing unscheduled worked time in
+# the partition is an open question for the maintainer.
+
+wfm:WFM-0149 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:direction wfm:BestInRange ;
+    wfm:directionBasis <https://blog.peopleware.com/forecasting/contact-center-forecasting-fundamentals-part-3> , <https://www.icmi.com/resources/2025/how-to-build-better-contact-center-attendance-policy> , <https://www.nice.com/blog/eem-solving-understaffing-without-overtime-pay-2524> ;
+    skos:prefLabel "Overtime rate"@en ;
+    skos:altLabel "Overtime percentage"@en ;
+    skos:definition "How much work is done as overtime: hours beyond what the agent was rostered or contracted to work."@en ;
+    skos:scopeNote "Sources disagree on what overtime hours are: hours beyond the scheduled shift, hours beyond contracted hours, hours beyond a legal weekly limit (40 in the United States), or hours paid at a premium. The variants here say how the rate is formed; which hours count as overtime must be stated beside the figure. Overtime planned and added to the roster in advance and overtime worked on the day past the end of a shift are often reported separately."@en ;
+    skos:scopeNote "Some overtime is a cheap and flexible way to cover a short gap; a lot of it, week after week, signals that the operation is understaffed, and long weeks are followed by higher absence. Sources cap it rather than minimize it, so the figure is judged against a band. No variant is recommended: none of the contact-centre bodies read publishes an overtime rate, and the forms found come from a vendor and from national statistics."@en .
+
+wfm:WFM-0150 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:variantOf wfm:WFM-0149 ;
+    skos:prefLabel "Overtime rate: overtime hours over total hours"@en ;
+    skos:definition "Hours worked as overtime in the period, divided by all hours worked or paid in the period, overtime included."@en ;
+    wfm:formula "O divided by H; O is the hours worked as overtime in the period and H is all hours in the period, overtime included" ;
+    wfm:rollUp wfm:RatioOfSums ;
+    skos:scopeNote "The source reads it weekly and treats a high share held over several weeks as a structural staffing gap rather than a passing one."@en ;
+    dct:source <https://www.hivedesk.com/blog/contact-center/how-increase-productivity-with-employee-analytics> .
+
+wfm:WFM-0151 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:TimePerEmployee ;
+    wfm:variantOf wfm:WFM-0149 ;
+    skos:prefLabel "Overtime rate: average overtime hours per employee"@en ;
+    skos:altLabel "Average overtime hours"@en ;
+    skos:definition "Overtime hours in the period divided by the number of employees, including those who worked none."@en ;
+    wfm:formula "O divided by E; O is the overtime hours in the period and E is the number of employees, counting those with no overtime" ;
+    wfm:rollUp wfm:RecomputeOverPeriods ;
+    skos:scopeNote "The national statistics that use this form count as overtime only hours paid at a premium beyond the normal day or week."@en ;
+    dct:source <https://www.bls.gov/opub/hom/ces/concepts.htm> .
