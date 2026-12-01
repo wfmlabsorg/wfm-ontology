@@ -90,9 +90,9 @@ wfm:WFM-0039 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:variantOf wfm:WFM-0038 ;
     skos:prefLabel "Utilization: in-work time over paid time"@en ;
     skos:altLabel "Financial utilization"@en ;
-    skos:definition "In-work time divided by paid time: of every hour paid for, how much was the work."@en ;
+    skos:definition "In-work time divided by paid time: of every hour paid for, how much was the work. Unscheduled overtime is left out of the base."@en ;
     wfm:numeratorIncludes wfm:WFM-0027 ;
-    wfm:denominatorIncludes wfm:WFM-0001 ;
+    wfm:denominatorIncludes wfm:WFM-0001 ; wfm:denominatorExcludes wfm:WFM-0152 ;
     wfm:rollUp wfm:RatioOfSums ;
     dct:source <https://wiki.wfmlabs.org/wiki/Occupancy_and_the_Three_Utilizations> , <https://wiki.wfmlabs.org/wiki/Occupancy> .
 
@@ -100,9 +100,9 @@ wfm:WFM-0040 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0038 ;
     skos:prefLabel "Utilization: productive time over paid time"@en ;
-    skos:definition "In-work time plus available-idle time, divided by paid time. Equal to one minus shrinkage on a paid basis."@en ;
+    skos:definition "In-work time plus available-idle time, divided by paid time. Equal to one minus shrinkage on a paid basis. Unscheduled overtime is left out of the base."@en ;
     wfm:numeratorIncludes wfm:WFM-0025 ;
-    wfm:denominatorIncludes wfm:WFM-0001 ;
+    wfm:denominatorIncludes wfm:WFM-0001 ; wfm:denominatorExcludes wfm:WFM-0152 ;
     wfm:rollUp wfm:RatioOfSums ;
     dct:source <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
 
@@ -110,9 +110,9 @@ wfm:WFM-0041 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0038 ;
     skos:prefLabel "Utilization: productive and enabling time over paid time"@en ;
-    skos:definition "In-work time, available-idle time, training, coaching and meetings, divided by paid time."@en ;
+    skos:definition "In-work time, available-idle time, training, coaching and meetings, divided by paid time. Unscheduled overtime is left out of the base."@en ;
     wfm:numeratorIncludes wfm:WFM-0025 , wfm:WFM-0018 , wfm:WFM-0019 , wfm:WFM-0020 ;
-    wfm:denominatorIncludes wfm:WFM-0001 ;
+    wfm:denominatorIncludes wfm:WFM-0001 ; wfm:denominatorExcludes wfm:WFM-0152 ;
     wfm:rollUp wfm:RatioOfSums ;
     skos:scopeNote "The source lists training, meetings, huddles and other legitimate auxiliary activities. Which auxiliary activities count is read here as training, coaching and meetings."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Agent_Utilization_vs_Occupancy_Definitions_and_Tradeoffs> .
@@ -156,9 +156,9 @@ wfm:WFM-0094 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0038 ;
     skos:prefLabel "Utilization: logged-in time over paid time"@en ;
-    skos:definition "Logged-in time divided by paid time. Waiting, breaks and training while signed in all count as utilized; leave and absence do not."@en ;
+    skos:definition "Logged-in time divided by paid time. Waiting, breaks and training while signed in all count as utilized; leave and absence do not. Unscheduled overtime is left out of the base."@en ;
     wfm:numeratorIncludes wfm:WFM-0012 ;
-    wfm:denominatorIncludes wfm:WFM-0001 ;
+    wfm:denominatorIncludes wfm:WFM-0001 ; wfm:denominatorExcludes wfm:WFM-0152 ;
     wfm:rollUp wfm:RatioOfSums ;
     dct:source <https://support.zendesk.com/hc/en-us/articles/6443376913818-Custom-report-metrics> .
 
@@ -166,9 +166,9 @@ wfm:WFM-0136 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0038 ;
     skos:prefLabel "Utilization: in-work and enabling time over paid time"@en ;
-    skos:definition "In-work time plus training, coaching and meetings, divided by paid time. Waiting for contacts does not count as utilized, and nothing is taken out of the base."@en ;
+    skos:definition "In-work time plus training, coaching and meetings, divided by paid time. Waiting for contacts does not count as utilized, and nothing is taken out of the base. Unscheduled overtime is left out of the base."@en ;
     wfm:numeratorIncludes wfm:WFM-0027 , wfm:WFM-0018 , wfm:WFM-0019 , wfm:WFM-0020 ;
-    wfm:denominatorIncludes wfm:WFM-0001 ;
+    wfm:denominatorIncludes wfm:WFM-0001 ; wfm:denominatorExcludes wfm:WFM-0152 ;
     wfm:rollUp wfm:RatioOfSums ;
     skos:scopeNote "The source counts handling time and other productive activity. Other productive activity is read here as training, coaching and meetings."@en ;
     dct:source <https://blog.peopleware.com/wfm-fundamentals/occupancy-utilization-productivity-whats-the-difference> .
