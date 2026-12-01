@@ -1136,13 +1136,14 @@ Published definitions: 0 exact, 0 close, 1 possible.
 How much scheduled work is lost because agents are not there when rostered.  
 Also called: Absence rate, Unplanned absence rate.  
 Note: Lower is better, with two cautions from the sources: some unplanned absence is unavoidable, so the figure never reaches zero, and a fall can mean people are coming to work ill rather than that absence is being managed better. A low figure for a whole centre can also hide one team with high absence; the trend by team says more than the level.  
-Note: Planned leave is outside it in every contact-centre source read except one platform, where it depends on configuration. Sources split on lateness and leaving early: some count them as absenteeism, others report them separately as tardiness. No variant is recommended: the split on lateness is real, ICMI publishes no formula, and the WFM Labs wiki gives both forms on different pages. National statistics use different measures again: persons with an absence over employment, or hours lost over hours usually worked.  
+Note: Planned leave is outside it in every contact-centre source read except one platform, where it depends on configuration. Sources split on lateness and leaving early: some count them as absenteeism, others report them separately as tardiness. ICMI publishes no formula, and the WFM Labs wiki gives both forms on different pages. National statistics use different measures again: persons with an absence over employment, or hours lost over hours usually worked.  
 Direction: lower is better. Basis: [1](https://www.callcentrehelper.com/calculate-absenteeism-132266.htm), [2](https://www.verint.com/blog/how-to-keep-call-center-absenteeism-under-control/), [3](https://www.personneltoday.com/hr/employees-bring-sickness-to-work-as-absence-levels-drop).
 
-#### <a id="wfm-0146"></a><a id="WFM-0146"></a>Absenteeism rate: missed shifts in hours over scheduled time `WFM-0146`
+#### <a id="wfm-0146"></a><a id="WFM-0146"></a>Absenteeism rate: missed shifts in hours over scheduled time `WFM-0146` (recommended)
 
 Scheduled time on shifts the agent did not work at all, divided by scheduled time. Late starts and early finishes are in neither the numerator nor a separate term; they count as scheduled time worked short.  
 Note: Both parts are paid time. A missed shift that is not paid is outside the partition of paid time and so in neither part; an operation that wants unpaid absence counted must report it beside this figure.  
+Recommended because: It measures absence and nothing else: whole shifts not worked, in hours, over scheduled hours. Lateness and leaving early are usually tracked as their own line, tardiness, so keeping them out stops one figure hiding two problems. National statistics measure hours lost against hours usually worked in the same way. Some practitioner sources fold lateness in; that form is kept as a variant. Basis: [1](https://wiki.wfmlabs.org/wiki/Contact_Center_Metrics_Glossary), [2](https://www.bls.gov/cps/cpsaat46.htm), [3](https://wiki.wfmlabs.org/wiki/Shrinkage).  
 Numerator: [Absence against a scheduled shift](#wfm-0009).  
 Denominator: [Scheduled time](#wfm-0007).  
 Unit: proportion.  
