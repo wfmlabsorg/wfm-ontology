@@ -122,7 +122,8 @@ wfm:WFM-0042 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:variantOf wfm:WFM-0038 ;
     skos:prefLabel "Utilization: in-work time over workable time"@en ;
     skos:altLabel "Operational utilization"@en ;
-    skos:definition "In-work time divided by paid time less off-schedule paid time, breaks and meals: of the hours people could have worked, how much was the work."@en ;
+    skos:definition "In-work time divided by paid time less off-schedule paid time, breaks and meals: of the rostered hours people could have worked, how much was the work."@en ;
+    skos:scopeNote "Off-schedule paid time includes unscheduled overtime, which is time worked. It is out of the base because the numerator does not hold the work done in it either."@en ;
     wfm:numeratorIncludes wfm:WFM-0027 ;
     wfm:denominatorIncludes wfm:WFM-0001 ;
     wfm:denominatorExcludes wfm:WFM-0002 , wfm:WFM-0016 , wfm:WFM-0017 ;
@@ -166,7 +167,7 @@ wfm:WFM-0136 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0038 ;
     skos:prefLabel "Utilization: in-work and enabling time over paid time"@en ;
-    skos:definition "In-work time plus training, coaching and meetings, divided by paid time. Waiting for contacts does not count as utilized, and nothing is taken out of the base. Unscheduled overtime is left out of the base."@en ;
+    skos:definition "In-work time plus training, coaching and meetings, divided by paid time. Waiting for contacts does not count as utilized, and only unscheduled overtime is taken out of the base."@en ;
     wfm:numeratorIncludes wfm:WFM-0027 , wfm:WFM-0018 , wfm:WFM-0019 , wfm:WFM-0020 ;
     wfm:denominatorIncludes wfm:WFM-0001 ; wfm:denominatorExcludes wfm:WFM-0152 ;
     wfm:rollUp wfm:RatioOfSums ;

@@ -18,7 +18,7 @@ wfm:things a skos:ConceptScheme ;
 wfm:WFM-0104 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
     skos:prefLabel "Agent"@en ;
     skos:altLabel "Representative"@en , "Advisor"@en , "Customer service representative"@en , "CSR"@en ;
-    skos:definition "A person employed to handle contacts."@en ;
+    skos:definition "A person who handles contacts, whether employed by the operation or by an outsourcing partner."@en ;
     skos:scopeNote "Software that handles contacts without a person is not an agent in this sense and is not yet recorded."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
 
@@ -182,7 +182,7 @@ wfm:WFM-0129 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" 
 
 wfm:WFM-0130 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
     skos:prefLabel "is counted as"@en ;
-    skos:definition "Time an agent spends in the state is counted in the time component. Each stretch of time in a state is counted in exactly one leaf time component. The state usually settles which; where it does not, the schedule does: time in a break state up to the scheduled length is break, and time beyond it is break overrun."@en ;
+    skos:definition "Time an agent spends in the state is counted in the time component. Each stretch of time in a state is counted in exactly one leaf time component. The state usually settles which; where it does not, the schedule does: time in a break state up to the scheduled length is break, and time beyond it is break overrun. Time outside the roster is counted as unscheduled overtime, whatever the state."@en ;
     skos:scopeNote "This is the mapping an operation makes from its own state and reason codes to the time components. Until it is made, figures from two platforms cannot be compared."@en ;
     schema:domainIncludes wfm:WFM-0112 ; schema:rangeIncludes wfm:TimeComponent ;
     dct:source <https://wiki.wfmlabs.org/wiki/Agent_State_Taxonomy_and_Activity_Codes> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .

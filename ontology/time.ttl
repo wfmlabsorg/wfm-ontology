@@ -43,7 +43,8 @@ wfm:WFM-0005 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
 
 wfm:WFM-0006 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
     wfm:partOf wfm:WFM-0002 ; wfm:planningClass wfm:Planned ;
-    skos:prefLabel "Off-roster paid training"@en ;
+    skos:prefLabel "Off-schedule paid training"@en ;
+    skos:altLabel "Off-roster paid training"@en ;
     skos:definition "Paid training days that are not on the roster."@en .
 
 wfm:WFM-0152 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
@@ -60,7 +61,8 @@ wfm:WFM-0007 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
     wfm:partOf wfm:WFM-0001 ;
     skos:prefLabel "Scheduled time"@en ;
     skos:altLabel "Scheduled hours"@en , "Rostered time"@en , "Rostered hours"@en ;
-    skos:definition "The hours the agent is rostered to work, across all scheduled activities."@en .
+    skos:definition "The paid hours the agent is rostered to work, across all scheduled activities."@en ;
+    skos:scopeNote "A rostered shift that is missed and not paid is outside paid time, and so outside scheduled time in this sense. An operation that tracks unpaid absence reports it beside the partition."@en .
 
 wfm:WFM-0008 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
     wfm:partOf wfm:WFM-0007 ;
@@ -71,7 +73,7 @@ wfm:WFM-0009 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
     wfm:partOf wfm:WFM-0008 ; wfm:planningClass wfm:Unplanned ;
     skos:prefLabel "Absence against a scheduled shift"@en ;
     skos:altLabel "Absenteeism"@en , "Unplanned absence"@en , "No-show"@en ;
-    skos:definition "A scheduled shift the agent did not work at all."@en ;
+    skos:definition "Scheduled time on shifts the agent did not work at all."@en ;
     skos:scopeNote "A shift that was started late or left early is counted under late start or early finish, not here."@en .
 
 wfm:WFM-0010 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
@@ -92,7 +94,8 @@ wfm:WFM-0012 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
     wfm:partOf wfm:WFM-0007 ;
     skos:prefLabel "Logged-in time"@en ;
     skos:altLabel "Login time"@en , "Signed-in time"@en , "Staffed time"@en ;
-    skos:definition "The hours the agent was signed in to a work platform."@en .
+    skos:definition "Scheduled time during which the agent was signed in to a work platform."@en ;
+    skos:scopeNote "Time signed in outside the roster, before a shift starts, after it ends or on a day with no shift, is not logged-in time in this sense: it is unscheduled overtime when it is paid, and outside paid time when it is not."@en .
 
 wfm:WFM-0013 a wfm:TimeComponent ; skos:inScheme wfm:time ; wfm:status "draft" ;
     wfm:partOf wfm:WFM-0012 ; wfm:planningClass wfm:Unplanned ;

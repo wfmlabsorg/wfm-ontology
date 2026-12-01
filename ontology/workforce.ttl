@@ -96,7 +96,7 @@ wfm:WFM-0078 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:recommendedBasis <https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm> , <https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf> ;
     skos:prefLabel "Schedule adherence: share of the shift in the scheduled activity"@en ;
     skos:definition "The share of the time units in a shift in which the agent's actual activity matched the scheduled activity."@en ;
-    wfm:formula "sum over t of a(t), divided by T; a(t) is 1 when the actual activity in time unit t matches the scheduled activity and 0 otherwise; T is the number of time units in the period" ;
+    wfm:formula "sum over t of a(t), divided by T; a(t) is 1 when the actual activity in time unit t matches the scheduled activity and 0 otherwise; T is the number of scheduled time units in the period" ;
     skos:scopeNote "The size of the time unit is not fixed by the source, which speaks both of intervals and of minutes. Counting by minute and counting by interval give different results."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance> .
 
@@ -172,8 +172,8 @@ wfm:WFM-0085 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Mean absolute percentage error"@en ; skos:altLabel "MAPE"@en ;
-    skos:definition "The average of each period's error as a percentage of that period's actual. Every period weighs the same, however small its volume."@en ;
-    wfm:formula "100 divided by n, times sum over t of |e(t) / y(t)|" ;
+    skos:definition "The average of each period's error as a share of that period's actual, usually shown as a percentage. Every period weighs the same, however small its volume."@en ;
+    wfm:formula "sum over t of |e(t) / y(t)|, divided by n" ;
     skos:scopeNote "Undefined when an actual is zero and unstable when actuals are small."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Forecast_Accuracy_Metrics> .
 
@@ -181,8 +181,8 @@ wfm:WFM-0086 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Symmetric mean absolute percentage error"@en ; skos:altLabel "sMAPE"@en ;
-    skos:definition "The average of each period's error as a percentage of the mean of that period's actual and forecast. Bounded between 0 and 200."@en ;
-    wfm:formula "100 divided by n, times sum over t of |e(t)| / ((|y(t)| + |f(t)|) / 2)" ;
+    skos:definition "The average of each period's error as a share of the mean of that period's actual and forecast. Bounded between 0 and 2, or 0 and 200 percent."@en ;
+    wfm:formula "sum over t of |e(t)| / ((|y(t)| + |f(t)|) / 2), divided by n" ;
     dct:source <https://wiki.wfmlabs.org/wiki/Forecast_Accuracy_Metrics> .
 
 wfm:WFM-0087 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
@@ -207,16 +207,16 @@ wfm:WFM-0089 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:recommendedReason "Low-volume periods distort it less than they distort the mean absolute percentage error, and it follows the cost of intraday error more closely. It says nothing about direction, so it is reported with the mean error. Hyndman prefers the mean absolute scaled error when comparing across series; Call Centre Helper recommends the mean absolute percentage error."@en ;
     wfm:recommendedBasis <https://arxiv.org/abs/2101.10122> , <https://otexts.com/fpp3/accuracy.html> ;
     skos:prefLabel "Weighted absolute percentage error"@en ; skos:altLabel "WAPE"@en ;
-    skos:definition "Total absolute error as a percentage of total actual volume. Periods weigh in proportion to their volume."@en ;
-    wfm:formula "100 times sum over t of |e(t)|, divided by sum over t of y(t)" ;
+    skos:definition "Total absolute error as a share of total actual volume, usually shown as a percentage. Periods weigh in proportion to their volume."@en ;
+    wfm:formula "sum over t of |e(t)|, divided by sum over t of y(t)" ;
     dct:source <https://wiki.wfmlabs.org/wiki/MAPE_WAPE_and_Forecast_Bias> .
 
 wfm:WFM-0138 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ; wfm:direction wfm:BestNearZero ;
     wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Percentage error by interval"@en ; skos:altLabel "Percent variance"@en , "Forecast variance"@en ;
-    skos:definition "Each interval's forecast less its actual, as a percentage of the actual, with the sign kept. It is reported interval by interval and not averaged."@en ;
-    wfm:formula "100 times (f(t) - y(t)) / y(t), for each period t" ;
+    skos:definition "Each interval's forecast less its actual, as a share of the actual, with the sign kept, usually shown as a percentage. It is reported interval by interval and not averaged."@en ;
+    wfm:formula "(f(t) - y(t)) / y(t), for each period t" ;
     skos:scopeNote "The sign runs the other way from e(t): a positive figure means the forecast was high. Undefined when an actual is zero."@en ;
     dct:source <https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf> .
 
@@ -229,20 +229,20 @@ wfm:WFM-0145 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     skos:altLabel "Absence rate"@en , "Unplanned absence rate"@en ;
     skos:definition "How much scheduled work is lost because agents are not there when rostered."@en ;
     skos:scopeNote "Lower is better, with two cautions from the sources: some unplanned absence is unavoidable, so the figure never reaches zero, and a fall can mean people are coming to work ill rather than that absence is being managed better. A low figure for a whole centre can also hide one team with high absence; the trend by team says more than the level."@en ;
-    skos:scopeNote "Planned leave is outside it in every contact-centre source read except one platform, where it depends on configuration. Sources split on lateness and leaving early: some count them as absenteeism, others report them separately as tardiness. ICMI publishes no formula, and the WFM Labs wiki gives both forms on different pages. National statistics use different measures again: persons with an absence over employment, or hours lost over hours usually worked."@en .
+    skos:scopeNote "Planned leave is outside it in every contact-centre source read except one platform, where it depends on configuration. Sources split on lateness and leaving early: some count them as absenteeism, others report them separately as tardiness. ICMI publishes no formula, and the WFM Labs wiki gave both forms until 1 December 2026. National statistics use different measures again: persons with an absence over employment, or hours lost over hours usually worked."@en .
 
 wfm:WFM-0146 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0145 ; wfm:recommended true ;
     wfm:recommendedReason "It measures absence and nothing else: whole shifts not worked, in hours, over scheduled hours. Lateness and leaving early are usually tracked as their own line, tardiness, so keeping them out stops one figure hiding two problems. National statistics measure hours lost against hours usually worked in the same way. Some practitioner sources fold lateness in; that form is kept as a variant."@en ;
-    wfm:recommendedBasis <https://wiki.wfmlabs.org/wiki/Shrinkage> , <https://wiki.wfmlabs.org/wiki/Contact_Center_Metrics_Glossary> , <https://www.bls.gov/cps/cpsaat46.htm> ;
+    wfm:recommendedBasis <https://wiki.wfmlabs.org/wiki/Shrinkage> , <https://www.bls.gov/cps/cpsaat46.htm> ;
     skos:prefLabel "Absenteeism rate: missed shifts in hours over scheduled time"@en ;
-    skos:definition "Scheduled time on shifts the agent did not work at all, divided by scheduled time. Late starts and early finishes are in neither the numerator nor a separate term; they count as scheduled time worked short."@en ;
+    skos:definition "Scheduled time on shifts the agent did not work at all, divided by scheduled time. Late starts and early finishes are not in the numerator; they stay in the base as scheduled time."@en ;
     wfm:numeratorIncludes wfm:WFM-0009 ;
     wfm:denominatorIncludes wfm:WFM-0007 ;
     wfm:rollUp wfm:RatioOfSums ;
     skos:scopeNote "Both parts are paid time. A missed shift that is not paid is outside the partition of paid time and so in neither part; an operation that wants unpaid absence counted must report it beside this figure."@en ;
-    dct:source <https://wiki.wfmlabs.org/wiki/Contact_Center_Metrics_Glossary> , <https://wiki.wfmlabs.org/wiki/Shrinkage> .
+    dct:source <https://wiki.wfmlabs.org/w/index.php?title=Contact_Center_Metrics_Glossary&oldid=2298> , <https://wiki.wfmlabs.org/wiki/Shrinkage> .
 
 wfm:WFM-0147 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ;
@@ -262,8 +262,8 @@ wfm:WFM-0148 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     skos:definition "The number of scheduled shifts not worked at all for unplanned reasons, divided by the number of scheduled shifts."@en ;
     wfm:formula "M divided by S; M is the number of scheduled shifts in the period the agent did not work at all for unplanned reasons, and S is the number of scheduled shifts in the period" ;
     wfm:rollUp wfm:RatioOfSums ;
-    skos:scopeNote "Counts shifts, not hours, so a missed short shift weighs the same as a missed long one. The wiki page that gives this form in its definition gives the hours form in its formula."@en ;
-    dct:source <https://wiki.wfmlabs.org/wiki/Contact_Center_Metrics_Glossary> .
+    skos:scopeNote "Counts shifts, not hours, so a missed short shift weighs the same as a missed long one. One WFM Labs wiki page gave this form in its prose and the hours form in its formula until it was corrected on 1 December 2026."@en ;
+    dct:source <https://wiki.wfmlabs.org/w/index.php?title=Contact_Center_Metrics_Glossary&oldid=2298> .
 
 # ---- Overtime -------------------------------------------------------------
 # Overtime cuts across the partition of paid time: overtime added to the roster in advance is

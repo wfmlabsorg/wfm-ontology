@@ -743,9 +743,9 @@ wfm:DEF-0106 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0140 ;
 wfm:DEF-0107 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0145 ;
     wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Absenteeism Rate" ;
     wfm:reading "Unscheduled absent hours over total scheduled hours; the prose describes it as the share of scheduled shifts missed, approved leave excluded"@en ;
-    dct:source <https://wiki.wfmlabs.org/wiki/Contact_Center_Metrics_Glossary> ; wfm:accessed "2026-12-01"^^xsd:date ;
+    dct:source <https://wiki.wfmlabs.org/w/index.php?title=Contact_Center_Metrics_Glossary&oldid=2298> ; wfm:accessed "2026-12-01"^^xsd:date ;
     wfm:candidate wfm:WFM-0146 , wfm:WFM-0147 , wfm:WFM-0148 ;
-    skos:note "The formula counts hours and the prose counts shifts. Whether lateness is in the absent hours is not stated."@en .
+    skos:note "The formula counts hours and the prose counts shifts. Whether lateness is in the absent hours is not stated. Read at revision 2298. The page was corrected later the same day to agree with this ontology, so later revisions are not independent evidence and are not recorded."@en .
 
 wfm:DEF-0108 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0145 ;
     wfm:publisher "WFM Labs wiki" ; wfm:sourceTerm "Absenteeism" ;
