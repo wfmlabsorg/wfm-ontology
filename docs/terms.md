@@ -11,7 +11,7 @@ Every term is draft until the first release. Identifiers are permanent once rele
     - [Paid leave](#wfm-0003) `WFM-0003` (planned)
     - [Paid public holiday](#wfm-0004) `WFM-0004` (planned)
     - [Off-schedule paid sick absence](#wfm-0005) `WFM-0005` (unplanned)
-    - [Off-roster paid training](#wfm-0006) `WFM-0006` (planned)
+    - [Off-schedule paid training](#wfm-0006) `WFM-0006` (planned)
     - [Unscheduled overtime](#wfm-0152) `WFM-0152` (unplanned)
   - [Scheduled time](#wfm-0007) `WFM-0007`
     - [Scheduled-not-logged time](#wfm-0008) `WFM-0008`
@@ -68,15 +68,17 @@ Part of: [Off-schedule paid time](#wfm-0002).
 Paid sick absence on a day for which no shift remains on the roster.  
 Part of: [Off-schedule paid time](#wfm-0002).
 
-### <a id="wfm-0006"></a><a id="WFM-0006"></a>Off-roster paid training `WFM-0006`
+### <a id="wfm-0006"></a><a id="WFM-0006"></a>Off-schedule paid training `WFM-0006`
 
 Paid training days that are not on the roster.  
+Also called: Off-roster paid training.  
 Part of: [Off-schedule paid time](#wfm-0002).
 
 ### <a id="wfm-0007"></a><a id="WFM-0007"></a>Scheduled time `WFM-0007`
 
-The hours the agent is rostered to work, across all scheduled activities.  
+The paid hours the agent is rostered to work, across all scheduled activities.  
 Also called: Rostered hours, Rostered time, Scheduled hours.  
+Note: A rostered shift that is missed and not paid is outside paid time, and so outside scheduled time in this sense. An operation that tracks unpaid absence reports it beside the partition.  
 Part of: [Paid time](#wfm-0001).
 
 ### <a id="wfm-0008"></a><a id="WFM-0008"></a>Scheduled-not-logged time `WFM-0008`
@@ -86,7 +88,7 @@ Part of: [Scheduled time](#wfm-0007).
 
 ### <a id="wfm-0009"></a><a id="WFM-0009"></a>Absence against a scheduled shift `WFM-0009`
 
-A scheduled shift the agent did not work at all.  
+Scheduled time on shifts the agent did not work at all.  
 Also called: Absenteeism, No-show, Unplanned absence.  
 Note: A shift that was started late or left early is counted under late start or early finish, not here.  
 Part of: [Scheduled-not-logged time](#wfm-0008).
@@ -105,8 +107,9 @@ Part of: [Scheduled-not-logged time](#wfm-0008).
 
 ### <a id="wfm-0012"></a><a id="WFM-0012"></a>Logged-in time `WFM-0012`
 
-The hours the agent was signed in to a work platform.  
+Scheduled time during which the agent was signed in to a work platform.  
 Also called: Login time, Signed-in time, Staffed time.  
+Note: Time signed in outside the roster, before a shift starts, after it ends or on a day with no shift, is not logged-in time in this sense: it is unscheduled overtime when it is paid, and outside paid time when it is not.  
 Part of: [Scheduled time](#wfm-0007).
 
 ### <a id="wfm-0013"></a><a id="WFM-0013"></a>Unaccounted state time `WFM-0013`
@@ -254,7 +257,7 @@ Part of: [Off-schedule paid time](#wfm-0002).
     - [Contacts answered after the service threshold](#wfm-0057) `WFM-0057`
   - [Abandoned contacts](#wfm-0058) `WFM-0058`
     - [Short abandons](#wfm-0059) `WFM-0059`
-    - [Contacts abandoned within the service threshold](#wfm-0060) `WFM-0060`
+    - [Contacts abandoned after the short-abandon threshold and within the service threshold](#wfm-0060) `WFM-0060`
     - [Contacts abandoned after the service threshold](#wfm-0061) `WFM-0061`
 - [Employee separations](#wfm-0071) `WFM-0071`
   - [Voluntary separations](#wfm-0072) `WFM-0072`
@@ -273,6 +276,7 @@ Counts: [Contact](#wfm-0109).
 
 Every contact that entered a queue in the period: answered contacts plus abandoned contacts.  
 Also called: Calls offered, Contacts offered, Offered volume.  
+Note: Contacts still waiting when the period ends, contacts that overflow or are transferred to another queue before being answered, and contacts deflected before reaching an agent are in neither part. How each is counted must be stated where it is material.  
 Counts: [Contact](#wfm-0109).
 
 ### <a id="wfm-0055"></a><a id="WFM-0055"></a>Answered contacts `WFM-0055`
@@ -310,9 +314,10 @@ Part of: [Abandoned contacts](#wfm-0058).
 Counts: [Contact](#wfm-0109).  
 Depends on: [Short-abandon threshold](#wfm-0063).
 
-### <a id="wfm-0060"></a><a id="WFM-0060"></a>Contacts abandoned within the service threshold `WFM-0060`
+### <a id="wfm-0060"></a><a id="WFM-0060"></a>Contacts abandoned after the short-abandon threshold and within the service threshold `WFM-0060`
 
 Abandoned contacts whose wait was longer than the short-abandon threshold and no longer than the service threshold.  
+Also called: Contacts abandoned within the service threshold.  
 Part of: [Abandoned contacts](#wfm-0058).  
 Counts: [Contact](#wfm-0109).  
 Depends on: [Service threshold](#wfm-0062), [Short-abandon threshold](#wfm-0063).
@@ -353,7 +358,7 @@ Note: A level over a period, not a flow: it does not add up across periods. Used
 
 ### <a id="wfm-0104"></a><a id="WFM-0104"></a>Agent `WFM-0104`
 
-A person employed to handle contacts.  
+A person who handles contacts, whether employed by the operation or by an outsourcing partner.  
 Also called: Advisor, CSR, Customer service representative, Representative.  
 Note: Software that handles contacts without a person is not an agent in this sense and is not yet recorded.  
 Agent is a member of: [Team](#wfm-0105) `WFM-0118`.  
@@ -529,7 +534,7 @@ To: a time component.
 
 ### <a id="wfm-0130"></a><a id="WFM-0130"></a>is counted as `WFM-0130`
 
-Time an agent spends in the state is counted in the time component. Each stretch of time in a state is counted in exactly one leaf time component. The state usually settles which; where it does not, the schedule does: time in a break state up to the scheduled length is break, and time beyond it is break overrun.  
+Time an agent spends in the state is counted in the time component. Each stretch of time in a state is counted in exactly one leaf time component. The state usually settles which; where it does not, the schedule does: time in a break state up to the scheduled length is break, and time beyond it is break overrun. Time outside the roster is counted as unscheduled overtime, whatever the state.  
 Note: This is the mapping an operation makes from its own state and reason codes to the time components. Until it is made, figures from two platforms cannot be compared.  
 From: [Agent state](#wfm-0112).  
 To: a time component.
@@ -688,8 +693,9 @@ Published definitions: 0 exact, 1 close, 0 possible.
 
 #### <a id="wfm-0042"></a><a id="WFM-0042"></a>Utilization: in-work time over workable time `WFM-0042`
 
-In-work time divided by paid time less off-schedule paid time, breaks and meals: of the hours people could have worked, how much was the work.  
+In-work time divided by paid time less off-schedule paid time, breaks and meals: of the rostered hours people could have worked, how much was the work.  
 Also called: Operational utilization.  
+Note: Off-schedule paid time includes unscheduled overtime, which is time worked. It is out of the base because the numerator does not hold the work done in it either.  
 Numerator: [In-work time](#wfm-0027).  
 Denominator: [Paid time](#wfm-0001) less [Off-schedule paid time](#wfm-0002), [Break](#wfm-0016), [Meal](#wfm-0017).  
 Unit: proportion.  
@@ -727,7 +733,7 @@ Published definitions: 1 exact, 0 close, 0 possible.
 
 #### <a id="wfm-0136"></a><a id="WFM-0136"></a>Utilization: in-work and enabling time over paid time `WFM-0136`
 
-In-work time plus training, coaching and meetings, divided by paid time. Waiting for contacts does not count as utilized, and nothing is taken out of the base. Unscheduled overtime is left out of the base.  
+In-work time plus training, coaching and meetings, divided by paid time. Waiting for contacts does not count as utilized, and only unscheduled overtime is taken out of the base.  
 Note: The source counts handling time and other productive activity. Other productive activity is read here as training, coaching and meetings.  
 Numerator: [In-work time](#wfm-0027) + [Training](#wfm-0018) + [Coaching](#wfm-0019) + [Meeting](#wfm-0020).  
 Denominator: [Paid time](#wfm-0001) less [Unscheduled overtime](#wfm-0152).  
@@ -853,7 +859,7 @@ Published definitions: 1 exact, 0 close, 2 possible.
 
 Contacts answered within the service threshold plus contacts that abandoned within it, divided by offered contacts.  
 Recommended because: ICMI prefers the method that credits contacts abandoned within the threshold and divides by every offered contact, because it shows the whole picture. This variant is a reading of that method, not a copy: ICMI prints the numerator as all answered contacts, which would count late answers as met, and it is read here as contacts answered within the threshold, in line with ICMI's own definition of service level. The printed form is recorded as DEF-0094. The dissent is substantial: Call Centre Helper prefers counting every abandon as a miss and regards crediting early abandons as flattering the result. Basis: [1](https://www.icmi.com/files/StudentResourcePage/CCMetrics/Service_Level_Calculations_Handout.pdf), [2](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf).  
-Numerator: [Contacts answered within the service threshold](#wfm-0056) + [Short abandons](#wfm-0059) + [Contacts abandoned within the service threshold](#wfm-0060).  
+Numerator: [Contacts answered within the service threshold](#wfm-0056) + [Short abandons](#wfm-0059) + [Contacts abandoned after the short-abandon threshold and within the service threshold](#wfm-0060).  
 Denominator: [Offered contacts](#wfm-0054).  
 Unit: proportion.  
 Roll-up: Ratio of sums.  
@@ -875,7 +881,7 @@ Published definitions: 1 exact, 3 close, 3 possible.
 Contacts answered within the service threshold, divided by answered contacts plus contacts that abandoned after the threshold. Contacts that abandoned within the threshold are in neither part.  
 Note: The source ranks this as acceptable, below the variant that counts those abandons as met.  
 Numerator: [Contacts answered within the service threshold](#wfm-0056).  
-Denominator: [Offered contacts](#wfm-0054) less [Short abandons](#wfm-0059), [Contacts abandoned within the service threshold](#wfm-0060).  
+Denominator: [Offered contacts](#wfm-0054) less [Short abandons](#wfm-0059), [Contacts abandoned after the short-abandon threshold and within the service threshold](#wfm-0060).  
 Unit: proportion.  
 Roll-up: Ratio of sums.  
 Depends on: [Service threshold](#wfm-0062).  
@@ -923,7 +929,7 @@ Published definitions: 0 exact, 1 close, 0 possible.
 
 Contacts abandoned after the service threshold, divided by those contacts plus answered contacts. The cut-off is the service threshold, not a separate short-abandon threshold.  
 Numerator: [Contacts abandoned after the service threshold](#wfm-0061).  
-Denominator: [Offered contacts](#wfm-0054) less [Short abandons](#wfm-0059), [Contacts abandoned within the service threshold](#wfm-0060).  
+Denominator: [Offered contacts](#wfm-0054) less [Short abandons](#wfm-0059), [Contacts abandoned after the short-abandon threshold and within the service threshold](#wfm-0060).  
 Unit: proportion.  
 Roll-up: Ratio of sums.  
 Depends on: [Service threshold](#wfm-0062).  
@@ -978,7 +984,7 @@ Direction: best within a range. Basis: [1](https://www.callcentrehelper.com/how-
 The share of the time units in a shift in which the agent's actual activity matched the scheduled activity.  
 Note: The size of the time unit is not fixed by the source, which speaks both of intervals and of minutes. Counting by minute and counting by interval give different results.  
 Recommended because: Time in adherence over scheduled time is the form most sources give, and it covers both how much was worked and when. The other variant gives the same figure when every scheduled minute is classed as in or out of adherence. Basis: [1](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf), [2](https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm).  
-Formula: sum over t of a(t), divided by T; a(t) is 1 when the actual activity in time unit t matches the scheduled activity and 0 otherwise; T is the number of time units in the period.  
+Formula: sum over t of a(t), divided by T; a(t) is 1 when the actual activity in time unit t matches the scheduled activity and 0 otherwise; T is the number of scheduled time units in the period.  
 Unit: proportion.  
 Published definitions: 0 exact, 5 close, 0 possible.
 
@@ -1045,18 +1051,18 @@ Published definitions: none recorded.
 
 #### <a id="wfm-0085"></a><a id="WFM-0085"></a>Mean absolute percentage error `WFM-0085`
 
-The average of each period's error as a percentage of that period's actual. Every period weighs the same, however small its volume.  
+The average of each period's error as a share of that period's actual, usually shown as a percentage. Every period weighs the same, however small its volume.  
 Also called: MAPE.  
 Note: Undefined when an actual is zero and unstable when actuals are small.  
-Formula: 100 divided by n, times sum over t of |e(t) / y(t)|.  
+Formula: sum over t of |e(t) / y(t)|, divided by n.  
 Unit: proportion.  
 Published definitions: none recorded.
 
 #### <a id="wfm-0086"></a><a id="WFM-0086"></a>Symmetric mean absolute percentage error `WFM-0086`
 
-The average of each period's error as a percentage of the mean of that period's actual and forecast. Bounded between 0 and 200.  
+The average of each period's error as a share of the mean of that period's actual and forecast. Bounded between 0 and 2, or 0 and 200 percent.  
 Also called: sMAPE.  
-Formula: 100 divided by n, times sum over t of |e(t)| / ((|y(t)| + |f(t)|) / 2).  
+Formula: sum over t of |e(t)| / ((|y(t)| + |f(t)|) / 2), divided by n.  
 Unit: proportion.  
 Published definitions: none recorded.
 
@@ -1079,19 +1085,19 @@ Published definitions: none recorded.
 
 #### <a id="wfm-0089"></a><a id="WFM-0089"></a>Weighted absolute percentage error `WFM-0089` (recommended)
 
-Total absolute error as a percentage of total actual volume. Periods weigh in proportion to their volume.  
+Total absolute error as a share of total actual volume, usually shown as a percentage. Periods weigh in proportion to their volume.  
 Also called: WAPE.  
 Recommended because: Low-volume periods distort it less than they distort the mean absolute percentage error, and it follows the cost of intraday error more closely. It says nothing about direction, so it is reported with the mean error. Hyndman prefers the mean absolute scaled error when comparing across series; Call Centre Helper recommends the mean absolute percentage error. Basis: [1](https://arxiv.org/abs/2101.10122), [2](https://otexts.com/fpp3/accuracy.html).  
-Formula: 100 times sum over t of |e(t)|, divided by sum over t of y(t).  
+Formula: sum over t of |e(t)|, divided by sum over t of y(t).  
 Unit: proportion.  
 Published definitions: none recorded.
 
 #### <a id="wfm-0138"></a><a id="WFM-0138"></a>Percentage error by interval `WFM-0138`
 
-Each interval's forecast less its actual, as a percentage of the actual, with the sign kept. It is reported interval by interval and not averaged.  
+Each interval's forecast less its actual, as a share of the actual, with the sign kept, usually shown as a percentage. It is reported interval by interval and not averaged.  
 Also called: Forecast variance, Percent variance.  
 Note: The sign runs the other way from e(t): a positive figure means the forecast was high. Undefined when an actual is zero.  
-Formula: 100 times (f(t) - y(t)) / y(t), for each period t.  
+Formula: (f(t) - y(t)) / y(t), for each period t.  
 Unit: proportion.  
 Direction: best near zero.  
 Published definitions: none recorded.
@@ -1146,14 +1152,14 @@ Published definitions: 0 exact, 0 close, 1 possible.
 How much scheduled work is lost because agents are not there when rostered.  
 Also called: Absence rate, Unplanned absence rate.  
 Note: Lower is better, with two cautions from the sources: some unplanned absence is unavoidable, so the figure never reaches zero, and a fall can mean people are coming to work ill rather than that absence is being managed better. A low figure for a whole centre can also hide one team with high absence; the trend by team says more than the level.  
-Note: Planned leave is outside it in every contact-centre source read except one platform, where it depends on configuration. Sources split on lateness and leaving early: some count them as absenteeism, others report them separately as tardiness. ICMI publishes no formula, and the WFM Labs wiki gives both forms on different pages. National statistics use different measures again: persons with an absence over employment, or hours lost over hours usually worked.  
+Note: Planned leave is outside it in every contact-centre source read except one platform, where it depends on configuration. Sources split on lateness and leaving early: some count them as absenteeism, others report them separately as tardiness. ICMI publishes no formula, and the WFM Labs wiki gave both forms until 1 December 2026. National statistics use different measures again: persons with an absence over employment, or hours lost over hours usually worked.  
 Direction: lower is better. Basis: [1](https://www.callcentrehelper.com/calculate-absenteeism-132266.htm), [2](https://www.verint.com/blog/how-to-keep-call-center-absenteeism-under-control/), [3](https://www.personneltoday.com/hr/employees-bring-sickness-to-work-as-absence-levels-drop).
 
 #### <a id="wfm-0146"></a><a id="WFM-0146"></a>Absenteeism rate: missed shifts in hours over scheduled time `WFM-0146` (recommended)
 
-Scheduled time on shifts the agent did not work at all, divided by scheduled time. Late starts and early finishes are in neither the numerator nor a separate term; they count as scheduled time worked short.  
+Scheduled time on shifts the agent did not work at all, divided by scheduled time. Late starts and early finishes are not in the numerator; they stay in the base as scheduled time.  
 Note: Both parts are paid time. A missed shift that is not paid is outside the partition of paid time and so in neither part; an operation that wants unpaid absence counted must report it beside this figure.  
-Recommended because: It measures absence and nothing else: whole shifts not worked, in hours, over scheduled hours. Lateness and leaving early are usually tracked as their own line, tardiness, so keeping them out stops one figure hiding two problems. National statistics measure hours lost against hours usually worked in the same way. Some practitioner sources fold lateness in; that form is kept as a variant. Basis: [1](https://wiki.wfmlabs.org/wiki/Contact_Center_Metrics_Glossary), [2](https://www.bls.gov/cps/cpsaat46.htm), [3](https://wiki.wfmlabs.org/wiki/Shrinkage).  
+Recommended because: It measures absence and nothing else: whole shifts not worked, in hours, over scheduled hours. Lateness and leaving early are usually tracked as their own line, tardiness, so keeping them out stops one figure hiding two problems. National statistics measure hours lost against hours usually worked in the same way. Some practitioner sources fold lateness in; that form is kept as a variant. Basis: [1](https://www.bls.gov/cps/cpsaat46.htm), [2](https://wiki.wfmlabs.org/wiki/Shrinkage).  
 Numerator: [Absence against a scheduled shift](#wfm-0009).  
 Denominator: [Scheduled time](#wfm-0007).  
 Unit: proportion.  
@@ -1173,7 +1179,7 @@ Published definitions: 0 exact, 1 close, 3 possible.
 #### <a id="wfm-0148"></a><a id="WFM-0148"></a>Absenteeism rate: missed shifts over scheduled shifts `WFM-0148`
 
 The number of scheduled shifts not worked at all for unplanned reasons, divided by the number of scheduled shifts.  
-Note: Counts shifts, not hours, so a missed short shift weighs the same as a missed long one. The wiki page that gives this form in its definition gives the hours form in its formula.  
+Note: Counts shifts, not hours, so a missed short shift weighs the same as a missed long one. One WFM Labs wiki page gave this form in its prose and the hours form in its formula until it was corrected on 1 December 2026.  
 Formula: M divided by S; M is the number of scheduled shifts in the period the agent did not work at all for unplanned reasons, and S is the number of scheduled shifts in the period.  
 Unit: proportion.  
 Roll-up: Ratio of sums.  

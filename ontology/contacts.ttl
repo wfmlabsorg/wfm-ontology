@@ -27,7 +27,8 @@ wfm:WFM-0054 a wfm:Count ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
     wfm:counts wfm:WFM-0109 ;
     skos:prefLabel "Offered contacts"@en ;
     skos:altLabel "Contacts offered"@en , "Calls offered"@en , "Offered volume"@en ;
-    skos:definition "Every contact that entered a queue in the period: answered contacts plus abandoned contacts."@en .
+    skos:definition "Every contact that entered a queue in the period: answered contacts plus abandoned contacts."@en ;
+    skos:scopeNote "Contacts still waiting when the period ends, contacts that overflow or are transferred to another queue before being answered, and contacts deflected before reaching an agent are in neither part. How each is counted must be stated where it is material."@en .
 
 wfm:WFM-0055 a wfm:Count ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
     wfm:partOf wfm:WFM-0054 ;
@@ -58,7 +59,8 @@ wfm:WFM-0059 a wfm:Count ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
 
 wfm:WFM-0060 a wfm:Count ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
     wfm:partOf wfm:WFM-0058 ; wfm:dependsOn wfm:WFM-0062 , wfm:WFM-0063 ;
-    skos:prefLabel "Contacts abandoned within the service threshold"@en ;
+    skos:prefLabel "Contacts abandoned after the short-abandon threshold and within the service threshold"@en ;
+    skos:altLabel "Contacts abandoned within the service threshold"@en ;
     skos:definition "Abandoned contacts whose wait was longer than the short-abandon threshold and no longer than the service threshold."@en .
 
 wfm:WFM-0061 a wfm:Count ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
