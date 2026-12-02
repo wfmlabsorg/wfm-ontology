@@ -405,27 +405,25 @@ Depends on: [Repeat-contact window](#wfm-0161).
 
 ### <a id="wfm-0104"></a><a id="WFM-0104"></a>Agent `WFM-0104`
 
-A person who handles contacts, whether employed by the operation or by an outsourcing partner.  
-Also called: Advisor, CSR, Customer service representative, Representative.  
-Note: Software that handles contacts without a person is not an agent in this sense and is not yet recorded.  
-Agent is a member of: [Team](#wfm-0105) `WFM-0118`.  
-Agent is based at: [Site](#wfm-0106) `WFM-0119`.  
+A person or an AI system that handles contacts. Every agent is either a human agent or an AI agent.  
+Note: Where a figure or a record says agent without saying which kind, it has meant a human agent until recently, and most still do. The time components, schedules, adherence and shrinkage apply to human agents only; a figure that mixes both kinds must say so.  
+Kinds: [Human agent](#wfm-0176), [AI agent](#wfm-0177).  
 Agent has skill: [Skill](#wfm-0107) `WFM-0120`.  
 Agent can be in state: [Agent state](#wfm-0112) `WFM-0131`.  
-Linked from: [Contact](#wfm-0109) ([is handled by](#wfm-0124)); [Shift](#wfm-0113) ([is assigned to](#wfm-0125)).
+Linked from: [Contact](#wfm-0109) ([is handled by](#wfm-0124)).
 
 ### <a id="wfm-0105"></a><a id="WFM-0105"></a>Team `WFM-0105`
 
 A group of agents who report to one supervisor.  
 Team is based at: [Site](#wfm-0106) `WFM-0119`.  
-Linked from: [Agent](#wfm-0104) ([is a member of](#wfm-0118)).
+Linked from: [Human agent](#wfm-0176) ([is a member of](#wfm-0118)).
 
 ### <a id="wfm-0106"></a><a id="WFM-0106"></a>Site `WFM-0106`
 
 A place, physical or virtual, that agents are attached to for planning and reporting.  
 Also called: Location.  
 Site is in region: [Region](#wfm-0174) `WFM-0175`.  
-Linked from: [Agent](#wfm-0104) or [Team](#wfm-0105) ([is based at](#wfm-0119)).
+Linked from: [Human agent](#wfm-0176) or [Team](#wfm-0105) ([is based at](#wfm-0119)).
 
 ### <a id="wfm-0107"></a><a id="WFM-0107"></a>Skill `WFM-0107`
 
@@ -448,7 +446,8 @@ Also called: Interaction.
 Note: Whether a transferred call is one contact or two, and whether a reopened case is a new contact, are counting rules not yet recorded.  
 Contact is on channel: a channel `WFM-0122`.  
 Contact waits in: [Queue](#wfm-0108) `WFM-0123`.  
-Contact is handled by: [Agent](#wfm-0104) `WFM-0124`.
+Contact is handled by: [Agent](#wfm-0104) `WFM-0124`.  
+Contact is escalated to: [Human agent](#wfm-0176) `WFM-0179`.
 
 ### <a id="wfm-0110"></a><a id="WFM-0110"></a>Interval `WFM-0110`
 
@@ -474,7 +473,7 @@ Linked from: [Agent](#wfm-0104) ([can be in state](#wfm-0131)).
 ### <a id="wfm-0113"></a><a id="WFM-0113"></a>Shift `WFM-0113`
 
 One agent's scheduled working period on one day, with a start, a length and the placement of breaks and other activities.  
-Shift is assigned to: [Agent](#wfm-0104) `WFM-0125`.  
+Shift is assigned to: [Human agent](#wfm-0176) `WFM-0125`.  
 Shift belongs to schedule: [Schedule](#wfm-0115) `WFM-0126`.  
 Linked from: [Shift segment](#wfm-0114) ([is a segment of](#wfm-0127)).
 
@@ -515,18 +514,38 @@ Note: Different from a site, which is a place agents are attached to. Regions ar
 Region is in region: [Region](#wfm-0174) `WFM-0175`.  
 Linked from: [Site](#wfm-0106) or [Queue](#wfm-0108) or [Region](#wfm-0174) ([is in region](#wfm-0175)).
 
+### <a id="wfm-0176"></a><a id="WFM-0176"></a>Human agent `WFM-0176`
+
+A person who handles contacts, whether employed by the operation or by an outsourcing partner.  
+Also called: Advisor, CSR, Customer service representative, Live agent, Representative.  
+Note: Includes a person who watches several AI agents' conversations and steps in when needed: the role is a way of working, recorded with the supervises relationship, not a third kind of agent.  
+A kind of: [Agent](#wfm-0104), so it takes part in every relationship of agent.  
+Human agent is a member of: [Team](#wfm-0105) `WFM-0118`.  
+Human agent is based at: [Site](#wfm-0106) `WFM-0119`.  
+Human agent supervises: [AI agent](#wfm-0177) `WFM-0178`.  
+Linked from: [Shift](#wfm-0113) ([is assigned to](#wfm-0125)); [Contact](#wfm-0109) ([is escalated to](#wfm-0179)).
+
+### <a id="wfm-0177"></a><a id="WFM-0177"></a>AI agent `WFM-0177`
+
+Software that handles contacts on its own by holding the conversation with the customer, such as a voice bot, a chatbot or an AI virtual agent.  
+Also called: AI virtual agent, Bot, Conversational AI agent, Virtual agent.  
+Note: A menu-driven phone system that only takes key presses is a self-service channel, not an agent. A tool that helps a human agent while the human holds the conversation is an aid to that agent, not an agent.  
+Note: A contact an AI agent handles without passing it to a human agent is a self-service contact that ended in self-service; one it passes on is counted in contacts transferred from self-service. The AI agent does not appear in offered contacts until the contact enters a queue for a human agent.  
+A kind of: [Agent](#wfm-0104), so it takes part in every relationship of agent.  
+Linked from: [Human agent](#wfm-0176) ([supervises](#wfm-0178)).
+
 ## Relationships
 
 ### <a id="wfm-0118"></a><a id="WFM-0118"></a>is a member of `WFM-0118`
 
-The agent belongs to the team.  
-From: [Agent](#wfm-0104).  
+The human agent belongs to the team.  
+From: [Human agent](#wfm-0176).  
 To: [Team](#wfm-0105).
 
 ### <a id="wfm-0119"></a><a id="WFM-0119"></a>is based at `WFM-0119`
 
-The agent or team is attached to the site.  
-From: [Agent](#wfm-0104) or [Team](#wfm-0105).  
+The human agent or team is attached to the site.  
+From: [Human agent](#wfm-0176) or [Team](#wfm-0105).  
 To: [Site](#wfm-0106).
 
 ### <a id="wfm-0120"></a><a id="WFM-0120"></a>has skill `WFM-0120`
@@ -555,15 +574,15 @@ To: [Queue](#wfm-0108).
 
 ### <a id="wfm-0124"></a><a id="WFM-0124"></a>is handled by `WFM-0124`
 
-The agent works the contact. A contact can be handled by more than one agent, one after another.  
+The agent, human or AI, works the contact. A contact can be handled by more than one agent, one after another, such as an AI agent and then a human agent.  
 From: [Contact](#wfm-0109).  
 To: [Agent](#wfm-0104).
 
 ### <a id="wfm-0125"></a><a id="WFM-0125"></a>is assigned to `WFM-0125`
 
-The shift is to be worked by the agent.  
+The shift is to be worked by the human agent.  
 From: [Shift](#wfm-0113).  
-To: [Agent](#wfm-0104).
+To: [Human agent](#wfm-0176).
 
 ### <a id="wfm-0126"></a><a id="WFM-0126"></a>belongs to schedule `WFM-0126`
 
@@ -625,6 +644,21 @@ To: [Forecast](#wfm-0116).
 The queue, site or smaller region belongs to the region.  
 From: [Site](#wfm-0106) or [Queue](#wfm-0108) or [Region](#wfm-0174).  
 To: [Region](#wfm-0174).
+
+### <a id="wfm-0178"></a><a id="WFM-0178"></a>supervises `WFM-0178`
+
+The human agent watches the AI agent's conversations as they happen and can step in or take over.  
+Also called: oversees.  
+Note: How many AI agent conversations one human agent can supervise at once is a staffing input, as the number of chats worked at once is for chat.  
+From: [Human agent](#wfm-0176).  
+To: [AI agent](#wfm-0177).
+
+### <a id="wfm-0179"></a><a id="WFM-0179"></a>is escalated to `WFM-0179`
+
+The contact, first handled by an AI agent, is passed to the human agent to finish.  
+Also called: is transferred to.  
+From: [Contact](#wfm-0109).  
+To: [Human agent](#wfm-0176).
 
 ## Channels
 

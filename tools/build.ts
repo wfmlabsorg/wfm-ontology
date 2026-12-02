@@ -57,6 +57,10 @@ const cls = (t: string) => (t.startsWith(WFM + "WFM-") ? link(t) : t === WFM + "
 out.push("## Things", "");
 for (const t of m.ofType("EntityType")) {
   out.push(head(t), "", ...body(t));
+  // Kinds of thing nested with rdfs:subClassOf: the narrower kind takes part in every relationship of the broader one.
+  const up = m.refs(t, "http://www.w3.org/2000/01/rdf-schema#subClassOf"), down = m.ofType("EntityType").filter(s => m.refs(s, "http://www.w3.org/2000/01/rdf-schema#subClassOf").includes(t));
+  if (up.length) out.push(`A kind of: ${link(up[0])}, so it takes part in every relationship of ${m.label(up[0]).toLowerCase()}.`);
+  if (down.length) out.push(`Kinds: ${down.map(link).join(", ")}.`);
   for (const r of rels.filter(r => ends(r, "domainIncludes").includes(t))) out.push(`${m.label(t)} ${m.label(r)}: ${ends(r, "rangeIncludes").map(cls).join(" or ")} \`${id(r)}\`.`);
   const into = rels.filter(r => ends(r, "rangeIncludes").includes(t));
   if (into.length) out.push(`Linked from: ${into.map(r => `${ends(r, "domainIncludes").map(link).join(" or ")} (${link(r)})`).join("; ")}.`);

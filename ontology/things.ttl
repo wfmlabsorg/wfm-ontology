@@ -2,6 +2,7 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 @prefix schema: <https://schema.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix org:  <http://www.w3.org/ns/org#> .
 @prefix time: <http://www.w3.org/2006/time#> .
 
@@ -17,10 +18,26 @@ wfm:things a skos:ConceptScheme ;
 
 wfm:WFM-0104 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
     skos:prefLabel "Agent"@en ;
-    skos:altLabel "Representative"@en , "Advisor"@en , "Customer service representative"@en , "CSR"@en ;
+    skos:definition "A person or an AI system that handles contacts. Every agent is either a human agent or an AI agent."@en ;
+    skos:scopeNote "Where a figure or a record says agent without saying which kind, it has meant a human agent until recently, and most still do. The time components, schedules, adherence and shrinkage apply to human agents only; a figure that mixes both kinds must say so."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> , <https://wiki.wfmlabs.org/wiki/Three-Pool_Architecture> .
+
+wfm:WFM-0176 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    rdfs:subClassOf wfm:WFM-0104 ;
+    skos:prefLabel "Human agent"@en ;
+    skos:altLabel "Representative"@en , "Advisor"@en , "Customer service representative"@en , "CSR"@en , "Live agent"@en ;
     skos:definition "A person who handles contacts, whether employed by the operation or by an outsourcing partner."@en ;
-    skos:scopeNote "Software that handles contacts without a person is not an agent in this sense and is not yet recorded."@en ;
+    skos:scopeNote "Includes a person who watches several AI agents' conversations and steps in when needed: the role is a way of working, recorded with the supervises relationship, not a third kind of agent."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/WFM_Glossary> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
+
+wfm:WFM-0177 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    rdfs:subClassOf wfm:WFM-0104 ;
+    skos:prefLabel "AI agent"@en ;
+    skos:altLabel "Virtual agent"@en , "AI virtual agent"@en , "Conversational AI agent"@en , "Bot"@en ;
+    skos:definition "Software that handles contacts on its own by holding the conversation with the customer, such as a voice bot, a chatbot or an AI virtual agent."@en ;
+    skos:scopeNote "A menu-driven phone system that only takes key presses is a self-service channel, not an agent. A tool that helps a human agent while the human holds the conversation is an aid to that agent, not an agent."@en ;
+    skos:scopeNote "A contact an AI agent handles without passing it to a human agent is a self-service contact that ended in self-service; one it passes on is counted in contacts transferred from self-service. The AI agent does not appear in offered contacts until the contact enters a queue for a human agent."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Three-Pool_Architecture> , <https://wiki.wfmlabs.org/wiki/AI_Containment_Rate_and_Its_Workforce_Implications> .
 
 wfm:WFM-0105 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
     skos:prefLabel "Team"@en ;
@@ -110,14 +127,14 @@ wfm:WFM-0117 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
 
 wfm:WFM-0118 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
     skos:prefLabel "is a member of"@en ;
-    skos:definition "The agent belongs to the team."@en ;
-    schema:domainIncludes wfm:WFM-0104 ; schema:rangeIncludes wfm:WFM-0105 ;
+    skos:definition "The human agent belongs to the team."@en ;
+    schema:domainIncludes wfm:WFM-0176 ; schema:rangeIncludes wfm:WFM-0105 ;
     dct:source <https://wiki.wfmlabs.org/wiki/Team_Size%2C_Span_of_Control%2C_and_Dunbar%27s_Number> .
 
 wfm:WFM-0119 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
     skos:prefLabel "is based at"@en ;
-    skos:definition "The agent or team is attached to the site."@en ;
-    schema:domainIncludes wfm:WFM-0104 , wfm:WFM-0105 ; schema:rangeIncludes wfm:WFM-0106 ;
+    skos:definition "The human agent or team is attached to the site."@en ;
+    schema:domainIncludes wfm:WFM-0176 , wfm:WFM-0105 ; schema:rangeIncludes wfm:WFM-0106 ;
     dct:source <https://wiki.wfmlabs.org/wiki/Multi_Site_and_Network_Capacity_Planning> .
 
 wfm:WFM-0120 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
@@ -146,14 +163,14 @@ wfm:WFM-0123 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" 
 
 wfm:WFM-0124 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
     skos:prefLabel "is handled by"@en ;
-    skos:definition "The agent works the contact. A contact can be handled by more than one agent, one after another."@en ;
+    skos:definition "The agent, human or AI, works the contact. A contact can be handled by more than one agent, one after another, such as an AI agent and then a human agent."@en ;
     schema:domainIncludes wfm:WFM-0109 ; schema:rangeIncludes wfm:WFM-0104 ;
     dct:source <https://wiki.wfmlabs.org/wiki/Skill-Based_Routing> .
 
 wfm:WFM-0125 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
     skos:prefLabel "is assigned to"@en ;
-    skos:definition "The shift is to be worked by the agent."@en ;
-    schema:domainIncludes wfm:WFM-0113 ; schema:rangeIncludes wfm:WFM-0104 ;
+    skos:definition "The shift is to be worked by the human agent."@en ;
+    schema:domainIncludes wfm:WFM-0113 ; schema:rangeIncludes wfm:WFM-0176 ;
     dct:source <https://wiki.wfmlabs.org/wiki/Rostering> .
 
 wfm:WFM-0126 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
@@ -225,3 +242,20 @@ wfm:WFM-0175 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" 
     skos:definition "The queue, site or smaller region belongs to the region."@en ;
     schema:domainIncludes wfm:WFM-0108 , wfm:WFM-0106 , wfm:WFM-0174 ; schema:rangeIncludes wfm:WFM-0174 ;
     dct:source <https://wiki.wfmlabs.org/wiki/Sourcing_Design_Axes:_Node_and_Client_Ownership> .
+
+# ---- Human and AI agents together ---------------------------------------------
+
+wfm:WFM-0178 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "supervises"@en ;
+    skos:altLabel "oversees"@en ;
+    skos:definition "The human agent watches the AI agent's conversations as they happen and can step in or take over."@en ;
+    skos:scopeNote "How many AI agent conversations one human agent can supervise at once is a staffing input, as the number of chats worked at once is for chat."@en ;
+    schema:domainIncludes wfm:WFM-0176 ; schema:rangeIncludes wfm:WFM-0177 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Human_AI_Supervision_and_Escalation_Frameworks> , <https://wiki.wfmlabs.org/wiki/Three-Pool_Architecture> .
+
+wfm:WFM-0179 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "is escalated to"@en ;
+    skos:altLabel "is transferred to"@en ;
+    skos:definition "The contact, first handled by an AI agent, is passed to the human agent to finish."@en ;
+    schema:domainIncludes wfm:WFM-0109 ; schema:rangeIncludes wfm:WFM-0176 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Human_AI_Supervision_and_Escalation_Frameworks> .

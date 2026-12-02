@@ -212,6 +212,9 @@ function thingsWiki(): string {
   for (const t of m.ofType("EntityType")) {
     out.push(`=== ${anchor(t)}${m.label(t)} ===`, "", `${one(t, SKOS + "definition")} ${code(t)}`, "");
     if (alt(t).length) out.push(`* Also called: ${alt(t).join(", ")}.`);
+    const up = m.refs(t, "http://www.w3.org/2000/01/rdf-schema#subClassOf"), down = m.ofType("EntityType").filter(s => m.refs(s, "http://www.w3.org/2000/01/rdf-schema#subClassOf").includes(t));
+    if (up.length) out.push(`* A kind of: ${L(up[0])}, so it takes part in every relationship of ${m.label(up[0]).toLowerCase()}.`);
+    if (down.length) out.push(`* Kinds: ${down.map(s => L(s)).join(", ")}.`);
     for (const r of rels.filter(r => ends(r, "domainIncludes").includes(t))) out.push(`* ${m.label(t)} ${L(r, m.label(r))} ${ends(r, "rangeIncludes").map(cls).join(" or ")}.`);
     out.push(...notes(t).map(n => "\n" + n), "");
   }
