@@ -310,7 +310,7 @@ wfm:WFM-0157 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     skos:prefLabel "Net staffing"@en ;
     skos:altLabel "Staffing against requirement"@en , "Over and under staffing"@en , "Staffing variance"@en ;
     skos:definition "How far the agents on a queue in an interval are above or below the staffing requirement."@en ;
-    skos:scopeNote "In every variant r(t) is the staffing requirement for interval t. Below zero, contacts wait longer; above it, the surplus is paid for in idle time. Report it interval by interval: over a day, surpluses in some intervals net off shortfalls in others and hide both."@en ;
+    skos:scopeNote "In every variant r(t) is required agents (WFM-0180) for interval t. Below zero, contacts wait longer; above it, the surplus is paid for in idle time. Report it interval by interval: over a day, surpluses in some intervals net off shortfalls in others and hide both."@en ;
     skos:scopeNote "Sources disagree on the sign. Here a surplus is positive and a shortfall negative; a tool that subtracts the other way reports the same figure with the sign reversed."@en ;
     skos:scopeNote "Across queues, agents who serve several queues are counted once on each, and the requirements were worked out queue by queue, so summing net staffing across queues overstates both sides. A figure for a group of queues needs a requirement worked out for the group."@en ;
     skos:scopeNote "No variant is recommended: the scheduled form serves planning and the staffed form serves the day, and the share form exists only to compare queues of different sizes."@en .
@@ -321,7 +321,7 @@ wfm:WFM-0158 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     skos:prefLabel "Net staffing: scheduled less required"@en ;
     skos:altLabel "Planned net staffing"@en ;
     skos:definition "Agents scheduled to be open for the queue's contacts in the interval, less the staffing requirement. Breaks, meals, training and other activities off the queue are taken out of the scheduled figure."@en ;
-    wfm:formula "s(t) - r(t), where s(t) is the scheduled time in activities that handle the queue's contacts during interval t, divided by the length of t" ;
+    wfm:formula "s(t) - r(t), where s(t) is scheduled agents (WFM-0181) for interval t" ;
     skos:scopeNote "Read before the day, from the schedule. It does not see absence, lateness or overtime decided on the day."@en ;
     dct:source <https://help.nicecxone.com/content/metrics/wfmmetrics.htm> , <https://help.nicecxone.com/content/workforcemanagement/netstaffingandsimulation.htm> .
 
@@ -331,7 +331,7 @@ wfm:WFM-0159 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     skos:prefLabel "Net staffing: staffed less required"@en ;
     skos:altLabel "Actual net staffing"@en ;
     skos:definition "Agents actually open for the queue's contacts in the interval, less the staffing requirement. An agent is open while available for or handling the queue's contacts, whether rostered or on unscheduled overtime."@en ;
-    wfm:formula "a(t) - r(t), where a(t) is the agent time spent available for or handling the queue's contacts during interval t, divided by the length of t" ;
+    wfm:formula "a(t) - r(t), where a(t) is staffed agents (WFM-0182) for interval t" ;
     skos:scopeNote "The figure intraday teams act on. It differs from the scheduled form by absence, lateness, early finishes, adherence and overtime decided on the day."@en ;
     dct:source <https://help.nicecxone.com/content/metrics/wfmmetrics.htm> .
 
@@ -352,3 +352,48 @@ wfm:WFM-0170 a wfm:Parameter ; skos:inScheme wfm:workforce ; wfm:status "draft" 
     skos:altLabel "Lead time"@en , "Forecast lead time"@en ;
     skos:definition "How far ahead of the period a forecast was fixed: the time from the forecast being made to the start of the period it forecasts."@en ;
     skos:scopeNote "Error usually grows with the horizon, so accuracy figures compare only at the same horizon. An operation that reforecasts keeps each version and scores each at its own horizon; an accuracy figure that averages horizons hides how far ahead the plan could be trusted."@en .
+
+# ---- Interval staffing ----------------------------------------------------
+# Counts of agents in an interval are agent time divided by the interval's length, so they can be
+# fractional, and they are levels: they are not summed across intervals.
+
+wfm:WFM-0180 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:counts wfm:WFM-0176 ; wfm:timeBasis wfm:AtAMoment ;
+    wfm:dependsOn wfm:WFM-0062 , wfm:WFM-0184 , wfm:WFM-0185 ;
+    skos:prefLabel "Required agents"@en ;
+    skos:altLabel "Net staffing requirement"@en , "Required agents per interval"@en ;
+    skos:definition "The human agents a queue needs open in an interval to meet its service level target, worked out from the forecast contacts and average handle time for that interval."@en ;
+    skos:scopeNote "It counts agents open for the queue's contacts, so it is before shrinkage: the agents to schedule are more. It is usually worked out with Erlang C, or with Erlang A where abandonment matters, and raised where needed so that occupancy stays at or below the maximum occupancy. Erlang A also depends on average patience (WFM-0186)."@en ;
+    skos:scopeNote "A level, not a flow: it is not summed across intervals. For a group of queues it is worked out for the group, not summed across queues: queues served by the same agents need fewer agents together than apart."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Interval_Level_Staffing_Requirements> , <https://help.nicecxone.com/content/workforcemanagement/staffingrequirementcalculations.htm> .
+
+wfm:WFM-0181 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:counts wfm:WFM-0176 ; wfm:timeBasis wfm:AtAMoment ;
+    skos:prefLabel "Scheduled agents"@en ;
+    skos:altLabel "Scheduled staff"@en , "Scheduled open agents"@en ;
+    skos:definition "The human agents the schedule has open for a queue's contacts in an interval: scheduled time in activities that handle the queue's contacts during the interval, divided by the interval's length."@en ;
+    skos:scopeNote "Breaks, meals, training and other activities off the queue are taken out. An agent scheduled for half the interval counts as one half, and an agent scheduled on several queues counts on each. It is the scheduled side of net staffing (WFM-0158)."@en ;
+    dct:source <https://help.nicecxone.com/content/metrics/wfmmetrics.htm> , <https://help.nicecxone.com/content/workforcemanagement/netstaffingandsimulation.htm> .
+
+wfm:WFM-0182 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:counts wfm:WFM-0176 ; wfm:timeBasis wfm:AtAMoment ;
+    skos:prefLabel "Staffed agents"@en ;
+    skos:altLabel "Actual staff"@en , "Open agents"@en ;
+    skos:definition "The human agents actually open for a queue's contacts in an interval: time spent available for or handling the queue's contacts during the interval, divided by the interval's length."@en ;
+    skos:scopeNote "An agent is open whether rostered or on unscheduled overtime. It is the staffed side of net staffing (WFM-0159), and differs from scheduled agents by absence, lateness, early finishes, adherence and overtime decided on the day."@en ;
+    dct:source <https://help.nicecxone.com/content/metrics/wfmmetrics.htm> .
+
+wfm:WFM-0183 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:counts wfm:WFM-0176 ; wfm:timeBasis wfm:AtAMoment ;
+    skos:prefLabel "Agents handling contacts"@en ;
+    skos:altLabel "Agents on contacts"@en , "Agents in work"@en ;
+    skos:definition "The human agents in an in-work state, handling contacts, at a moment."@en ;
+    skos:scopeNote "An agent holding several contacts at once counts once. Across queues each agent is counted once. It is never summed over time: a figure for an interval is a stated statistic of the snapshots, such as their average."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Wallboard_Design_and_Real-Time_Visualization> .
+
+wfm:WFM-0185 a wfm:Parameter ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    skos:prefLabel "Maximum occupancy"@en ;
+    skos:altLabel "Occupancy cap"@en , "Occupancy ceiling"@en ;
+    skos:definition "The highest occupancy staffing is planned at: required agents are never fewer than the workload divided by it."@en ;
+    skos:scopeNote "Set to keep agents from working at sustained high occupancy. Where the service level target alone would need fewer agents, the cap decides the requirement; it bites most on large queues."@en ;
+    dct:source <https://help.nicecxone.com/content/workforcemanagement/staffingrequirementcalculations.htm> , <https://docs.aws.amazon.com/connect/latest/adminguide/capacity-planning-create-scenarios.html> , <https://www.callcentrehelper.com/forecasting-fundamentals-9-maximum-occupancy-231177.htm> .
