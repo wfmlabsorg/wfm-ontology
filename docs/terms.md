@@ -424,6 +424,7 @@ Linked from: [Agent](#wfm-0104) ([is a member of](#wfm-0118)).
 
 A place, physical or virtual, that agents are attached to for planning and reporting.  
 Also called: Location.  
+Site is in region: [Region](#wfm-0174) `WFM-0175`.  
 Linked from: [Agent](#wfm-0104) or [Team](#wfm-0105) ([is based at](#wfm-0119)).
 
 ### <a id="wfm-0107"></a><a id="WFM-0107"></a>Skill `WFM-0107`
@@ -437,6 +438,7 @@ A line of contacts of one kind waiting for an agent. It is the level at which de
 Note: Systems differ on whether a queue, a skill and a work type are one thing or three. Here a queue holds waiting contacts and a skill belongs to an agent.  
 Queue requires skill: [Skill](#wfm-0107) `WFM-0121`.  
 Queue is on channel: a channel `WFM-0122`.  
+Queue is in region: [Region](#wfm-0174) `WFM-0175`.  
 Linked from: [Contact](#wfm-0109) ([waits in](#wfm-0123)); [Forecast](#wfm-0116) or [Staffing requirement](#wfm-0117) ([is made for queue](#wfm-0132)).
 
 ### <a id="wfm-0109"></a><a id="WFM-0109"></a>Contact `WFM-0109`
@@ -504,6 +506,14 @@ Also called: Agent requirement, Required staff.
 Staffing requirement is made for queue: [Queue](#wfm-0108) `WFM-0132`.  
 Staffing requirement covers interval: [Interval](#wfm-0110) `WFM-0133`.  
 Staffing requirement is worked out from: [Forecast](#wfm-0116) `WFM-0134`.
+
+### <a id="wfm-0174"></a><a id="WFM-0174"></a>Region `WFM-0174`
+
+A geographic grouping of queues and sites, used for planning and reporting. A region can sit inside a larger one.  
+Also called: Geographic region, Sub-region.  
+Note: Different from a site, which is a place agents are attached to. Regions are drawn by the organization and are redrawn when it reorganizes, so a figure by region names the version of the grouping it used.  
+Region is in region: [Region](#wfm-0174) `WFM-0175`.  
+Linked from: [Site](#wfm-0106) or [Queue](#wfm-0108) or [Region](#wfm-0174) ([is in region](#wfm-0175)).
 
 ## Relationships
 
@@ -610,6 +620,12 @@ The staffing requirement is computed from the forecast.
 From: [Staffing requirement](#wfm-0117).  
 To: [Forecast](#wfm-0116).
 
+### <a id="wfm-0175"></a><a id="WFM-0175"></a>is in region `WFM-0175`
+
+The queue, site or smaller region belongs to the region.  
+From: [Site](#wfm-0106) or [Queue](#wfm-0108) or [Region](#wfm-0174).  
+To: [Region](#wfm-0174).
+
 ## Channels
 
 ### <a id="wfm-0099"></a><a id="WFM-0099"></a>Voice `WFM-0099`
@@ -661,6 +677,12 @@ Note: Twenty-four hours is common. The window must be stated wherever a figure d
 How far ahead of the period a forecast was fixed: the time from the forecast being made to the start of the period it forecasts.  
 Also called: Forecast lead time, Lead time.  
 Note: Error usually grows with the horizon, so accuracy figures compare only at the same horizon. An operation that reforecasts keeps each version and scores each at its own horizon; an accuracy figure that averages horizons hides how far ahead the plan could be trusted.
+
+### <a id="wfm-0171"></a><a id="WFM-0171"></a>Chat concurrency limit `WFM-0171`
+
+The most chat sessions one agent is given at the same time.  
+Also called: Chats at once, Concurrency, Concurrent chat limit.  
+Note: Set by routing. The concurrency an agent actually works, averaged over the day, is lower than the limit and varies from agent to agent and hour to hour.
 
 ## Measures
 
@@ -868,6 +890,7 @@ Published definitions: 1 exact, 8 close, 0 possible.
 #### <a id="wfm-0052"></a><a id="WFM-0052"></a>Average handle time: chat, agent work time `WFM-0052`
 
 Chat in-work time divided by handled chat sessions. This is agent work time, not the elapsed length of the session.  
+Note: The session-length form is recorded as WFM-0172.  
 Numerator: [Chat in-work time](#wfm-0032).  
 Denominator: [Handled contacts](#wfm-0034).  
 Channel: [Chat](#wfm-0100).  
@@ -885,6 +908,17 @@ Unit: time per contact.
 Roll-up: Ratio of sums.  
 Published definitions: 0 exact, 1 close, 0 possible.
 
+#### <a id="wfm-0172"></a><a id="WFM-0172"></a>Average handle time: chat, session length `WFM-0172`
+
+The time each handled chat session was open with an agent, from assignment to the agent until it ended, divided by handled chat sessions. Sessions overlap, so this is the customer's clock, not the agent's.  
+Also called: Chat session elapsed time, Contact handle time, chat.  
+Note: Longer than agent work time by roughly the concurrency actually worked: at two chats at once a session open for ten minutes holds about five minutes of the agent's time. Dividing by the limit, or by an average concurrency, only estimates agent work time; staffing from session length without that division overstates the agents needed.  
+Formula: sum over handled chat sessions c of (end of c - assignment of c to an agent), divided by the number of handled chat sessions.  
+Channel: [Chat](#wfm-0100).  
+Unit: time per contact.  
+Depends on: [Chat concurrency limit](#wfm-0171).  
+Published definitions: none recorded.
+
 ### <a id="wfm-0064"></a><a id="WFM-0064"></a>Service level `WFM-0064`
 
 The share of contacts answered within the service threshold.  
@@ -900,6 +934,7 @@ Numerator: [Contacts answered within the service threshold](#wfm-0056).
 Denominator: [Offered contacts](#wfm-0054).  
 Unit: proportion.  
 Roll-up: Ratio of sums.  
+Counting rule: Credit to arrival.  
 Depends on: [Service threshold](#wfm-0062).  
 Published definitions: 1 exact, 2 close, 3 possible.
 
@@ -942,6 +977,20 @@ Numerator: [Contacts answered within the service threshold](#wfm-0056).
 Denominator: [Offered contacts](#wfm-0054) less [Short abandons](#wfm-0059), [Contacts abandoned after the short-abandon threshold and within the service threshold](#wfm-0060).  
 Unit: proportion.  
 Roll-up: Ratio of sums.  
+Depends on: [Service threshold](#wfm-0062).  
+Published definitions: none recorded.
+
+#### <a id="wfm-0173"></a><a id="WFM-0173"></a>Service level: abandons counted as misses, credited to completion `WFM-0173`
+
+Contacts answered within the service threshold, divided by answered and abandoned contacts, each counted in the interval in which it was answered or abandoned rather than the one in which it arrived.  
+Also called: Service level on contacts finished in the interval.  
+Note: Over a day that starts and ends with an empty queue it gives the same figure as crediting to arrival. Interval by interval it does not: contacts still waiting at the end of an interval are left out of that interval and counted in a later one, so an interval where the queue builds reads better than it was, and the interval where it clears reads worse.  
+Note: Common in platform interval reports. No published definition read so far states the crediting rule; the parts are those of WFM-0065.  
+Numerator: [Contacts answered within the service threshold](#wfm-0056).  
+Denominator: [Offered contacts](#wfm-0054).  
+Unit: proportion.  
+Roll-up: Ratio of sums.  
+Counting rule: Credit to completion.  
 Depends on: [Service threshold](#wfm-0062).  
 Published definitions: none recorded.
 

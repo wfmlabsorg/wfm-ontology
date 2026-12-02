@@ -258,10 +258,28 @@ wfm:WFM-0052 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "dra
     wfm:variantOf wfm:WFM-0050 ;
     skos:prefLabel "Average handle time: chat, agent work time"@en ;
     skos:definition "Chat in-work time divided by handled chat sessions. This is agent work time, not the elapsed length of the session."@en ;
+    skos:scopeNote "The session-length form is recorded as WFM-0172."@en ;
     wfm:numeratorIncludes wfm:WFM-0032 ;
     wfm:denominatorIncludes wfm:WFM-0034 ;
     wfm:rollUp wfm:RatioOfSums ;
     dct:source <https://wiki.wfmlabs.org/wiki/The_Definitions_Register> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
+
+wfm:WFM-0171 a wfm:Parameter ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    skos:prefLabel "Chat concurrency limit"@en ;
+    skos:altLabel "Concurrency"@en , "Chats at once"@en , "Concurrent chat limit"@en ;
+    skos:definition "The most chat sessions one agent is given at the same time."@en ;
+    skos:scopeNote "Set by routing. The concurrency an agent actually works, averaged over the day, is lower than the limit and varies from agent to agent and hour to hour."@en .
+
+wfm:WFM-0172 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    wfm:unit wfm:TimePerContact ; wfm:channel wfm:WFM-0100 ;
+    wfm:dependsOn wfm:WFM-0171 ;
+    wfm:variantOf wfm:WFM-0050 ;
+    skos:prefLabel "Average handle time: chat, session length"@en ;
+    skos:altLabel "Chat session elapsed time"@en , "Contact handle time, chat"@en ;
+    skos:definition "The time each handled chat session was open with an agent, from assignment to the agent until it ended, divided by handled chat sessions. Sessions overlap, so this is the customer's clock, not the agent's."@en ;
+    wfm:formula "sum over handled chat sessions c of (end of c - assignment of c to an agent), divided by the number of handled chat sessions" ;
+    skos:scopeNote "Longer than agent work time by roughly the concurrency actually worked: at two chats at once a session open for ten minutes holds about five minutes of the agent's time. Dividing by the limit, or by an average concurrency, only estimates agent work time; staffing from session length without that division overstates the agents needed."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Chat_Concurrency_and_Handle_Time> , <https://wiki.wfmlabs.org/wiki/Average_Handle_Time> .
 
 wfm:WFM-0053 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
     wfm:unit wfm:TimePerContact ; wfm:channel wfm:WFM-0101 ;
