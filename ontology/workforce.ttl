@@ -154,7 +154,7 @@ wfm:WFM-0082 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
 
 wfm:WFM-0083 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:unit wfm:UnitOfForecastQuantity ;
-    wfm:variantOf wfm:WFM-0082 ;
+    wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Mean absolute error"@en ; skos:altLabel "MAE"@en ;
     skos:definition "The average size of the error, in the units of the thing forecast."@en ;
     wfm:formula "sum over t of |e(t)|, divided by n" ;
@@ -162,7 +162,7 @@ wfm:WFM-0083 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
 
 wfm:WFM-0084 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:unit wfm:UnitOfForecastQuantity ;
-    wfm:variantOf wfm:WFM-0082 ;
+    wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Root mean squared error"@en ; skos:altLabel "RMSE"@en ;
     skos:definition "The square root of the average squared error. Large errors weigh more than small ones."@en ;
     wfm:formula "square root of (sum over t of e(t) squared, divided by n)" ;
@@ -170,7 +170,7 @@ wfm:WFM-0084 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
 
 wfm:WFM-0085 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ;
-    wfm:variantOf wfm:WFM-0082 ;
+    wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Mean absolute percentage error"@en ; skos:altLabel "MAPE"@en ;
     skos:definition "The average of each period's error as a share of that period's actual, usually shown as a percentage. Every period weighs the same, however small its volume."@en ;
     wfm:formula "sum over t of |e(t) / y(t)|, divided by n" ;
@@ -179,7 +179,7 @@ wfm:WFM-0085 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
 
 wfm:WFM-0086 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ;
-    wfm:variantOf wfm:WFM-0082 ;
+    wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Symmetric mean absolute percentage error"@en ; skos:altLabel "sMAPE"@en ;
     skos:definition "The average of each period's error as a share of the mean of that period's actual and forecast. Bounded between 0 and 2, or 0 and 200 percent."@en ;
     wfm:formula "sum over t of |e(t)| / ((|y(t)| + |f(t)|) / 2), divided by n" ;
@@ -187,7 +187,7 @@ wfm:WFM-0086 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
 
 wfm:WFM-0087 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ;
-    wfm:variantOf wfm:WFM-0082 ;
+    wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Mean absolute scaled error"@en ; skos:altLabel "MASE"@en ;
     skos:definition "Mean absolute error divided by the mean absolute error of a seasonal naive forecast on the training data. Below one beats the naive forecast."@en ;
     wfm:formula "(sum over t of |e(t)| divided by n), divided by (sum over t from m+1 to T of |y(t) - y(t-m)| divided by (T - m)); m is the seasonal period and T the length of the training data" ;
@@ -195,7 +195,7 @@ wfm:WFM-0087 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
 
 wfm:WFM-0088 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:unit wfm:UnitOfForecastQuantity ; wfm:direction wfm:BestNearZero ;
-    wfm:variantOf wfm:WFM-0082 ;
+    wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Mean error"@en ; skos:altLabel "ME"@en , "Forecast bias"@en , "Bias"@en ;
     skos:definition "The average error with its sign kept. It shows whether the forecast runs high or low, not how large the errors are."@en ;
     wfm:formula "sum over t of e(t), divided by n" ;
@@ -203,7 +203,7 @@ wfm:WFM-0088 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
 
 wfm:WFM-0089 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ;
-    wfm:variantOf wfm:WFM-0082 ; wfm:recommended true ;
+    wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ; wfm:recommended true ;
     wfm:recommendedReason "Low-volume periods distort it less than they distort the mean absolute percentage error, and it follows the cost of intraday error more closely. It says nothing about direction, so it is reported with the mean error. Hyndman prefers the mean absolute scaled error when comparing across series; Call Centre Helper recommends the mean absolute percentage error."@en ;
     wfm:recommendedBasis <https://arxiv.org/abs/2101.10122> , <https://otexts.com/fpp3/accuracy.html> ;
     skos:prefLabel "Weighted absolute percentage error"@en ; skos:altLabel "WAPE"@en ;
@@ -213,7 +213,7 @@ wfm:WFM-0089 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
 
 wfm:WFM-0138 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ; wfm:direction wfm:BestNearZero ;
-    wfm:variantOf wfm:WFM-0082 ;
+    wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Percentage error by interval"@en ; skos:altLabel "Percent variance"@en , "Forecast variance"@en ;
     skos:definition "Each interval's forecast less its actual, as a share of the actual, with the sign kept, usually shown as a percentage. It is reported interval by interval and not averaged."@en ;
     wfm:formula "(f(t) - y(t)) / y(t), for each period t" ;
@@ -301,3 +301,54 @@ wfm:WFM-0151 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:rollUp wfm:RecomputeOverPeriods ;
     skos:scopeNote "The national statistics that use this form count as overtime only hours paid at a premium beyond the normal day or week."@en ;
     dct:source <https://www.bls.gov/opub/hom/ces/concepts.htm> .
+
+# ---- Net staffing -----------------------------------------------------------
+
+wfm:WFM-0157 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:direction wfm:BestNearZero ;
+    wfm:directionBasis <https://help.nicecxone.com/content/workforcemanagement/netstaffingandsimulation.htm> ;
+    skos:prefLabel "Net staffing"@en ;
+    skos:altLabel "Staffing against requirement"@en , "Over and under staffing"@en , "Staffing variance"@en ;
+    skos:definition "How far the agents on a queue in an interval are above or below the staffing requirement."@en ;
+    skos:scopeNote "In every variant r(t) is the staffing requirement for interval t. Below zero, contacts wait longer; above it, the surplus is paid for in idle time. Report it interval by interval: over a day, surpluses in some intervals net off shortfalls in others and hide both."@en ;
+    skos:scopeNote "Sources disagree on the sign. Here a surplus is positive and a shortfall negative; a tool that subtracts the other way reports the same figure with the sign reversed."@en ;
+    skos:scopeNote "Across queues, agents who serve several queues are counted once on each, and the requirements were worked out queue by queue, so summing net staffing across queues overstates both sides. A figure for a group of queues needs a requirement worked out for the group."@en ;
+    skos:scopeNote "No variant is recommended: the scheduled form serves planning and the staffed form serves the day, and the share form exists only to compare queues of different sizes."@en .
+
+wfm:WFM-0158 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Agents ;
+    wfm:variantOf wfm:WFM-0157 ;
+    skos:prefLabel "Net staffing: scheduled less required"@en ;
+    skos:altLabel "Planned net staffing"@en ;
+    skos:definition "Agents scheduled to be open for the queue's contacts in the interval, less the staffing requirement. Breaks, meals, training and other activities off the queue are taken out of the scheduled figure."@en ;
+    wfm:formula "s(t) - r(t), where s(t) is the scheduled time in activities that handle the queue's contacts during interval t, divided by the length of t" ;
+    skos:scopeNote "Read before the day, from the schedule. It does not see absence, lateness or overtime decided on the day."@en ;
+    dct:source <https://help.nicecxone.com/content/metrics/wfmmetrics.htm> , <https://help.nicecxone.com/content/workforcemanagement/netstaffingandsimulation.htm> .
+
+wfm:WFM-0159 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Agents ;
+    wfm:variantOf wfm:WFM-0157 ;
+    skos:prefLabel "Net staffing: staffed less required"@en ;
+    skos:altLabel "Actual net staffing"@en ;
+    skos:definition "Agents actually open for the queue's contacts in the interval, less the staffing requirement. An agent is open while available for or handling the queue's contacts, whether rostered or on unscheduled overtime."@en ;
+    wfm:formula "a(t) - r(t), where a(t) is the agent time spent available for or handling the queue's contacts during interval t, divided by the length of t" ;
+    skos:scopeNote "The figure intraday teams act on. It differs from the scheduled form by absence, lateness, early finishes, adherence and overtime decided on the day."@en ;
+    dct:source <https://help.nicecxone.com/content/metrics/wfmmetrics.htm> .
+
+wfm:WFM-0160 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:variantOf wfm:WFM-0157 ;
+    skos:prefLabel "Net staffing: staffed less required, as a share of required"@en ;
+    skos:altLabel "Staffing variance percentage"@en ;
+    skos:definition "Staffed less required, divided by the staffing requirement, usually shown as a percentage. It lets queues of different sizes be compared."@en ;
+    wfm:formula "(a(t) - r(t)) / r(t), with a(t) as in the staffed form" ;
+    skos:scopeNote "Undefined when the requirement is zero, and unstable when it is small: one agent over a requirement of two reads as fifty percent."@en ;
+    dct:source <https://help.nicecxone.com/content/metrics/wfmmetrics.htm> .
+
+# ---- Forecast horizon ---------------------------------------------------------
+
+wfm:WFM-0170 a wfm:Parameter ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    skos:prefLabel "Forecast horizon"@en ;
+    skos:altLabel "Lead time"@en , "Forecast lead time"@en ;
+    skos:definition "How far ahead of the period a forecast was fixed: the time from the forecast being made to the start of the period it forecasts."@en ;
+    skos:scopeNote "Error usually grows with the horizon, so accuracy figures compare only at the same horizon. An operation that reforecasts keeps each version and scores each at its own horizon; an accuracy figure that averages horizons hides how far ahead the plan could be trusted."@en .

@@ -264,6 +264,12 @@ Channel: [Asynchronous work](#wfm-0101).
   - [Involuntary separations](#wfm-0073) `WFM-0073`
 - [Average headcount, start and end](#wfm-0074) `WFM-0074`
 - [Average headcount, monthly](#wfm-0090) `WFM-0090`
+- [Contacts in queue](#wfm-0153) `WFM-0153`
+- [Self-service contacts](#wfm-0162) `WFM-0162`
+  - [Contacts transferred from self-service](#wfm-0163) `WFM-0163`
+  - [Contacts ended in self-service](#wfm-0164) `WFM-0164`
+    - [Contacts resolved in self-service](#wfm-0165) `WFM-0165`
+    - [Contacts ended in self-service unresolved](#wfm-0166) `WFM-0166`
 
 ### <a id="wfm-0034"></a><a id="WFM-0034"></a>Handled contacts `WFM-0034`
 
@@ -353,6 +359,47 @@ Note: A level over a period, not a flow: it does not add up across periods.
 
 The mean of the month-end numbers of employees across the period.  
 Note: A level over a period, not a flow: it does not add up across periods. Used where headcount swings through the year.
+
+### <a id="wfm-0153"></a><a id="WFM-0153"></a>Contacts in queue `WFM-0153`
+
+Contacts that have entered a queue and, at the moment of counting, are neither answered nor abandoned.  
+Also called: Calls in queue, Calls waiting, Contacts waiting, Queue size.  
+Note: Taken at a moment, unlike the other contact counts, so it is not part of offered contacts and does not add up over time. Across queues at one moment it is summed, counting a contact waiting for several queues at once only once. A figure for an interval must say which statistic of the snapshots it is, such as the average or the largest.  
+Counts: [Contact](#wfm-0109).
+
+### <a id="wfm-0162"></a><a id="WFM-0162"></a>Self-service contacts `WFM-0162`
+
+Contacts that entered an automated self-service channel, such as an interactive voice response system, a chatbot or an AI agent, in the period.  
+Also called: Contacts entering self-service.  
+Note: Self-service contacts that are transferred to an agent enter a queue and are then counted in offered contacts as well. Contacts that end in self-service never reach a queue and are in neither part of offered contacts.  
+Counts: [Contact](#wfm-0109).
+
+### <a id="wfm-0163"></a><a id="WFM-0163"></a>Contacts transferred from self-service `WFM-0163`
+
+Self-service contacts passed to an agent, including those where the customer asked for a callback.  
+Also called: Escalated contacts.  
+Part of: [Self-service contacts](#wfm-0162).  
+Counts: [Contact](#wfm-0109).
+
+### <a id="wfm-0164"></a><a id="WFM-0164"></a>Contacts ended in self-service `WFM-0164`
+
+Self-service contacts that ended without being passed to an agent, whether or not the customer's need was met.  
+Part of: [Self-service contacts](#wfm-0162).  
+Counts: [Contact](#wfm-0109).
+
+### <a id="wfm-0165"></a><a id="WFM-0165"></a>Contacts resolved in self-service `WFM-0165`
+
+Contacts ended in self-service that reached a successful outcome and were not followed by a further contact from the same customer, on any channel, within the repeat-contact window.  
+Part of: [Contacts ended in self-service](#wfm-0164).  
+Counts: [Contact](#wfm-0109).  
+Depends on: [Repeat-contact window](#wfm-0161).
+
+### <a id="wfm-0166"></a><a id="WFM-0166"></a>Contacts ended in self-service unresolved `WFM-0166`
+
+Contacts ended in self-service where the customer gave up, or contacted again within the repeat-contact window.  
+Part of: [Contacts ended in self-service](#wfm-0164).  
+Counts: [Contact](#wfm-0109).  
+Depends on: [Repeat-contact window](#wfm-0161).
 
 ## Things
 
@@ -603,6 +650,17 @@ Also called: Acceptable wait time, Answer time threshold, Target answer time.
 
 The wait at or below which an abandoned contact is treated as a misdial or accidental disconnect, in seconds.  
 Note: Assumed to be no longer than the service threshold.
+
+### <a id="wfm-0161"></a><a id="WFM-0161"></a>Repeat-contact window `WFM-0161`
+
+How long after a contact ends a further contact from the same customer counts as a repeat of it, in hours.  
+Note: Twenty-four hours is common. The window must be stated wherever a figure depends on it.
+
+### <a id="wfm-0170"></a><a id="WFM-0170"></a>Forecast horizon `WFM-0170`
+
+How far ahead of the period a forecast was fixed: the time from the forecast being made to the start of the period it forecasts.  
+Also called: Forecast lead time, Lead time.  
+Note: Error usually grows with the horizon, so accuracy figures compare only at the same horizon. An operation that reforecasts keeps each version and scores each at its own horizon; an accuracy figure that averages horizons hides how far ahead the plan could be trusted.
 
 ## Measures
 
@@ -1039,6 +1097,7 @@ The average size of the error, in the units of the thing forecast.
 Also called: MAE.  
 Formula: sum over t of |e(t)|, divided by n.  
 Unit: unit of the forecast quantity.  
+Depends on: [Forecast horizon](#wfm-0170).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0084"></a><a id="WFM-0084"></a>Root mean squared error `WFM-0084`
@@ -1047,6 +1106,7 @@ The square root of the average squared error. Large errors weigh more than small
 Also called: RMSE.  
 Formula: square root of (sum over t of e(t) squared, divided by n).  
 Unit: unit of the forecast quantity.  
+Depends on: [Forecast horizon](#wfm-0170).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0085"></a><a id="WFM-0085"></a>Mean absolute percentage error `WFM-0085`
@@ -1056,6 +1116,7 @@ Also called: MAPE.
 Note: Undefined when an actual is zero and unstable when actuals are small.  
 Formula: sum over t of |e(t) / y(t)|, divided by n.  
 Unit: proportion.  
+Depends on: [Forecast horizon](#wfm-0170).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0086"></a><a id="WFM-0086"></a>Symmetric mean absolute percentage error `WFM-0086`
@@ -1064,6 +1125,7 @@ The average of each period's error as a share of the mean of that period's actua
 Also called: sMAPE.  
 Formula: sum over t of |e(t)| / ((|y(t)| + |f(t)|) / 2), divided by n.  
 Unit: proportion.  
+Depends on: [Forecast horizon](#wfm-0170).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0087"></a><a id="WFM-0087"></a>Mean absolute scaled error `WFM-0087`
@@ -1072,6 +1134,7 @@ Mean absolute error divided by the mean absolute error of a seasonal naive forec
 Also called: MASE.  
 Formula: (sum over t of |e(t)| divided by n), divided by (sum over t from m+1 to T of |y(t) - y(t-m)| divided by (T - m)); m is the seasonal period and T the length of the training data.  
 Unit: proportion.  
+Depends on: [Forecast horizon](#wfm-0170).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0088"></a><a id="WFM-0088"></a>Mean error `WFM-0088`
@@ -1081,6 +1144,7 @@ Also called: Bias, Forecast bias, ME.
 Formula: sum over t of e(t), divided by n.  
 Unit: unit of the forecast quantity.  
 Direction: best near zero.  
+Depends on: [Forecast horizon](#wfm-0170).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0089"></a><a id="WFM-0089"></a>Weighted absolute percentage error `WFM-0089` (recommended)
@@ -1090,6 +1154,7 @@ Also called: WAPE.
 Recommended because: Low-volume periods distort it less than they distort the mean absolute percentage error, and it follows the cost of intraday error more closely. It says nothing about direction, so it is reported with the mean error. Hyndman prefers the mean absolute scaled error when comparing across series; Call Centre Helper recommends the mean absolute percentage error. Basis: [1](https://arxiv.org/abs/2101.10122), [2](https://otexts.com/fpp3/accuracy.html).  
 Formula: sum over t of |e(t)|, divided by sum over t of y(t).  
 Unit: proportion.  
+Depends on: [Forecast horizon](#wfm-0170).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0138"></a><a id="WFM-0138"></a>Percentage error by interval `WFM-0138`
@@ -1100,6 +1165,7 @@ Note: The sign runs the other way from e(t): a positive figure means the forecas
 Formula: (f(t) - y(t)) / y(t), for each period t.  
 Unit: proportion.  
 Direction: best near zero.  
+Depends on: [Forecast horizon](#wfm-0170).  
 Published definitions: none recorded.
 
 ### <a id="wfm-0140"></a><a id="WFM-0140"></a>Average speed of answer `WFM-0140`
@@ -1211,5 +1277,101 @@ Note: The national statistics that use this form count as overtime only hours pa
 Formula: O divided by E; O is the overtime hours in the period and E is the number of employees, counting those with no overtime.  
 Unit: time per employee.  
 Roll-up: Ratio of sums across groups, recomputed across periods.  
-Published definitions: 1 exact, 0 close, 0 possible.  
+Published definitions: 1 exact, 0 close, 0 possible.
+
+### <a id="wfm-0154"></a><a id="WFM-0154"></a>Longest wait `WFM-0154`
+
+The wait of the single contact that has waited, or did wait, longest in queue.  
+Also called: Longest delay in queue, Longest wait time, Oldest contact waiting.  
+Note: Judged like average speed of answer: driving it to zero is bought with idle agents. Many tools treat lower as better. Unlike an average it shows the worst case, which is why it drives real-time alerts.  
+Note: Longest available time, the longest an agent has waited for a contact, is sometimes reported under the same name. It measures agents, not contacts, and is not a variant.  
+Note: No variant is recommended: the two answer different questions, one live and one after the fact, and an operation usually needs both.  
+Direction: best within a range. Basis: [1](https://www.copc.com/service-level-are-you-measuring-it-the-wrong-way/), [2](https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf).
+
+#### <a id="wfm-0155"></a><a id="WFM-0155"></a>Longest wait: oldest contact now waiting `WFM-0155`
+
+At the moment of reading, the time since the oldest contact still in queue entered it. Zero when no contact is waiting.  
+Also called: Oldest contact age.  
+Note: A real-time reading over the contacts counted as contacts in queue. Across queues the result is the largest of the queue figures, never their sum or average.  
+Formula: at snapshot time s, the maximum over contacts c in queue at s of (s - entry time of c); 0 when no contact is in queue.  
+Unit: duration.  
+Roll-up: Maximum.  
+Published definitions: none recorded.
+
+#### <a id="wfm-0156"></a><a id="WFM-0156"></a>Longest wait: longest completed wait in the period `WFM-0156`
+
+The longest queue wait of any contact that left the queue in the period, by being answered or by abandoning.  
+Also called: Maximum queued time.  
+Note: A historical figure. Some sources take only answered contacts; that form is shorter whenever the longest wait ended in an abandon, and must be stated where used.  
+Formula: the maximum over contacts c that left the queue in the period of (time c left the queue - time c entered it).  
+Unit: duration.  
+Roll-up: Maximum.  
+Published definitions: none recorded.
+
+### <a id="wfm-0157"></a><a id="WFM-0157"></a>Net staffing `WFM-0157`
+
+How far the agents on a queue in an interval are above or below the staffing requirement.  
+Also called: Over and under staffing, Staffing against requirement, Staffing variance.  
+Note: In every variant r(t) is the staffing requirement for interval t. Below zero, contacts wait longer; above it, the surplus is paid for in idle time. Report it interval by interval: over a day, surpluses in some intervals net off shortfalls in others and hide both.  
+Note: Sources disagree on the sign. Here a surplus is positive and a shortfall negative; a tool that subtracts the other way reports the same figure with the sign reversed.  
+Note: Across queues, agents who serve several queues are counted once on each, and the requirements were worked out queue by queue, so summing net staffing across queues overstates both sides. A figure for a group of queues needs a requirement worked out for the group.  
+Note: No variant is recommended: the scheduled form serves planning and the staffed form serves the day, and the share form exists only to compare queues of different sizes.  
+Direction: best near zero. Basis: [1](https://help.nicecxone.com/content/workforcemanagement/netstaffingandsimulation.htm).
+
+#### <a id="wfm-0158"></a><a id="WFM-0158"></a>Net staffing: scheduled less required `WFM-0158`
+
+Agents scheduled to be open for the queue's contacts in the interval, less the staffing requirement. Breaks, meals, training and other activities off the queue are taken out of the scheduled figure.  
+Also called: Planned net staffing.  
+Note: Read before the day, from the schedule. It does not see absence, lateness or overtime decided on the day.  
+Formula: s(t) - r(t), where s(t) is the scheduled time in activities that handle the queue's contacts during interval t, divided by the length of t.  
+Unit: agents.  
+Published definitions: none recorded.
+
+#### <a id="wfm-0159"></a><a id="WFM-0159"></a>Net staffing: staffed less required `WFM-0159`
+
+Agents actually open for the queue's contacts in the interval, less the staffing requirement. An agent is open while available for or handling the queue's contacts, whether rostered or on unscheduled overtime.  
+Also called: Actual net staffing.  
+Note: The figure intraday teams act on. It differs from the scheduled form by absence, lateness, early finishes, adherence and overtime decided on the day.  
+Formula: a(t) - r(t), where a(t) is the agent time spent available for or handling the queue's contacts during interval t, divided by the length of t.  
+Unit: agents.  
+Published definitions: none recorded.
+
+#### <a id="wfm-0160"></a><a id="WFM-0160"></a>Net staffing: staffed less required, as a share of required `WFM-0160`
+
+Staffed less required, divided by the staffing requirement, usually shown as a percentage. It lets queues of different sizes be compared.  
+Also called: Staffing variance percentage.  
+Note: Undefined when the requirement is zero, and unstable when it is small: one agent over a requirement of two reads as fifty percent.  
+Formula: (a(t) - r(t)) / r(t), with a(t) as in the staffed form.  
+Unit: proportion.  
+Published definitions: 1 exact, 0 close, 0 possible.
+
+### <a id="wfm-0167"></a><a id="WFM-0167"></a>Containment rate `WFM-0167`
+
+The share of self-service contacts that did not need an agent.  
+Also called: Bot containment rate, Containment, IVR containment rate, Self-service containment rate.  
+Note: Higher is better only while contained contacts are resolved: a channel that hides the way to an agent raises the figure and harms customers. It is read with the repeat rate and customer satisfaction.  
+Direction: higher is better. Basis: [1](https://wiki.wfmlabs.org/wiki/AI_Containment_Rate_and_Its_Workforce_Implications), [2](https://opsdog.com/products/ivrvru-containment-rate).
+
+#### <a id="wfm-0168"></a><a id="WFM-0168"></a>Containment rate: ended in self-service `WFM-0168`
+
+Contacts ended in self-service divided by self-service contacts. A customer who gives up counts as contained.  
+Note: The form most platforms report, because a hang-up and a solved need look the same in the channel's own log.  
+Numerator: [Contacts ended in self-service](#wfm-0164).  
+Denominator: [Self-service contacts](#wfm-0162).  
+Unit: proportion.  
+Roll-up: Ratio of sums.  
+Published definitions: none recorded.
+
+#### <a id="wfm-0169"></a><a id="WFM-0169"></a>Containment rate: resolved in self-service `WFM-0169` (recommended)
+
+Contacts resolved in self-service divided by self-service contacts.  
+Also called: Resolved containment rate.  
+Note: Needs contacts linked across channels to find repeats. The latest periods are provisional until the repeat-contact window has passed.  
+Recommended because: It counts a contact as contained only when the need was met, so a customer who gives up, or comes back on another channel, counts against the result. The ended-in-self-service form treats those failures as successes and rises when the way to an agent is made harder. Sources read agree that resolution is the test; they differ on how to tell, and this variant states the test as no repeat contact within a stated window. Basis: [1](https://wiki.wfmlabs.org/wiki/AI_Containment_Rate_and_Its_Workforce_Implications), [2](https://opsdog.com/products/ivrvru-containment-rate).  
+Numerator: [Contacts resolved in self-service](#wfm-0165).  
+Denominator: [Self-service contacts](#wfm-0162).  
+Unit: proportion.  
+Roll-up: Ratio of sums.  
+Depends on: [Repeat-contact window](#wfm-0161).  
+Published definitions: 1 exact, 1 close, 0 possible.  
 

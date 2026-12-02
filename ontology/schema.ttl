@@ -284,3 +284,32 @@ wfm:counts a rdf:Property ;
     rdfs:domain wfm:Count ; rdfs:range wfm:EntityType ;
     rdfs:label "counts"@en ;
     rdfs:comment "The kind of thing a count is a number of. Stated on the whole count; its parts count the same kind of thing."@en .
+
+# ---- Added with the queue, staffing and self-service terms -----------------
+
+wfm:TimeBasis a rdfs:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Time basis"@en ;
+    rdfs:comment "Whether a count adds up what happened over a period or what is true at one moment."@en .
+
+wfm:OverAPeriod a wfm:TimeBasis ;
+    skos:prefLabel "Over a period"@en ;
+    skos:definition "The count adds up events in a period, such as contacts offered in an interval. Counts over the periods of a day add up to the count for the day."@en .
+
+wfm:AtAMoment a wfm:TimeBasis ;
+    skos:prefLabel "At a moment"@en ;
+    skos:definition "The count is taken at one moment, such as contacts waiting now. Counts taken at different moments do not add up: a figure for a longer period is a stated statistic of the snapshots, such as their average or their largest."@en .
+
+wfm:timeBasis a rdf:Property ;
+    rdfs:domain wfm:Count ; rdfs:range wfm:TimeBasis ; rdfs:label "time basis"@en ;
+    rdfs:comment "Stated where a count is taken at a moment. A count that does not state it is counted over a period."@en .
+
+wfm:Maximum a wfm:RollUpRule ;
+    skos:prefLabel "Maximum"@en ;
+    skos:definition "Take the largest value across intervals, queues or sites. Never sum or average the values."@en .
+
+wfm:Duration a wfm:Unit ;
+    skos:prefLabel "Duration"@en ;
+    skos:definition "A length of time that belongs to no particular contact or employee, stated in seconds or minutes."@en .
+
+wfm:Agents a wfm:Unit ;
+    skos:prefLabel "Agents"@en ;
+    skos:definition "A number of agents in an interval, counted as agent-time divided by the length of the interval, so it can be fractional: an agent present for half the interval counts as one half."@en .
