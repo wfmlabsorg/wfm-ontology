@@ -411,6 +411,69 @@ wfm:WFM-0190 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
     skos:scopeNote "Some tools take only AI agent conversations as the base, leaving menu-driven phone self-service out; the figure is then this form for that channel of self-service alone."@en ;
     dct:source <https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-bot-dashboard> , <https://wiki.wfmlabs.org/wiki/AI_Containment_Rate_and_Its_Workforce_Implications> .
 
+# ---- Transfers between agents -------------------------------------------
+
+wfm:WFM-0226 a wfm:Count ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:counts wfm:WFM-0109 ;
+    skos:prefLabel "Contacts transferred by an agent"@en ;
+    skos:altLabel "Transferred contacts"@en , "Agent transfers"@en ;
+    skos:definition "Contacts an agent answered and then passed to another agent, team, queue or outside party before the contact ended, in the period. A contact passed on more than once counts once."@en ;
+    skos:scopeNote "Contacts passed from self-service to an agent are counted in contacts transferred from self-service (WFM-0163), not here. A consultation in which the first agent stays on the contact is not a transfer."@en ;
+    dct:source <https://www.cxtoday.com/contact-center/measuring-kpis-that-matter-what-is-call-transfer-rate/> , <https://wiki.wfmlabs.org/wiki/Contact_Center_Metrics_Glossary> .
+
+wfm:WFM-0227 a wfm:Measure ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:direction wfm:LowerIsBetter ;
+    wfm:directionBasis <https://opsdog.com/products/transfer-rate> , <https://wiki.wfmlabs.org/wiki/Call_Center_Metrics> ;
+    skos:prefLabel "Transfer rate"@en ;
+    skos:altLabel "Call transfer rate"@en , "Agent transfer rate"@en ;
+    skos:definition "The share of contacts handled by agents that an agent passed on to someone else to finish."@en ;
+    skos:scopeNote "Some transfers are by design, such as sending fraud contacts to a specialist team, so the rate is read by contact type and with first contact resolution. It is a different measure from escalation rate (WFM-0189), which counts self-service contacts passed to an agent."@en .
+
+wfm:WFM-0228 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:variantOf wfm:WFM-0227 ; wfm:recommended true ;
+    wfm:recommendedReason "The only form recorded, and the one the sources read agree on. Counting each contact once however often it is passed on keeps the rate a share of contacts, so it cannot pass 100 percent; transfers per contact is a separate figure."@en ;
+    wfm:recommendedBasis <https://www.cxtoday.com/contact-center/measuring-kpis-that-matter-what-is-call-transfer-rate/> , <https://opsdog.com/products/transfer-rate> , <https://wiki.wfmlabs.org/wiki/Contact_Center_Metrics_Glossary> ;
+    wfm:numeratorIncludes wfm:WFM-0226 ;
+    wfm:denominatorIncludes wfm:WFM-0034 ;
+    wfm:rollUp wfm:RatioOfSums ;
+    skos:prefLabel "Transfer rate: contacts transferred over contacts handled"@en ;
+    skos:definition "Contacts transferred by an agent divided by handled contacts."@en ;
+    skos:scopeNote "The sources count a transferred contact as handled by the agent who passed it on, so the numerator sits inside the base. Handled contacts (WFM-0034) does not yet say how a transferred contact is counted; this variant assumes the sources' reading."@en ;
+    dct:source <https://nice.com/glossary/transfer-rate> , <https://opsdog.com/products/transfer-rate> , <https://wiki.wfmlabs.org/wiki/Contact_Center_Metrics_Glossary> .
+
+# ---- Repeat contacts -----------------------------------------------------
+
+wfm:WFM-0229 a wfm:Count ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:counts wfm:WFM-0109 ; wfm:dependsOn wfm:WFM-0161 ;
+    skos:prefLabel "Repeat contacts"@en ;
+    skos:altLabel "Recontacts"@en , "Repeat calls"@en ;
+    skos:definition "Handled contacts from a customer whose earlier contact, on any channel, ended within the repeat-contact window before this one began."@en ;
+    skos:scopeNote "Some operations count a repeat only when it is about the same issue as the earlier contact, which needs contact reasons recorded on both; others count any further contact. Which rule is used must be stated."@en ;
+    dct:source <https://www.kustomer.com/glossary/repeat-contact-rate/> , <https://wiki.wfmlabs.org/wiki/First_Contact_Resolution> .
+
+wfm:WFM-0230 a wfm:Measure ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:direction wfm:LowerIsBetter ;
+    wfm:directionBasis <https://www.kustomer.com/glossary/repeat-contact-rate/> , <https://wiki.wfmlabs.org/wiki/First_Contact_Resolution> ;
+    skos:prefLabel "Repeat contact rate"@en ;
+    skos:altLabel "Recontact rate"@en , "Repeat call rate"@en ;
+    skos:definition "The share of handled contacts that repeat an earlier contact from the same customer within the repeat-contact window."@en ;
+    skos:scopeNote "Close to one less first contact resolution measured by repeat contacts, but not equal: first contact resolution counts the earlier contacts that were followed by a repeat, this counts the repeats themselves, and one unresolved contact can draw several."@en .
+
+wfm:WFM-0231 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:dependsOn wfm:WFM-0161 ;
+    wfm:variantOf wfm:WFM-0230 ; wfm:recommended true ;
+    wfm:recommendedReason "The contact-based form the sources give. Counting at the repeat, by looking back over the window, makes a period's figure final when the period closes, unlike forms that wait for the window to pass after each first contact."@en ;
+    wfm:recommendedBasis <https://www.kustomer.com/glossary/repeat-contact-rate/> , <https://wiki.wfmlabs.org/wiki/First_Contact_Resolution> ;
+    wfm:numeratorIncludes wfm:WFM-0229 ;
+    wfm:denominatorIncludes wfm:WFM-0034 ;
+    wfm:rollUp wfm:RatioOfSums ;
+    skos:prefLabel "Repeat contact rate: repeat contacts over contacts handled"@en ;
+    skos:definition "Repeat contacts divided by handled contacts."@en ;
+    skos:scopeNote "A customer-based form, customers who contacted again over customers who contacted, is also published and gives a different figure; it is not recorded here. Needs contacts linked to customers across channels."@en ;
+    dct:source <https://www.kustomer.com/glossary/repeat-contact-rate/> , <https://www.cxtoday.com/contact-center/how-to-measure-first-contact-resolution/> .
+
 # ---- Intervals meeting the service level target ---------------------------
 
 wfm:WFM-0187 a wfm:Measure ; skos:inScheme wfm:contacts ; wfm:status "draft" ;

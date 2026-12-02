@@ -464,13 +464,23 @@ wfm:WFM-0198 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
 wfm:WFM-0199 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ;
     wfm:variantOf wfm:WFM-0198 ; wfm:recommended true ;
-    wfm:recommendedReason "The only form recorded. Taking the smaller of scheduled and required in each interval stops a surplus in a quiet interval hiding a shortfall in a busy one."@en ;
+    wfm:recommendedReason "Taking the smaller of scheduled and required in each interval stops a surplus in a quiet interval hiding a shortfall in a busy one, and weighing each interval by its requirement makes a ten-agent shortfall count for more than a one-agent one. The share of intervals covered (WFM-0232) treats those two the same."@en ;
     wfm:recommendedBasis <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> ;
     skos:prefLabel "Schedule coverage: requirement met, interval by interval"@en ;
     skos:definition "The sum over intervals of the smaller of scheduled and required agents, divided by the sum of required agents."@en ;
     wfm:formula "sum over t of min(s(t), r(t)), divided by sum over t of r(t); s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours" ;
     skos:scopeNote "The same as one less understaffed agents over required agents, summed across intervals, the form some tools publish."@en ;
     dct:source <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> .
+
+wfm:WFM-0232 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:variantOf wfm:WFM-0198 ;
+    skos:prefLabel "Schedule coverage: share of intervals covered"@en ;
+    skos:altLabel "Interval coverage rate"@en , "Staffing feasibility rate"@en ;
+    skos:definition "The number of intervals in which scheduled agents are at or above required agents, divided by the number of intervals that have a requirement."@en ;
+    wfm:formula "number of intervals t with s(t) at or above r(t), divided by the number of intervals with r(t) above zero; s(t) is scheduled agents (WFM-0181) and r(t) required agents (WFM-0180)" ;
+    skos:scopeNote "Easy to read but blind to size: an interval one agent short and one ten agents short count the same. Some tools report the complement, the share of staffed intervals that are understaffed, beside the share overstaffed."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Schedule_Efficiency_and_Coverage_Metrics> , <https://help.nicecxone.com/content/workforcemanagement/netstaffingandsimulation.htm> .
 
 wfm:WFM-0200 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:direction wfm:LowerIsBetter ;
