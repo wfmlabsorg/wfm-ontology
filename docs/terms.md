@@ -281,6 +281,8 @@ Channel: [Asynchronous work](#wfm-0101).
 - [Headcount requirement](#wfm-0216) `WFM-0216`
 - [Effective headcount](#wfm-0219) `WFM-0219`
 - [New hires](#wfm-0224) `WFM-0224`
+- [Contacts transferred by an agent](#wfm-0226) `WFM-0226`
+- [Repeat contacts](#wfm-0229) `WFM-0229`
 
 ### <a id="wfm-0034"></a><a id="WFM-0034"></a>Handled contacts `WFM-0034`
 
@@ -494,6 +496,21 @@ Depends on: [New-hire ramp curve](#wfm-0220).
 The number of employees who joined the agent workforce in the period.  
 Also called: Hires, Starters.  
 Note: The counterpart of employee separations (WFM-0071): headcount at the end of a period is headcount at the start plus new hires less separations, with transfers in and out stated where they occur.
+
+### <a id="wfm-0226"></a><a id="WFM-0226"></a>Contacts transferred by an agent `WFM-0226`
+
+Contacts an agent answered and then passed to another agent, team, queue or outside party before the contact ended, in the period. A contact passed on more than once counts once.  
+Also called: Agent transfers, Transferred contacts.  
+Note: Contacts passed from self-service to an agent are counted in contacts transferred from self-service (WFM-0163), not here. A consultation in which the first agent stays on the contact is not a transfer.  
+Counts: [Contact](#wfm-0109).
+
+### <a id="wfm-0229"></a><a id="WFM-0229"></a>Repeat contacts `WFM-0229`
+
+Handled contacts from a customer whose earlier contact, on any channel, ended within the repeat-contact window before this one began.  
+Also called: Recontacts, Repeat calls.  
+Note: Some operations count a repeat only when it is about the same issue as the earlier contact, which needs contact reasons recorded on both; others count any further contact. Which rule is used must be stated.  
+Counts: [Contact](#wfm-0109).  
+Depends on: [Repeat-contact window](#wfm-0161).
 
 ## Things
 
@@ -1702,8 +1719,17 @@ Direction: higher is better. Basis: [1](https://docs.infor.com/wfm/2026/en-us/wf
 
 The sum over intervals of the smaller of scheduled and required agents, divided by the sum of required agents.  
 Note: The same as one less understaffed agents over required agents, summed across intervals, the form some tools publish.  
-Recommended because: The only form recorded. Taking the smaller of scheduled and required in each interval stops a surplus in a quiet interval hiding a shortfall in a busy one. Basis: [1](https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html).  
+Recommended because: Taking the smaller of scheduled and required in each interval stops a surplus in a quiet interval hiding a shortfall in a busy one, and weighing each interval by its requirement makes a ten-agent shortfall count for more than a one-agent one. The share of intervals covered (WFM-0232) treats those two the same. Basis: [1](https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html).  
 Formula: sum over t of min(s(t), r(t)), divided by sum over t of r(t); s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours.  
+Unit: proportion.  
+Published definitions: none recorded.
+
+#### <a id="wfm-0232"></a><a id="WFM-0232"></a>Schedule coverage: share of intervals covered `WFM-0232`
+
+The number of intervals in which scheduled agents are at or above required agents, divided by the number of intervals that have a requirement.  
+Also called: Interval coverage rate, Staffing feasibility rate.  
+Note: Easy to read but blind to size: an interval one agent short and one ten agents short count the same. Some tools report the complement, the share of staffed intervals that are understaffed, beside the share overstaffed.  
+Formula: number of intervals t with s(t) at or above r(t), divided by the number of intervals with r(t) above zero; s(t) is scheduled agents (WFM-0181) and r(t) required agents (WFM-0180).  
 Unit: proportion.  
 Published definitions: none recorded.
 
@@ -1795,5 +1821,42 @@ Published definitions: none recorded.
 Effective headcount less the headcount requirement, divided by the requirement, usually shown as a percentage.  
 Formula: (H - N) / N, with H and N as in the form in employees.  
 Unit: proportion.  
+Published definitions: none recorded.
+
+### <a id="wfm-0227"></a><a id="WFM-0227"></a>Transfer rate `WFM-0227`
+
+The share of contacts handled by agents that an agent passed on to someone else to finish.  
+Also called: Agent transfer rate, Call transfer rate.  
+Note: Some transfers are by design, such as sending fraud contacts to a specialist team, so the rate is read by contact type and with first contact resolution. It is a different measure from escalation rate (WFM-0189), which counts self-service contacts passed to an agent.  
+Direction: lower is better. Basis: [1](https://wiki.wfmlabs.org/wiki/Call_Center_Metrics), [2](https://opsdog.com/products/transfer-rate).
+
+#### <a id="wfm-0228"></a><a id="WFM-0228"></a>Transfer rate: contacts transferred over contacts handled `WFM-0228` (recommended)
+
+Contacts transferred by an agent divided by handled contacts.  
+Note: The sources count a transferred contact as handled by the agent who passed it on, so the numerator sits inside the base. Handled contacts (WFM-0034) does not yet say how a transferred contact is counted; this variant assumes the sources' reading.  
+Recommended because: The only form recorded, and the one the sources read agree on. Counting each contact once however often it is passed on keeps the rate a share of contacts, so it cannot pass 100 percent; transfers per contact is a separate figure. Basis: [1](https://wiki.wfmlabs.org/wiki/Contact_Center_Metrics_Glossary), [2](https://opsdog.com/products/transfer-rate), [3](https://www.cxtoday.com/contact-center/measuring-kpis-that-matter-what-is-call-transfer-rate/).  
+Numerator: [Contacts transferred by an agent](#wfm-0226).  
+Denominator: [Handled contacts](#wfm-0034).  
+Unit: proportion.  
+Roll-up: Ratio of sums.  
+Published definitions: none recorded.
+
+### <a id="wfm-0230"></a><a id="WFM-0230"></a>Repeat contact rate `WFM-0230`
+
+The share of handled contacts that repeat an earlier contact from the same customer within the repeat-contact window.  
+Also called: Recontact rate, Repeat call rate.  
+Note: Close to one less first contact resolution measured by repeat contacts, but not equal: first contact resolution counts the earlier contacts that were followed by a repeat, this counts the repeats themselves, and one unresolved contact can draw several.  
+Direction: lower is better. Basis: [1](https://wiki.wfmlabs.org/wiki/First_Contact_Resolution), [2](https://www.kustomer.com/glossary/repeat-contact-rate/).
+
+#### <a id="wfm-0231"></a><a id="WFM-0231"></a>Repeat contact rate: repeat contacts over contacts handled `WFM-0231` (recommended)
+
+Repeat contacts divided by handled contacts.  
+Note: A customer-based form, customers who contacted again over customers who contacted, is also published and gives a different figure; it is not recorded here. Needs contacts linked to customers across channels.  
+Recommended because: The contact-based form the sources give. Counting at the repeat, by looking back over the window, makes a period's figure final when the period closes, unlike forms that wait for the window to pass after each first contact. Basis: [1](https://wiki.wfmlabs.org/wiki/First_Contact_Resolution), [2](https://www.kustomer.com/glossary/repeat-contact-rate/).  
+Numerator: [Repeat contacts](#wfm-0229).  
+Denominator: [Handled contacts](#wfm-0034).  
+Unit: proportion.  
+Roll-up: Ratio of sums.  
+Depends on: [Repeat-contact window](#wfm-0161).  
 Published definitions: none recorded.  
 

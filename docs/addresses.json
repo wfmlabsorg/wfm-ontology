@@ -224,6 +224,13 @@
     "WFM-0222": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Headcount_gap#WFM-0222",
     "WFM-0223": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Headcount_gap#WFM-0223",
     "WFM-0224": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0224",
-    "WFM-0225": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0225"
+    "WFM-0225": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0225",
+    "WFM-0226": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0226",
+    "WFM-0227": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Transfer_rate",
+    "WFM-0228": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Transfer_rate#WFM-0228",
+    "WFM-0229": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0229",
+    "WFM-0230": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Repeat_contact_rate",
+    "WFM-0231": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Repeat_contact_rate#WFM-0231",
+    "WFM-0232": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Schedule_coverage#WFM-0232"
   }
 }
