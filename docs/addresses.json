@@ -152,6 +152,24 @@
     "WFM-0149": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Overtime_rate",
     "WFM-0150": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Overtime_rate#WFM-0150",
     "WFM-0151": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Overtime_rate#WFM-0151",
-    "WFM-0152": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Time_components#WFM-0152"
+    "WFM-0152": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Time_components#WFM-0152",
+    "WFM-0153": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0153",
+    "WFM-0154": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Longest_wait",
+    "WFM-0155": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Longest_wait#WFM-0155",
+    "WFM-0156": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Longest_wait#WFM-0156",
+    "WFM-0157": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Net_staffing",
+    "WFM-0158": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Net_staffing#WFM-0158",
+    "WFM-0159": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Net_staffing#WFM-0159",
+    "WFM-0160": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Net_staffing#WFM-0160",
+    "WFM-0161": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0161",
+    "WFM-0162": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0162",
+    "WFM-0163": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0163",
+    "WFM-0164": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0164",
+    "WFM-0165": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0165",
+    "WFM-0166": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0166",
+    "WFM-0167": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Containment_rate",
+    "WFM-0168": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Containment_rate#WFM-0168",
+    "WFM-0169": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Containment_rate#WFM-0169",
+    "WFM-0170": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0170"
   }
 }

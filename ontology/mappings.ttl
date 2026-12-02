@@ -844,3 +844,22 @@ wfm:DEF-0121 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0045 ;
     dct:source <https://www.icmi.com/resources/2015/workforce-management-metrics-that-impact-your-organizations-culture> ; wfm:accessed "2026-12-01"^^xsd:date ;
     wfm:matchesClosely wfm:WFM-0046 ;
     skos:note "Defines the shrinkage time against paid time but states no rate; the paid-time base is read from the definition. Author JaNae Forshee, 2015."@en .
+
+wfm:DEF-0122 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0167 ;
+    wfm:publisher "WFM Labs" ; wfm:sourceTerm "AI containment rate" ;
+    wfm:reading "Contacts fully resolved by the AI channel, with no transfer, callback request or repeat contact within a window of typically 24 hours, over all contacts entering the AI channel"@en ;
+    dct:source <https://wiki.wfmlabs.org/w/index.php?title=AI_Containment_Rate_and_Its_Workforce_Implications&oldid=5455> ; wfm:accessed "2026-12-02"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0169 .
+
+wfm:DEF-0123 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0167 ;
+    wfm:publisher "OpsDog" ; wfm:sourceTerm "IVR/VRU containment rate" ;
+    wfm:reading "Inbound calls handled and resolved within the IVR, over all calls routed through the IVR in the same period"@en ;
+    dct:source <https://opsdog.com/products/ivrvru-containment-rate> ; wfm:accessed "2026-12-02"^^xsd:date ;
+    wfm:matchesClosely wfm:WFM-0169 ;
+    skos:note "Says resolved but gives no test for resolution, such as a repeat-contact window; a system that counts every call ending in the IVR as resolved computes the ended-in-self-service form instead."@en .
+
+wfm:DEF-0124 a wfm:PublishedDefinition ; wfm:defines wfm:WFM-0157 ;
+    wfm:publisher "NICE" ; wfm:sourceTerm "% Staffing Actual Variance" ;
+    wfm:reading "The difference between the actual open agents, in full-time equivalents, and the forecast staffing requirement for the skill group, relative to the requirement, as a percentage"@en ;
+    dct:source <https://help.nicecxone.com/content/metrics/wfmmetrics.htm> ; wfm:accessed "2026-12-02"^^xsd:date ;
+    wfm:matchesExactly wfm:WFM-0160 .
