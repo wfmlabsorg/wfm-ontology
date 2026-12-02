@@ -277,6 +277,10 @@ Channel: [Asynchronous work](#wfm-0101).
 - [Forecast contacts](#wfm-0192) `WFM-0192`
 - [Forecast contacts, low](#wfm-0194) `WFM-0194`
 - [Forecast contacts, high](#wfm-0195) `WFM-0195`
+- [Headcount](#wfm-0215) `WFM-0215`
+- [Headcount requirement](#wfm-0216) `WFM-0216`
+- [Effective headcount](#wfm-0219) `WFM-0219`
+- [New hires](#wfm-0224) `WFM-0224`
 
 ### <a id="wfm-0034"></a><a id="WFM-0034"></a>Handled contacts `WFM-0034`
 
@@ -360,11 +364,13 @@ Part of: [Employee separations](#wfm-0071).
 ### <a id="wfm-0074"></a><a id="WFM-0074"></a>Average headcount, start and end `WFM-0074`
 
 The mean of the number of employees at the start of the period and the number at the end.  
+Note: Both numbers are headcount (WFM-0215), taken at the period's first and last dates.  
 Note: A level over a period, not a flow: it does not add up across periods.
 
 ### <a id="wfm-0090"></a><a id="WFM-0090"></a>Average headcount, monthly `WFM-0090`
 
 The mean of the month-end numbers of employees across the period.  
+Note: Each month-end number is headcount (WFM-0215) at that date.  
 Note: A level over a period, not a flow: it does not add up across periods. Used where headcount swings through the year.
 
 ### <a id="wfm-0153"></a><a id="WFM-0153"></a>Contacts in queue `WFM-0153`
@@ -461,6 +467,33 @@ Also called: Upper forecast bound.
 Note: As with the low end, the high end for a day is not the sum of the high ends for its intervals.  
 Counts: [Contact](#wfm-0109).  
 Depends on: [Forecast horizon](#wfm-0170), [Forecast range coverage](#wfm-0193).
+
+### <a id="wfm-0215"></a><a id="WFM-0215"></a>Headcount `WFM-0215`
+
+The number of employees in the agent workforce at a stated date, counted as people.  
+Also called: Agents on the books, Headcount at a date.  
+Note: Includes people in training and on leave. A figure for a period is a stated statistic of headcount at dates within it, such as the two averages recorded here (WFM-0074, WFM-0090). Stated as full-time equivalents it is a different figure and must be labelled so.
+
+### <a id="wfm-0216"></a><a id="WFM-0216"></a>Headcount requirement `WFM-0216`
+
+The employees an agent group needs in a planning period: forecast handling hours, divided by planned occupancy, divided by the hours one employee gives after planned shrinkage.  
+Also called: FTE requirement, Required FTE, Required headcount.  
+Note: Stated in full-time equivalents when the hours per full-time equivalent are used, and in people when the hours of the actual mix of full- and part-time employees are used; which one must be stated. People in training who do not yet handle contacts are not part of it.  
+Note: A level for the period, not a flow: it is not summed across periods, and a figure for a year is worked out from the year's hours, not added up from months.  
+Depends on: [Forecast horizon](#wfm-0170), [Planned shrinkage](#wfm-0217), [Hours per full-time equivalent](#wfm-0218), [Planned occupancy](#wfm-0225).
+
+### <a id="wfm-0219"></a><a id="WFM-0219"></a>Effective headcount `WFM-0219`
+
+Headcount at a date with each employee still ramping counted at their share of a proficient agent's output, and people in training who do not yet handle contacts left out.  
+Also called: Productive headcount, Ramp-adjusted headcount.  
+Note: It is what a headcount requirement is compared against, because the requirement assumes proficient agents.  
+Depends on: [New-hire ramp curve](#wfm-0220).
+
+### <a id="wfm-0224"></a><a id="WFM-0224"></a>New hires `WFM-0224`
+
+The number of employees who joined the agent workforce in the period.  
+Also called: Hires, Starters.  
+Note: The counterpart of employee separations (WFM-0071): headcount at the end of a period is headcount at the start plus new hires less separations, with transfers in and out stated where they occur.
 
 ## Things
 
@@ -848,6 +881,30 @@ Note: Whether it applies to each week or to an average over several weeks must b
 The fewest agents kept open for a queue whenever it is open, whatever the forecast says.  
 Also called: Minimum staff required, Minimum staffing.  
 Note: It overrides required agents in quiet intervals, where the forecast would call for fewer.
+
+### <a id="wfm-0217"></a><a id="WFM-0217"></a>Planned shrinkage `WFM-0217`
+
+The share of paid time a capacity plan expects agents to spend away from handling contacts.  
+Also called: Shrinkage assumption.  
+Note: A planning setting, compared afterwards with measured shrinkage. It must be stated on the same base as the hours per full-time equivalent: leave counted in one must not be counted again in the other.
+
+### <a id="wfm-0218"></a><a id="WFM-0218"></a>Hours per full-time equivalent `WFM-0218`
+
+The paid hours one full-time employee gives in a planning period, such as a week, a month or a year.  
+Also called: Annual work hours, FTE hours.  
+Note: Whether leave and public holidays are already taken out of it must be stated, and planned shrinkage set to match.
+
+### <a id="wfm-0220"></a><a id="WFM-0220"></a>New-hire ramp curve `WFM-0220`
+
+The share of a proficient agent's output a new hire gives, by time since they started handling contacts.  
+Also called: Proficiency curve, Ramp curve, Speed to proficiency curve.  
+Note: It rises from a starting share to one. Real curves are seldom straight: most of the gain often comes early, or comes after a slow start once enough is learned. A plan that treats new hires as proficient from the first day understaffs while they ramp.
+
+### <a id="wfm-0225"></a><a id="WFM-0225"></a>Planned occupancy `WFM-0225`
+
+The occupancy a capacity plan assumes agents will work at when it turns workload into hours.  
+Also called: Occupancy assumption.  
+Note: Usually set at or below the maximum occupancy (WFM-0185); interval staffing works out occupancy from the queue instead of assuming it.
 
 ## Measures
 
@@ -1715,6 +1772,28 @@ Published definitions: none recorded.
 
 Agents awarded one of the three bid shift patterns they ranked highest, divided by agents who bid.  
 Formula: agents awarded one of their first three choices, divided by agents who submitted a bid.  
+Unit: proportion.  
+Published definitions: none recorded.
+
+### <a id="wfm-0221"></a><a id="WFM-0221"></a>Headcount gap `WFM-0221`
+
+How far effective headcount is above or below the headcount requirement for a planning period.  
+Also called: Capacity gap, Staffing gap.  
+Note: A surplus is positive and a shortfall negative. Both sides are levels: a gap for a year is worked out from the year's figures, not summed from months. Effective headcount and the requirement must be stated in the same unit, people or full-time equivalents.  
+Note: No variant is recommended: the figure in employees sizes hiring, and the share compares groups of different sizes.  
+Direction: best near zero. Basis: [1](https://wiki.wfmlabs.org/wiki/Capacity_Planning_Methods).
+
+#### <a id="wfm-0222"></a><a id="WFM-0222"></a>Headcount gap: in employees `WFM-0222`
+
+Effective headcount less the headcount requirement.  
+Formula: H - N, where H is effective headcount (WFM-0219) and N the headcount requirement (WFM-0216) for the period.  
+Unit: employees.  
+Published definitions: none recorded.
+
+#### <a id="wfm-0223"></a><a id="WFM-0223"></a>Headcount gap: as a share of the requirement `WFM-0223`
+
+Effective headcount less the headcount requirement, divided by the requirement, usually shown as a percentage.  
+Formula: (H - N) / N, with H and N as in the form in employees.  
 Unit: proportion.  
 Published definitions: none recorded.  
 

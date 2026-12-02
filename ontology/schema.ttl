@@ -313,3 +313,7 @@ wfm:Duration a wfm:Unit ;
 wfm:Agents a wfm:Unit ;
     skos:prefLabel "Agents"@en ;
     skos:definition "A number of agents in an interval, counted as agent-time divided by the length of the interval, so it can be fractional: an agent present for half the interval counts as one half."@en .
+
+wfm:Employees a wfm:Unit ;
+    skos:prefLabel "Employees"@en ;
+    skos:definition "A number of people on the books at a date, counted either as people or as full-time equivalents; which one must be stated."@en .
