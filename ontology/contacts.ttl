@@ -16,6 +16,20 @@ wfm:WFM-0062 a wfm:Parameter ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
     skos:altLabel "Target answer time"@en , "Acceptable wait time"@en , "Answer time threshold"@en ;
     skos:definition "The longest wait before answer that counts as meeting the service level target, in seconds."@en .
 
+wfm:WFM-0184 a wfm:Parameter ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    skos:prefLabel "Service level target"@en ;
+    skos:altLabel "Service level goal"@en , "Target service level"@en ;
+    skos:definition "The share of contacts an operation aims to answer within the service threshold, such as 80 percent in an 80/20 target."@en ;
+    skos:scopeNote "A target is a setting, not a measure: it says what service level should be, not what it was. Staffing figures worked out at different targets do not compare. For a group of queues, the target is the targets of its queues weighted by their offered contacts."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Service_Level> , <https://www.copc.com/service-level-are-you-measuring-it-the-wrong-way/> .
+
+wfm:WFM-0186 a wfm:Parameter ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    skos:prefLabel "Average patience"@en ;
+    skos:altLabel "Mean patience"@en , "Mean time to abandon"@en ;
+    skos:definition "The mean time a customer will wait for an answer before abandoning, for a queue or channel, in seconds."@en ;
+    skos:scopeNote "It cannot be read off directly: a contact answered before the customer would have given up hides how long they would have waited, so it is estimated from both abandoned and answered contacts. Erlang A uses it; Erlang C assumes customers never abandon. It is not the average wait of abandoned contacts, which is shorter."@en ;
+    dct:source <https://arxiv.org/abs/2101.10122> , <https://wiki.wfmlabs.org/wiki/Erlang-A> .
+
 wfm:WFM-0063 a wfm:Parameter ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
     skos:prefLabel "Short-abandon threshold"@en ;
     skos:definition "The wait at or below which an abandoned contact is treated as a misdial or accidental disconnect, in seconds."@en ;
@@ -373,3 +387,46 @@ wfm:WFM-0169 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
     wfm:rollUp wfm:RatioOfSums ;
     skos:scopeNote "Needs contacts linked across channels to find repeats. The latest periods are provisional until the repeat-contact window has passed."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/AI_Containment_Rate_and_Its_Workforce_Implications> .
+
+# ---- Escalation from self-service ----------------------------------------
+
+wfm:WFM-0189 a wfm:Measure ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:direction wfm:LowerIsBetter ;
+    wfm:directionBasis <https://wiki.wfmlabs.org/wiki/AI_Containment_Rate_and_Its_Workforce_Implications> , <https://opsdog.com/products/ivrvru-containment-rate> ;
+    skos:prefLabel "Escalation rate"@en ;
+    skos:altLabel "Self-service escalation rate"@en , "Bot handoff rate"@en , "Transfer-out rate"@en ;
+    skos:definition "The share of self-service contacts passed to an agent."@en ;
+    skos:scopeNote "The complement of containment counted as ended in self-service (WFM-0168): the two add to one. A low rate is better only while the contacts kept in self-service are resolved there, so it is read with containment resolved in self-service (WFM-0169)."@en .
+
+wfm:WFM-0190 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:variantOf wfm:WFM-0189 ; wfm:recommended true ;
+    wfm:recommendedReason "The only form recorded. Counting the same contacts as containment ended in self-service keeps the two figures adding to one, so neither can be quoted without the other being known."@en ;
+    wfm:recommendedBasis <https://wiki.wfmlabs.org/wiki/AI_Containment_Rate_and_Its_Workforce_Implications> ;
+    wfm:numeratorIncludes wfm:WFM-0163 ;
+    wfm:denominatorIncludes wfm:WFM-0162 ;
+    wfm:rollUp wfm:RatioOfSums ;
+    skos:prefLabel "Escalation rate: transferred from self-service"@en ;
+    skos:definition "Contacts transferred from self-service divided by self-service contacts."@en ;
+    skos:scopeNote "Some tools take only AI agent conversations as the base, leaving menu-driven phone self-service out; the figure is then this form for that channel of self-service alone."@en ;
+    dct:source <https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-bot-dashboard> , <https://wiki.wfmlabs.org/wiki/AI_Containment_Rate_and_Its_Workforce_Implications> .
+
+# ---- Intervals meeting the service level target ---------------------------
+
+wfm:WFM-0187 a wfm:Measure ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:direction wfm:HigherIsBetter ;
+    wfm:directionBasis <https://www.copc.com/service-level-are-you-measuring-it-the-wrong-way/> ;
+    skos:prefLabel "Intervals meeting the service level target"@en ;
+    skos:altLabel "Interval service level attainment"@en , "Interval compliance"@en ;
+    skos:definition "The share of intervals in a period in which service level met its target."@en ;
+    skos:scopeNote "A day's service level can meet the target while many of its intervals miss it, because busy and quiet intervals offset. Which service level variant is judged in each interval must be stated."@en ;
+    skos:scopeNote "No variant is recommended: COPC prefers judging the share of days or intervals inside a target band, so that overshooting counts against the figure as well, and the band needs two settings not yet recorded."@en .
+
+wfm:WFM-0188 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:dependsOn wfm:WFM-0062 , wfm:WFM-0184 ;
+    wfm:variantOf wfm:WFM-0187 ;
+    skos:prefLabel "Intervals meeting the service level target: at or above target"@en ;
+    skos:definition "The number of intervals in which service level was at or above the service level target, divided by the number of intervals."@en ;
+    wfm:formula "number of intervals t with SL(t) at or above the target, divided by the number of intervals; intervals with no offered contacts are left out of both parts" ;
+    dct:source <https://www.copc.com/service-level-are-you-measuring-it-the-wrong-way/> , <https://www.parloa.com/knowledge-hub/call-center-service-level-agreement/> .

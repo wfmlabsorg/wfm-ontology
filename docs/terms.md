@@ -270,6 +270,10 @@ Channel: [Asynchronous work](#wfm-0101).
   - [Contacts ended in self-service](#wfm-0164) `WFM-0164`
     - [Contacts resolved in self-service](#wfm-0165) `WFM-0165`
     - [Contacts ended in self-service unresolved](#wfm-0166) `WFM-0166`
+- [Required agents](#wfm-0180) `WFM-0180`
+- [Scheduled agents](#wfm-0181) `WFM-0181`
+- [Staffed agents](#wfm-0182) `WFM-0182`
+- [Agents handling contacts](#wfm-0183) `WFM-0183`
 
 ### <a id="wfm-0034"></a><a id="WFM-0034"></a>Handled contacts `WFM-0034`
 
@@ -401,6 +405,36 @@ Part of: [Contacts ended in self-service](#wfm-0164).
 Counts: [Contact](#wfm-0109).  
 Depends on: [Repeat-contact window](#wfm-0161).
 
+### <a id="wfm-0180"></a><a id="WFM-0180"></a>Required agents `WFM-0180`
+
+The human agents a queue needs open in an interval to meet its service level target, worked out from the forecast contacts and average handle time for that interval.  
+Also called: Net staffing requirement, Required agents per interval.  
+Note: It counts agents open for the queue's contacts, so it is before shrinkage: the agents to schedule are more. It is usually worked out with Erlang C, or with Erlang A where abandonment matters, and raised where needed so that occupancy stays at or below the maximum occupancy. Erlang A also depends on average patience (WFM-0186).  
+Note: A level, not a flow: it is not summed across intervals. For a group of queues it is worked out for the group, not summed across queues: queues served by the same agents need fewer agents together than apart.  
+Counts: [Human agent](#wfm-0176).  
+Depends on: [Service threshold](#wfm-0062), [Service level target](#wfm-0184), [Maximum occupancy](#wfm-0185).
+
+### <a id="wfm-0181"></a><a id="WFM-0181"></a>Scheduled agents `WFM-0181`
+
+The human agents the schedule has open for a queue's contacts in an interval: scheduled time in activities that handle the queue's contacts during the interval, divided by the interval's length.  
+Also called: Scheduled open agents, Scheduled staff.  
+Note: Breaks, meals, training and other activities off the queue are taken out. An agent scheduled for half the interval counts as one half, and an agent scheduled on several queues counts on each. It is the scheduled side of net staffing (WFM-0158).  
+Counts: [Human agent](#wfm-0176).
+
+### <a id="wfm-0182"></a><a id="WFM-0182"></a>Staffed agents `WFM-0182`
+
+The human agents actually open for a queue's contacts in an interval: time spent available for or handling the queue's contacts during the interval, divided by the interval's length.  
+Also called: Actual staff, Open agents.  
+Note: An agent is open whether rostered or on unscheduled overtime. It is the staffed side of net staffing (WFM-0159), and differs from scheduled agents by absence, lateness, early finishes, adherence and overtime decided on the day.  
+Counts: [Human agent](#wfm-0176).
+
+### <a id="wfm-0183"></a><a id="WFM-0183"></a>Agents handling contacts `WFM-0183`
+
+The human agents in an in-work state, handling contacts, at a moment.  
+Also called: Agents in work, Agents on contacts.  
+Note: An agent holding several contacts at once counts once. Across queues each agent is counted once. It is never summed over time: a figure for an interval is a stated statistic of the snapshots, such as their average.  
+Counts: [Human agent](#wfm-0176).
+
 ## Things
 
 ### <a id="wfm-0104"></a><a id="WFM-0104"></a>Agent `WFM-0104`
@@ -502,6 +536,7 @@ Linked from: [Staffing requirement](#wfm-0117) ([is worked out from](#wfm-0134))
 
 The number of agents needed on a queue in an interval to meet its service target, worked out from the forecast.  
 Also called: Agent requirement, Required staff.  
+Note: The number itself is the count required agents (WFM-0180).  
 Staffing requirement is made for queue: [Queue](#wfm-0108) `WFM-0132`.  
 Staffing requirement covers interval: [Interval](#wfm-0110) `WFM-0133`.  
 Staffing requirement is worked out from: [Forecast](#wfm-0116) `WFM-0134`.
@@ -717,6 +752,30 @@ Note: Error usually grows with the horizon, so accuracy figures compare only at 
 The most chat sessions one agent is given at the same time.  
 Also called: Chats at once, Concurrency, Concurrent chat limit.  
 Note: Set by routing. The concurrency an agent actually works, averaged over the day, is lower than the limit and varies from agent to agent and hour to hour.
+
+### <a id="wfm-0184"></a><a id="WFM-0184"></a>Service level target `WFM-0184`
+
+The share of contacts an operation aims to answer within the service threshold, such as 80 percent in an 80/20 target.  
+Also called: Service level goal, Target service level.  
+Note: A target is a setting, not a measure: it says what service level should be, not what it was. Staffing figures worked out at different targets do not compare. For a group of queues, the target is the targets of its queues weighted by their offered contacts.
+
+### <a id="wfm-0185"></a><a id="WFM-0185"></a>Maximum occupancy `WFM-0185`
+
+The highest occupancy staffing is planned at: required agents are never fewer than the workload divided by it.  
+Also called: Occupancy cap, Occupancy ceiling.  
+Note: Set to keep agents from working at sustained high occupancy. Where the service level target alone would need fewer agents, the cap decides the requirement; it bites most on large queues.
+
+### <a id="wfm-0186"></a><a id="WFM-0186"></a>Average patience `WFM-0186`
+
+The mean time a customer will wait for an answer before abandoning, for a queue or channel, in seconds.  
+Also called: Mean patience, Mean time to abandon.  
+Note: It cannot be read off directly: a contact answered before the customer would have given up hides how long they would have waited, so it is estimated from both abandoned and answered contacts. Erlang A uses it; Erlang C assumes customers never abandon. It is not the average wait of abandoned contacts, which is shorter.
+
+### <a id="wfm-0191"></a><a id="WFM-0191"></a>Supervision concurrency limit `WFM-0191`
+
+The most AI agent conversations one human agent supervises at the same time.  
+Also called: AI conversations per supervisor, AI supervision ratio.  
+Note: The setting behind the supervises relationship (WFM-0178), as the chat concurrency limit is for chat. Published ratios of supervisors to AI agents running at once vary widely with the work and with how far the AI agent has proved itself.
 
 ## Measures
 
@@ -1395,7 +1454,7 @@ Published definitions: none recorded.
 
 How far the agents on a queue in an interval are above or below the staffing requirement.  
 Also called: Over and under staffing, Staffing against requirement, Staffing variance.  
-Note: In every variant r(t) is the staffing requirement for interval t. Below zero, contacts wait longer; above it, the surplus is paid for in idle time. Report it interval by interval: over a day, surpluses in some intervals net off shortfalls in others and hide both.  
+Note: In every variant r(t) is required agents (WFM-0180) for interval t. Below zero, contacts wait longer; above it, the surplus is paid for in idle time. Report it interval by interval: over a day, surpluses in some intervals net off shortfalls in others and hide both.  
 Note: Sources disagree on the sign. Here a surplus is positive and a shortfall negative; a tool that subtracts the other way reports the same figure with the sign reversed.  
 Note: Across queues, agents who serve several queues are counted once on each, and the requirements were worked out queue by queue, so summing net staffing across queues overstates both sides. A figure for a group of queues needs a requirement worked out for the group.  
 Note: No variant is recommended: the scheduled form serves planning and the staffed form serves the day, and the share form exists only to compare queues of different sizes.  
@@ -1406,7 +1465,7 @@ Direction: best near zero. Basis: [1](https://help.nicecxone.com/content/workfor
 Agents scheduled to be open for the queue's contacts in the interval, less the staffing requirement. Breaks, meals, training and other activities off the queue are taken out of the scheduled figure.  
 Also called: Planned net staffing.  
 Note: Read before the day, from the schedule. It does not see absence, lateness or overtime decided on the day.  
-Formula: s(t) - r(t), where s(t) is the scheduled time in activities that handle the queue's contacts during interval t, divided by the length of t.  
+Formula: s(t) - r(t), where s(t) is scheduled agents (WFM-0181) for interval t.  
 Unit: agents.  
 Published definitions: none recorded.
 
@@ -1415,7 +1474,7 @@ Published definitions: none recorded.
 Agents actually open for the queue's contacts in the interval, less the staffing requirement. An agent is open while available for or handling the queue's contacts, whether rostered or on unscheduled overtime.  
 Also called: Actual net staffing.  
 Note: The figure intraday teams act on. It differs from the scheduled form by absence, lateness, early finishes, adherence and overtime decided on the day.  
-Formula: a(t) - r(t), where a(t) is the agent time spent available for or handling the queue's contacts during interval t, divided by the length of t.  
+Formula: a(t) - r(t), where a(t) is staffed agents (WFM-0182) for interval t.  
 Unit: agents.  
 Published definitions: none recorded.
 
@@ -1456,5 +1515,39 @@ Denominator: [Self-service contacts](#wfm-0162).
 Unit: proportion.  
 Roll-up: Ratio of sums.  
 Depends on: [Repeat-contact window](#wfm-0161).  
-Published definitions: 1 exact, 1 close, 0 possible.  
+Published definitions: 1 exact, 1 close, 0 possible.
+
+### <a id="wfm-0187"></a><a id="WFM-0187"></a>Intervals meeting the service level target `WFM-0187`
+
+The share of intervals in a period in which service level met its target.  
+Also called: Interval compliance, Interval service level attainment.  
+Note: A day's service level can meet the target while many of its intervals miss it, because busy and quiet intervals offset. Which service level variant is judged in each interval must be stated.  
+Note: No variant is recommended: COPC prefers judging the share of days or intervals inside a target band, so that overshooting counts against the figure as well, and the band needs two settings not yet recorded.  
+Direction: higher is better. Basis: [1](https://www.copc.com/service-level-are-you-measuring-it-the-wrong-way/).
+
+#### <a id="wfm-0188"></a><a id="WFM-0188"></a>Intervals meeting the service level target: at or above target `WFM-0188`
+
+The number of intervals in which service level was at or above the service level target, divided by the number of intervals.  
+Formula: number of intervals t with SL(t) at or above the target, divided by the number of intervals; intervals with no offered contacts are left out of both parts.  
+Unit: proportion.  
+Depends on: [Service threshold](#wfm-0062), [Service level target](#wfm-0184).  
+Published definitions: none recorded.
+
+### <a id="wfm-0189"></a><a id="WFM-0189"></a>Escalation rate `WFM-0189`
+
+The share of self-service contacts passed to an agent.  
+Also called: Bot handoff rate, Self-service escalation rate, Transfer-out rate.  
+Note: The complement of containment counted as ended in self-service (WFM-0168): the two add to one. A low rate is better only while the contacts kept in self-service are resolved there, so it is read with containment resolved in self-service (WFM-0169).  
+Direction: lower is better. Basis: [1](https://wiki.wfmlabs.org/wiki/AI_Containment_Rate_and_Its_Workforce_Implications), [2](https://opsdog.com/products/ivrvru-containment-rate).
+
+#### <a id="wfm-0190"></a><a id="WFM-0190"></a>Escalation rate: transferred from self-service `WFM-0190` (recommended)
+
+Contacts transferred from self-service divided by self-service contacts.  
+Note: Some tools take only AI agent conversations as the base, leaving menu-driven phone self-service out; the figure is then this form for that channel of self-service alone.  
+Recommended because: The only form recorded. Counting the same contacts as containment ended in self-service keeps the two figures adding to one, so neither can be quoted without the other being known. Basis: [1](https://wiki.wfmlabs.org/wiki/AI_Containment_Rate_and_Its_Workforce_Implications).  
+Numerator: [Contacts transferred from self-service](#wfm-0163).  
+Denominator: [Self-service contacts](#wfm-0162).  
+Unit: proportion.  
+Roll-up: Ratio of sums.  
+Published definitions: none recorded.  
 

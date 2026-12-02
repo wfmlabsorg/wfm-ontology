@@ -270,6 +270,13 @@ wfm:WFM-0171 a wfm:Parameter ; skos:inScheme wfm:measures ; wfm:status "draft" ;
     skos:definition "The most chat sessions one agent is given at the same time."@en ;
     skos:scopeNote "Set by routing. The concurrency an agent actually works, averaged over the day, is lower than the limit and varies from agent to agent and hour to hour."@en .
 
+wfm:WFM-0191 a wfm:Parameter ; skos:inScheme wfm:measures ; wfm:status "draft" ;
+    skos:prefLabel "Supervision concurrency limit"@en ;
+    skos:altLabel "AI supervision ratio"@en , "AI conversations per supervisor"@en ;
+    skos:definition "The most AI agent conversations one human agent supervises at the same time."@en ;
+    skos:scopeNote "The setting behind the supervises relationship (WFM-0178), as the chat concurrency limit is for chat. Published ratios of supervisors to AI agents running at once vary widely with the work and with how far the AI agent has proved itself."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Human_AI_Supervision_and_Escalation_Frameworks> , <https://www.cxtoday.com/sanas-launches-supervised-ai-to-keep-humans-in-control-of-ai-customer> .
+
 wfm:WFM-0172 a wfm:MeasureVariant ; skos:inScheme wfm:measures ; wfm:status "draft" ;
     wfm:unit wfm:TimePerContact ; wfm:channel wfm:WFM-0100 ;
     wfm:dependsOn wfm:WFM-0171 ;

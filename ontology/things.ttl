@@ -121,6 +121,7 @@ wfm:WFM-0117 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
     skos:prefLabel "Staffing requirement"@en ;
     skos:altLabel "Required staff"@en , "Agent requirement"@en ;
     skos:definition "The number of agents needed on a queue in an interval to meet its service target, worked out from the forecast."@en ;
+    skos:scopeNote "The number itself is the count required agents (WFM-0180)."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Interval_Level_Staffing_Requirements> .
 
 # ---- Relationships --------------------------------------------------------
