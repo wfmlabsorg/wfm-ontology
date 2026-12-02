@@ -274,6 +274,9 @@ Channel: [Asynchronous work](#wfm-0101).
 - [Scheduled agents](#wfm-0181) `WFM-0181`
 - [Staffed agents](#wfm-0182) `WFM-0182`
 - [Agents handling contacts](#wfm-0183) `WFM-0183`
+- [Forecast contacts](#wfm-0192) `WFM-0192`
+- [Forecast contacts, low](#wfm-0194) `WFM-0194`
+- [Forecast contacts, high](#wfm-0195) `WFM-0195`
 
 ### <a id="wfm-0034"></a><a id="WFM-0034"></a>Handled contacts `WFM-0034`
 
@@ -435,6 +438,30 @@ Also called: Agents in work, Agents on contacts.
 Note: An agent holding several contacts at once counts once. Across queues each agent is counted once. It is never summed over time: a figure for an interval is a stated statistic of the snapshots, such as their average.  
 Counts: [Human agent](#wfm-0176).
 
+### <a id="wfm-0192"></a><a id="WFM-0192"></a>Forecast contacts `WFM-0192`
+
+The offered contacts a forecast predicts for a queue and period.  
+Also called: Forecast offered contacts, Forecast volume.  
+Note: A forecast figure is quoted with its horizon: the same period forecast at different horizons gives different figures, and each is scored against the actual at its own horizon.  
+Counts: [Contact](#wfm-0109).  
+Depends on: [Forecast horizon](#wfm-0170).
+
+### <a id="wfm-0194"></a><a id="WFM-0194"></a>Forecast contacts, low `WFM-0194`
+
+The low end of the range a forecast gives for offered contacts in a queue and period, at a stated coverage.  
+Also called: Lower forecast bound.  
+Note: Ranges grow with the horizon. The low end for a day is not the sum of the low ends for its intervals: low outcomes rarely happen in every interval together.  
+Counts: [Contact](#wfm-0109).  
+Depends on: [Forecast horizon](#wfm-0170), [Forecast range coverage](#wfm-0193).
+
+### <a id="wfm-0195"></a><a id="WFM-0195"></a>Forecast contacts, high `WFM-0195`
+
+The high end of the range a forecast gives for offered contacts in a queue and period, at a stated coverage.  
+Also called: Upper forecast bound.  
+Note: As with the low end, the high end for a day is not the sum of the high ends for its intervals.  
+Counts: [Contact](#wfm-0109).  
+Depends on: [Forecast horizon](#wfm-0170), [Forecast range coverage](#wfm-0193).
+
 ## Things
 
 ### <a id="wfm-0104"></a><a id="WFM-0104"></a>Agent `WFM-0104`
@@ -528,6 +555,7 @@ Linked from: [Shift](#wfm-0113) ([belongs to schedule](#wfm-0126)).
 
 A prediction of the contacts a queue will receive and the time each will take, for each interval of a future period.  
 Also called: Demand forecast, Workload forecast.  
+Note: The number of contacts it predicts is the count forecast contacts (WFM-0192).  
 Forecast is made for queue: [Queue](#wfm-0108) `WFM-0132`.  
 Forecast covers interval: [Interval](#wfm-0110) `WFM-0133`.  
 Linked from: [Staffing requirement](#wfm-0117) ([is worked out from](#wfm-0134)).
@@ -558,7 +586,7 @@ A kind of: [Agent](#wfm-0104), so it takes part in every relationship of agent.
 Human agent is a member of: [Team](#wfm-0105) `WFM-0118`.  
 Human agent is based at: [Site](#wfm-0106) `WFM-0119`.  
 Human agent supervises: [AI agent](#wfm-0177) `WFM-0178`.  
-Linked from: [Shift](#wfm-0113) ([is assigned to](#wfm-0125)); [Contact](#wfm-0109) ([is escalated to](#wfm-0179)).
+Linked from: [Shift](#wfm-0113) ([is assigned to](#wfm-0125)); [Contact](#wfm-0109) ([is escalated to](#wfm-0179)); [Bid shift pattern](#wfm-0206) ([is awarded to](#wfm-0207)).
 
 ### <a id="wfm-0177"></a><a id="WFM-0177"></a>AI agent `WFM-0177`
 
@@ -568,6 +596,13 @@ Note: A menu-driven phone system that only takes key presses is a self-service c
 Note: A contact an AI agent handles without passing it to a human agent is a self-service contact that ended in self-service; one it passes on is counted in contacts transferred from self-service. The AI agent does not appear in offered contacts until the contact enters a queue for a human agent.  
 A kind of: [Agent](#wfm-0104), so it takes part in every relationship of agent.  
 Linked from: [Human agent](#wfm-0176) ([supervises](#wfm-0178)).
+
+### <a id="wfm-0206"></a><a id="WFM-0206"></a>Bid shift pattern `WFM-0206`
+
+A pattern of shifts offered to agents in a shift bid before any agent holds it: a start time, length and break placement for each working day of a week, offered a stated number of times.  
+Also called: Bid line, Open shift pattern, Shift line.  
+Note: Patterns are usually cut from a prepared schedule so that, together, they meet the requirement; when an agent is awarded one, its shifts become that agent's.  
+Bid shift pattern is awarded to: [Human agent](#wfm-0176) `WFM-0207`.
 
 ## Relationships
 
@@ -684,7 +719,7 @@ To: [Region](#wfm-0174).
 
 The human agent watches the AI agent's conversations as they happen and can step in or take over.  
 Also called: oversees.  
-Note: How many AI agent conversations one human agent can supervise at once is a staffing input, as the number of chats worked at once is for chat.  
+Note: How many AI agent conversations one human agent can supervise at once is a staffing input, the supervision concurrency limit (WFM-0191), as the chat concurrency limit is for chat.  
 From: [Human agent](#wfm-0176).  
 To: [AI agent](#wfm-0177).
 
@@ -693,6 +728,13 @@ To: [AI agent](#wfm-0177).
 The contact, first handled by an AI agent, is passed to the human agent to finish.  
 Also called: is transferred to.  
 From: [Contact](#wfm-0109).  
+To: [Human agent](#wfm-0176).
+
+### <a id="wfm-0207"></a><a id="WFM-0207"></a>is awarded to `WFM-0207`
+
+The bid shift pattern was given to the human agent in a shift bid.  
+Note: Ties between agents bidding for the same pattern are usually settled by rank, then seniority, then the time of the bid.  
+From: [Bid shift pattern](#wfm-0206).  
 To: [Human agent](#wfm-0176).
 
 ## Channels
@@ -776,6 +818,36 @@ Note: It cannot be read off directly: a contact answered before the customer wou
 The most AI agent conversations one human agent supervises at the same time.  
 Also called: AI conversations per supervisor, AI supervision ratio.  
 Note: The setting behind the supervises relationship (WFM-0178), as the chat concurrency limit is for chat. Published ratios of supervisors to AI agents running at once vary widely with the work and with how far the AI agent has proved itself.
+
+### <a id="wfm-0193"></a><a id="WFM-0193"></a>Forecast range coverage `WFM-0193`
+
+The probability that the actual falls between the low and high ends of a forecast range, such as 80 or 95 percent.  
+Also called: Forecast range confidence, Prediction interval level.  
+Note: A wider coverage gives a wider range. Ranges at different coverages do not compare.
+
+### <a id="wfm-0196"></a><a id="WFM-0196"></a>Demand profile `WFM-0196`
+
+Index values that spread a level of contacts across a calendar: months of a year, days of a week or intervals of a day.  
+Also called: Arrival pattern, Intraday pattern, Seasonal index, Volume distribution.  
+Note: Each set of values says what share of the larger period's contacts falls in each smaller one, or how each compares with the average. Profiles are usually built from history, one per weekday for the intraday shape, and smoothed. Which form the values take must be stated.
+
+### <a id="wfm-0211"></a><a id="WFM-0211"></a>Minimum rest between shifts `WFM-0211`
+
+The shortest time allowed between the end of one of an agent's shifts and the start of the next.  
+Also called: Daily rest, Minimum turnaround.  
+Note: Often set by law or agreement; in the European Union it is at least 11 consecutive hours in every 24.
+
+### <a id="wfm-0212"></a><a id="WFM-0212"></a>Maximum weekly working hours `WFM-0212`
+
+The most hours an agent may be scheduled to work in a week, overtime included.  
+Also called: Maximum hours per week, Weekly hours cap.  
+Note: Whether it applies to each week or to an average over several weeks must be stated: the European Union limit of 48 hours is an average over a reference period of up to four, six or twelve months.
+
+### <a id="wfm-0213"></a><a id="WFM-0213"></a>Minimum agents per open queue `WFM-0213`
+
+The fewest agents kept open for a queue whenever it is open, whatever the forecast says.  
+Also called: Minimum staff required, Minimum staffing.  
+Note: It overrides required agents in quiet intervals, where the forecast would call for fewer.
 
 ## Measures
 
@@ -1310,6 +1382,17 @@ Direction: best near zero.
 Depends on: [Forecast horizon](#wfm-0170).  
 Published definitions: none recorded.
 
+#### <a id="wfm-0197"></a><a id="WFM-0197"></a>Percentage bias `WFM-0197`
+
+Total forecast less total actual, as a share of total actual, with the sign kept. Above zero the forecast ran high.  
+Also called: Forecast bias percentage, PBIAS.  
+Note: The signed partner of the weighted absolute percentage error. Its sign is the opposite of the mean error's, which subtracts the forecast from the actual.  
+Formula: sum over t of (f(t) - y(t)), divided by sum over t of y(t).  
+Unit: proportion.  
+Direction: best near zero.  
+Depends on: [Forecast horizon](#wfm-0170).  
+Published definitions: none recorded.
+
 ### <a id="wfm-0140"></a><a id="WFM-0140"></a>Average speed of answer `WFM-0140`
 
 How long contacts wait in queue, on average, before an agent takes them.  
@@ -1549,5 +1632,89 @@ Numerator: [Contacts transferred from self-service](#wfm-0163).
 Denominator: [Self-service contacts](#wfm-0162).  
 Unit: proportion.  
 Roll-up: Ratio of sums.  
+Published definitions: none recorded.
+
+### <a id="wfm-0198"></a><a id="WFM-0198"></a>Schedule coverage `WFM-0198`
+
+How much of the staffing requirement across a period the schedule covers, with surplus in one interval never making up for shortfall in another.  
+Also called: Coverage, Requirement coverage.  
+Note: It cannot pass 100 percent, so it says nothing about overstaffing; it is read with overstaffed time or schedule efficiency.  
+Direction: higher is better. Basis: [1](https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html).
+
+#### <a id="wfm-0199"></a><a id="WFM-0199"></a>Schedule coverage: requirement met, interval by interval `WFM-0199` (recommended)
+
+The sum over intervals of the smaller of scheduled and required agents, divided by the sum of required agents.  
+Note: The same as one less understaffed agents over required agents, summed across intervals, the form some tools publish.  
+Recommended because: The only form recorded. Taking the smaller of scheduled and required in each interval stops a surplus in a quiet interval hiding a shortfall in a busy one. Basis: [1](https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html).  
+Formula: sum over t of min(s(t), r(t)), divided by sum over t of r(t); s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours.  
+Unit: proportion.  
+Published definitions: none recorded.
+
+### <a id="wfm-0200"></a><a id="WFM-0200"></a>Understaffed time `WFM-0200`
+
+The agent time by which the schedule falls short of the staffing requirement, summed over the intervals where it falls short.  
+Also called: Schedule shortfall, Understaffed hours.  
+Note: Intervals with a surplus add nothing; overstaffed time is the other side.  
+Direction: lower is better. Basis: [1](https://wiki.wfmlabs.org/wiki/Schedule_Efficiency_and_Coverage_Metrics), [2](https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html).
+
+#### <a id="wfm-0201"></a><a id="WFM-0201"></a>Understaffed time: in agent hours `WFM-0201` (recommended)
+
+The sum over intervals of required less scheduled agents, where scheduled is lower, times the interval's length.  
+Recommended because: The only form recorded. Stated in hours it compares across operations with different interval lengths; some tools sum the agents short per interval instead, which equals hours only when intervals are an hour long. Basis: [1](https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html).  
+Formula: sum over t of max(r(t) - s(t), 0) times L; s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours.  
+Unit: duration.  
+Published definitions: none recorded.
+
+### <a id="wfm-0202"></a><a id="WFM-0202"></a>Overstaffed time `WFM-0202`
+
+The agent time by which the schedule exceeds the staffing requirement, summed over the intervals where it exceeds it.  
+Also called: Overstaffed hours, Schedule surplus.  
+Note: Surplus time is paid for as idle time unless it is moved to work off the queue.  
+Direction: lower is better. Basis: [1](https://wiki.wfmlabs.org/wiki/Schedule_Efficiency_and_Coverage_Metrics), [2](https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html).
+
+#### <a id="wfm-0203"></a><a id="WFM-0203"></a>Overstaffed time: in agent hours `WFM-0203` (recommended)
+
+The sum over intervals of scheduled less required agents, where scheduled is higher, times the interval's length.  
+Recommended because: The only form recorded, stated in hours for the same reason as understaffed time. Basis: [1](https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html).  
+Formula: sum over t of max(s(t) - r(t), 0) times L; s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours.  
+Unit: duration.  
+Published definitions: none recorded.
+
+### <a id="wfm-0204"></a><a id="WFM-0204"></a>Schedule efficiency `WFM-0204`
+
+How closely the schedule matches the staffing requirement, with both shortfall and surplus counting against it.  
+Also called: Schedule fit.  
+Note: Some tools publish a composite score that also charges for premium-rate hours; that is a different figure and not recorded here.  
+Direction: higher is better. Basis: [1](https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html), [2](https://www.callcentrehelper.com/how-to-calculate-schedule-efficiency-86216.htm).
+
+#### <a id="wfm-0205"></a><a id="WFM-0205"></a>Schedule efficiency: one less mismatch over requirement `WFM-0205` (recommended)
+
+One less the sum over intervals of the gap between scheduled and required agents, in either direction, divided by the sum of required agents.  
+Note: It falls below zero when the total mismatch exceeds the total requirement. Call Centre Helper reports the subtracted share itself, as schedule variation.  
+Recommended because: The only form recorded, and the one vendor documentation and Call Centre Helper both give. Basis: [1](https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html), [2](https://www.callcentrehelper.com/how-to-calculate-schedule-efficiency-86216.htm).  
+Formula: 1 - (sum over t of |s(t) - r(t)|) / (sum over t of r(t)); s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours.  
+Unit: proportion.  
+Published definitions: none recorded.
+
+### <a id="wfm-0208"></a><a id="WFM-0208"></a>Shift bid preference attainment `WFM-0208`
+
+How far a shift bid gave agents the bid shift patterns they ranked highest.  
+Also called: Bid outcome, Preference attainment.  
+Note: It depends on how many patterns were offered and how agents ranked them, so it compares only between bids run the same way.  
+Note: No variant is recommended: the first-choice form shows how often the top preference was met, and the top-three form how often agents got something they wanted.  
+Direction: higher is better. Basis: [1](https://wiki.wfmlabs.org/wiki/Schedule_Bidding_and_Preference_Based_Scheduling), [2](https://help.genesys.com/cic/mergedProjects/wh_io/desktop/bid_outcome_statistics.htm).
+
+#### <a id="wfm-0209"></a><a id="WFM-0209"></a>Shift bid preference attainment: first choice `WFM-0209`
+
+Agents awarded the bid shift pattern they ranked first, divided by agents who bid.  
+Formula: agents awarded their first choice, divided by agents who submitted a bid.  
+Unit: proportion.  
+Published definitions: none recorded.
+
+#### <a id="wfm-0210"></a><a id="WFM-0210"></a>Shift bid preference attainment: top three `WFM-0210`
+
+Agents awarded one of the three bid shift patterns they ranked highest, divided by agents who bid.  
+Formula: agents awarded one of their first three choices, divided by agents who submitted a bid.  
+Unit: proportion.  
 Published definitions: none recorded.  
 

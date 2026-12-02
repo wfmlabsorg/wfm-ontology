@@ -211,6 +211,16 @@ wfm:WFM-0089 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:formula "sum over t of |e(t)|, divided by sum over t of y(t)" ;
     dct:source <https://wiki.wfmlabs.org/wiki/MAPE_WAPE_and_Forecast_Bias> .
 
+wfm:WFM-0197 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ; wfm:direction wfm:BestNearZero ;
+    wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ;
+    skos:prefLabel "Percentage bias"@en ;
+    skos:altLabel "PBIAS"@en , "Forecast bias percentage"@en ;
+    skos:definition "Total forecast less total actual, as a share of total actual, with the sign kept. Above zero the forecast ran high."@en ;
+    wfm:formula "sum over t of (f(t) - y(t)), divided by sum over t of y(t)" ;
+    skos:scopeNote "The signed partner of the weighted absolute percentage error. Its sign is the opposite of the mean error's, which subtracts the forecast from the actual."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/MAPE_WAPE_and_Forecast_Bias> .
+
 wfm:WFM-0138 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ; wfm:direction wfm:BestNearZero ;
     wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ;
@@ -345,6 +355,46 @@ wfm:WFM-0160 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     skos:scopeNote "Undefined when the requirement is zero, and unstable when it is small: one agent over a requirement of two reads as fifty percent."@en ;
     dct:source <https://help.nicecxone.com/content/metrics/wfmmetrics.htm> .
 
+# ---- Forecast quantities -----------------------------------------------------
+
+wfm:WFM-0192 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:counts wfm:WFM-0109 ; wfm:dependsOn wfm:WFM-0170 ;
+    skos:prefLabel "Forecast contacts"@en ;
+    skos:altLabel "Forecast volume"@en , "Forecast offered contacts"@en ;
+    skos:definition "The offered contacts a forecast predicts for a queue and period."@en ;
+    skos:scopeNote "A forecast figure is quoted with its horizon: the same period forecast at different horizons gives different figures, and each is scored against the actual at its own horizon."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Forecasting_Methods> , <https://arxiv.org/abs/2101.10122> .
+
+wfm:WFM-0193 a wfm:Parameter ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    skos:prefLabel "Forecast range coverage"@en ;
+    skos:altLabel "Prediction interval level"@en , "Forecast range confidence"@en ;
+    skos:definition "The probability that the actual falls between the low and high ends of a forecast range, such as 80 or 95 percent."@en ;
+    skos:scopeNote "A wider coverage gives a wider range. Ranges at different coverages do not compare."@en ;
+    dct:source <https://otexts.com/fpp3/prediction-intervals.html> .
+
+wfm:WFM-0194 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:counts wfm:WFM-0109 ; wfm:dependsOn wfm:WFM-0170 , wfm:WFM-0193 ;
+    skos:prefLabel "Forecast contacts, low"@en ;
+    skos:altLabel "Lower forecast bound"@en ;
+    skos:definition "The low end of the range a forecast gives for offered contacts in a queue and period, at a stated coverage."@en ;
+    skos:scopeNote "Ranges grow with the horizon. The low end for a day is not the sum of the low ends for its intervals: low outcomes rarely happen in every interval together."@en ;
+    dct:source <https://otexts.com/fpp3/prediction-intervals.html> .
+
+wfm:WFM-0195 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:counts wfm:WFM-0109 ; wfm:dependsOn wfm:WFM-0170 , wfm:WFM-0193 ;
+    skos:prefLabel "Forecast contacts, high"@en ;
+    skos:altLabel "Upper forecast bound"@en ;
+    skos:definition "The high end of the range a forecast gives for offered contacts in a queue and period, at a stated coverage."@en ;
+    skos:scopeNote "As with the low end, the high end for a day is not the sum of the high ends for its intervals."@en ;
+    dct:source <https://otexts.com/fpp3/prediction-intervals.html> .
+
+wfm:WFM-0196 a wfm:Parameter ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    skos:prefLabel "Demand profile"@en ;
+    skos:altLabel "Volume distribution"@en , "Intraday pattern"@en , "Seasonal index"@en , "Arrival pattern"@en ;
+    skos:definition "Index values that spread a level of contacts across a calendar: months of a year, days of a week or intervals of a day."@en ;
+    skos:scopeNote "Each set of values says what share of the larger period's contacts falls in each smaller one, or how each compares with the average. Profiles are usually built from history, one per weekday for the intraday shape, and smoothed. Which form the values take must be stated."@en ;
+    dct:source <https://help.calabrio.com/doc/Content/user-guides/forecasts/define-intraday-patterns.htm> , <https://arxiv.org/abs/2101.10122> .
+
 # ---- Forecast horizon ---------------------------------------------------------
 
 wfm:WFM-0170 a wfm:Parameter ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
@@ -397,3 +447,130 @@ wfm:WFM-0185 a wfm:Parameter ; skos:inScheme wfm:workforce ; wfm:status "draft" 
     skos:definition "The highest occupancy staffing is planned at: required agents are never fewer than the workload divided by it."@en ;
     skos:scopeNote "Set to keep agents from working at sustained high occupancy. Where the service level target alone would need fewer agents, the cap decides the requirement; it bites most on large queues."@en ;
     dct:source <https://help.nicecxone.com/content/workforcemanagement/staffingrequirementcalculations.htm> , <https://docs.aws.amazon.com/connect/latest/adminguide/capacity-planning-create-scenarios.html> , <https://www.callcentrehelper.com/forecasting-fundamentals-9-maximum-occupancy-231177.htm> .
+
+# ---- Schedule fit ---------------------------------------------------------
+# How well a published schedule meets the interval staffing requirement.
+
+wfm:WFM-0198 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:direction wfm:HigherIsBetter ;
+    wfm:directionBasis <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> ;
+    skos:prefLabel "Schedule coverage"@en ;
+    skos:altLabel "Coverage"@en , "Requirement coverage"@en ;
+    skos:definition "How much of the staffing requirement across a period the schedule covers, with surplus in one interval never making up for shortfall in another."@en ;
+    skos:scopeNote "It cannot pass 100 percent, so it says nothing about overstaffing; it is read with overstaffed time or schedule efficiency."@en .
+
+wfm:WFM-0199 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:variantOf wfm:WFM-0198 ; wfm:recommended true ;
+    wfm:recommendedReason "The only form recorded. Taking the smaller of scheduled and required in each interval stops a surplus in a quiet interval hiding a shortfall in a busy one."@en ;
+    wfm:recommendedBasis <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> ;
+    skos:prefLabel "Schedule coverage: requirement met, interval by interval"@en ;
+    skos:definition "The sum over intervals of the smaller of scheduled and required agents, divided by the sum of required agents."@en ;
+    wfm:formula "sum over t of min(s(t), r(t)), divided by sum over t of r(t); s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours" ;
+    skos:scopeNote "The same as one less understaffed agents over required agents, summed across intervals, the form some tools publish."@en ;
+    dct:source <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> .
+
+wfm:WFM-0200 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:direction wfm:LowerIsBetter ;
+    wfm:directionBasis <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> , <https://wiki.wfmlabs.org/wiki/Schedule_Efficiency_and_Coverage_Metrics> ;
+    skos:prefLabel "Understaffed time"@en ;
+    skos:altLabel "Understaffed hours"@en , "Schedule shortfall"@en ;
+    skos:definition "The agent time by which the schedule falls short of the staffing requirement, summed over the intervals where it falls short."@en ;
+    skos:scopeNote "Intervals with a surplus add nothing; overstaffed time is the other side."@en .
+
+wfm:WFM-0201 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Duration ;
+    wfm:variantOf wfm:WFM-0200 ; wfm:recommended true ;
+    wfm:recommendedReason "The only form recorded. Stated in hours it compares across operations with different interval lengths; some tools sum the agents short per interval instead, which equals hours only when intervals are an hour long."@en ;
+    wfm:recommendedBasis <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> ;
+    skos:prefLabel "Understaffed time: in agent hours"@en ;
+    skos:definition "The sum over intervals of required less scheduled agents, where scheduled is lower, times the interval's length."@en ;
+    wfm:formula "sum over t of max(r(t) - s(t), 0) times L; s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours" ;
+    dct:source <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> , <https://help.nicecxone.com/content/metrics/wfmmetrics.htm> .
+
+wfm:WFM-0202 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:direction wfm:LowerIsBetter ;
+    wfm:directionBasis <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> , <https://wiki.wfmlabs.org/wiki/Schedule_Efficiency_and_Coverage_Metrics> ;
+    skos:prefLabel "Overstaffed time"@en ;
+    skos:altLabel "Overstaffed hours"@en , "Schedule surplus"@en ;
+    skos:definition "The agent time by which the schedule exceeds the staffing requirement, summed over the intervals where it exceeds it."@en ;
+    skos:scopeNote "Surplus time is paid for as idle time unless it is moved to work off the queue."@en .
+
+wfm:WFM-0203 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Duration ;
+    wfm:variantOf wfm:WFM-0202 ; wfm:recommended true ;
+    wfm:recommendedReason "The only form recorded, stated in hours for the same reason as understaffed time."@en ;
+    wfm:recommendedBasis <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> ;
+    skos:prefLabel "Overstaffed time: in agent hours"@en ;
+    skos:definition "The sum over intervals of scheduled less required agents, where scheduled is higher, times the interval's length."@en ;
+    wfm:formula "sum over t of max(s(t) - r(t), 0) times L; s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours" ;
+    dct:source <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> , <https://help.nicecxone.com/content/metrics/wfmmetrics.htm> .
+
+wfm:WFM-0204 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:direction wfm:HigherIsBetter ;
+    wfm:directionBasis <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> , <https://www.callcentrehelper.com/how-to-calculate-schedule-efficiency-86216.htm> ;
+    skos:prefLabel "Schedule efficiency"@en ;
+    skos:altLabel "Schedule fit"@en ;
+    skos:definition "How closely the schedule matches the staffing requirement, with both shortfall and surplus counting against it."@en ;
+    skos:scopeNote "Some tools publish a composite score that also charges for premium-rate hours; that is a different figure and not recorded here."@en .
+
+wfm:WFM-0205 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:variantOf wfm:WFM-0204 ; wfm:recommended true ;
+    wfm:recommendedReason "The only form recorded, and the one vendor documentation and Call Centre Helper both give."@en ;
+    wfm:recommendedBasis <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> , <https://www.callcentrehelper.com/how-to-calculate-schedule-efficiency-86216.htm> ;
+    skos:prefLabel "Schedule efficiency: one less mismatch over requirement"@en ;
+    skos:definition "One less the sum over intervals of the gap between scheduled and required agents, in either direction, divided by the sum of required agents."@en ;
+    wfm:formula "1 - (sum over t of |s(t) - r(t)|) / (sum over t of r(t)); s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours" ;
+    skos:scopeNote "It falls below zero when the total mismatch exceeds the total requirement. Call Centre Helper reports the subtracted share itself, as schedule variation."@en ;
+    dct:source <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> , <https://www.callcentrehelper.com/how-to-calculate-schedule-efficiency-86216.htm> .
+
+# ---- Shift bidding --------------------------------------------------------
+
+wfm:WFM-0208 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:direction wfm:HigherIsBetter ;
+    wfm:directionBasis <https://help.genesys.com/cic/mergedProjects/wh_io/desktop/bid_outcome_statistics.htm> , <https://wiki.wfmlabs.org/wiki/Schedule_Bidding_and_Preference_Based_Scheduling> ;
+    skos:prefLabel "Shift bid preference attainment"@en ;
+    skos:altLabel "Bid outcome"@en , "Preference attainment"@en ;
+    skos:definition "How far a shift bid gave agents the bid shift patterns they ranked highest."@en ;
+    skos:scopeNote "It depends on how many patterns were offered and how agents ranked them, so it compares only between bids run the same way."@en ;
+    skos:scopeNote "No variant is recommended: the first-choice form shows how often the top preference was met, and the top-three form how often agents got something they wanted."@en .
+
+wfm:WFM-0209 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:variantOf wfm:WFM-0208 ;
+    skos:prefLabel "Shift bid preference attainment: first choice"@en ;
+    skos:definition "Agents awarded the bid shift pattern they ranked first, divided by agents who bid."@en ;
+    wfm:formula "agents awarded their first choice, divided by agents who submitted a bid" ;
+    dct:source <https://help.genesys.com/cic/mergedProjects/wh_io/desktop/bid_outcome_statistics.htm> .
+
+wfm:WFM-0210 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:variantOf wfm:WFM-0208 ;
+    skos:prefLabel "Shift bid preference attainment: top three"@en ;
+    skos:definition "Agents awarded one of the three bid shift patterns they ranked highest, divided by agents who bid."@en ;
+    wfm:formula "agents awarded one of their first three choices, divided by agents who submitted a bid" ;
+    dct:source <https://help.genesys.com/cic/mergedProjects/wh_io/desktop/bid_outcome_statistics.htm> .
+
+# ---- Scheduling rules -----------------------------------------------------
+
+wfm:WFM-0211 a wfm:Parameter ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    skos:prefLabel "Minimum rest between shifts"@en ;
+    skos:altLabel "Daily rest"@en , "Minimum turnaround"@en ;
+    skos:definition "The shortest time allowed between the end of one of an agent's shifts and the start of the next."@en ;
+    skos:scopeNote "Often set by law or agreement; in the European Union it is at least 11 consecutive hours in every 24."@en ;
+    dct:source <https://employment-social-affairs.ec.europa.eu/policies-and-activities/rights-work/labour-law/working-conditions/working-time-directive_en> , <https://docs.aws.amazon.com/connect/latest/adminguide/scheduling-create-staffing-groups.html> .
+
+wfm:WFM-0212 a wfm:Parameter ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    skos:prefLabel "Maximum weekly working hours"@en ;
+    skos:altLabel "Weekly hours cap"@en , "Maximum hours per week"@en ;
+    skos:definition "The most hours an agent may be scheduled to work in a week, overtime included."@en ;
+    skos:scopeNote "Whether it applies to each week or to an average over several weeks must be stated: the European Union limit of 48 hours is an average over a reference period of up to four, six or twelve months."@en ;
+    dct:source <https://employment-social-affairs.ec.europa.eu/policies-and-activities/rights-work/labour-law/working-conditions/working-time-directive_en> , <https://docs.aws.amazon.com/connect/latest/adminguide/scheduling-create-staffing-groups.html> .
+
+wfm:WFM-0213 a wfm:Parameter ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    skos:prefLabel "Minimum agents per open queue"@en ;
+    skos:altLabel "Minimum staffing"@en , "Minimum staff required"@en ;
+    skos:definition "The fewest agents kept open for a queue whenever it is open, whatever the forecast says."@en ;
+    skos:scopeNote "It overrides required agents in quiet intervals, where the forecast would call for fewer."@en ;
+    dct:source <https://docs.aws.amazon.com/connect/latest/adminguide/scheduling-create-staffing-groups.html> .
