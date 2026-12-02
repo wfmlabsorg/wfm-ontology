@@ -115,6 +115,7 @@ wfm:WFM-0116 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
     skos:prefLabel "Forecast"@en ;
     skos:altLabel "Demand forecast"@en , "Workload forecast"@en ;
     skos:definition "A prediction of the contacts a queue will receive and the time each will take, for each interval of a future period."@en ;
+    skos:scopeNote "The number of contacts it predicts is the count forecast contacts (WFM-0192)."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Forecasting_Methods> .
 
 wfm:WFM-0117 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
@@ -123,6 +124,13 @@ wfm:WFM-0117 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
     skos:definition "The number of agents needed on a queue in an interval to meet its service target, worked out from the forecast."@en ;
     skos:scopeNote "The number itself is the count required agents (WFM-0180)."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Interval_Level_Staffing_Requirements> .
+
+wfm:WFM-0206 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Bid shift pattern"@en ;
+    skos:altLabel "Shift line"@en , "Bid line"@en , "Open shift pattern"@en ;
+    skos:definition "A pattern of shifts offered to agents in a shift bid before any agent holds it: a start time, length and break placement for each working day of a week, offered a stated number of times."@en ;
+    skos:scopeNote "Patterns are usually cut from a prepared schedule so that, together, they meet the requirement; when an agent is awarded one, its shifts become that agent's."@en ;
+    dct:source <https://help.calabrio.com/doc/Content/user-guides/shift-bidding/about-shift-bidding.htm> , <https://help.nicecxone.com/content/workforcemanagement/shiftbidding.htm> .
 
 # ---- Relationships --------------------------------------------------------
 
@@ -246,11 +254,18 @@ wfm:WFM-0175 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" 
 
 # ---- Human and AI agents together ---------------------------------------------
 
+wfm:WFM-0207 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "is awarded to"@en ;
+    skos:definition "The bid shift pattern was given to the human agent in a shift bid."@en ;
+    skos:scopeNote "Ties between agents bidding for the same pattern are usually settled by rank, then seniority, then the time of the bid."@en ;
+    schema:domainIncludes wfm:WFM-0206 ; schema:rangeIncludes wfm:WFM-0176 ;
+    dct:source <https://help.nicecxone.com/content/workforcemanagement/shiftbidding.htm> , <https://help.genesys.com/cic/mergedProjects/wh_io/desktop/bid_outcome_statistics.htm> .
+
 wfm:WFM-0178 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
     skos:prefLabel "supervises"@en ;
     skos:altLabel "oversees"@en ;
     skos:definition "The human agent watches the AI agent's conversations as they happen and can step in or take over."@en ;
-    skos:scopeNote "How many AI agent conversations one human agent can supervise at once is a staffing input, as the number of chats worked at once is for chat."@en ;
+    skos:scopeNote "How many AI agent conversations one human agent can supervise at once is a staffing input, the supervision concurrency limit (WFM-0191), as the chat concurrency limit is for chat."@en ;
     schema:domainIncludes wfm:WFM-0176 ; schema:rangeIncludes wfm:WFM-0177 ;
     dct:source <https://wiki.wfmlabs.org/wiki/Human_AI_Supervision_and_Escalation_Frameworks> , <https://wiki.wfmlabs.org/wiki/Three-Pool_Architecture> .
 
