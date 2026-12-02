@@ -21,7 +21,7 @@ The ontology does not pick one winning definition per term. It records the varia
 
 ## Principles
 
-- **Permanent identifiers.** Terms are identified as `WFM-0001` and so on, under `https://wfmlabs.org/ontology/`. An identifier is never reused. A term that is replaced is deprecated, not deleted. These addresses are reserved and do not resolve yet.
+- **Permanent identifiers.** Terms are identified as `WFM-0001` and so on, under `https://wfmlabs.org/ontology/`. An identifier is never reused. A term that is replaced is deprecated, not deleted. Each address forwards to the term on its WFM Ontology page on [wiki.wfmlabs.org](https://wiki.wfmlabs.org/wiki/WFM_Ontology), through the map in [`docs/addresses.json`](docs/addresses.json), which is generated with the pages. The forward is not live yet.
 - **Generic only.** No employer, client or vendor-confidential material. Sources are public.
 - **Tested.** [Competency questions](docs/competency-questions.md) are the acceptance test for every release.
 - **Small core first.** Version 0.1 targets 100 to 150 concepts and about 25 measures.
