@@ -1,7 +1,9 @@
 // Generates the wiki's reading pages from ontology/. The wiki is a reading surface only:
 // every page says it is generated, and changes are made here, never on the wiki.
-// Usage: bun tools/wiki.ts           writes dist/wiki/*.wikitext and dist/wiki/pages.tsv
-//        bun tools/wiki.ts --check   exits 1 if dist/wiki is out of date
+// Usage: bun tools/wiki.ts           writes dist/wiki/*.wikitext, dist/wiki/pages.tsv and docs/addresses.json
+//        bun tools/wiki.ts --check   exits 1 if either is out of date
+// docs/addresses.json maps each identifier to its wiki page and anchor. wfmlabs.org/ontology/WFM-nnnn
+// forwards through it, so it is committed: CI fails if it does not match the source.
 // Publishing is a separate, deliberate step; this script never writes to the wiki.
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { load, sides, WFM, SKOS } from "./model";
@@ -278,15 +280,29 @@ const files = new Map([...pages].map(([t, w]) => [`dist/wiki/${file(t)}.wikitext
 const index = "title\tfile\n" + [...pages.keys()].map(t => `${t}\tdist/wiki/${file(t)}.wikitext`).join("\n") + "\n";
 files.set("dist/wiki/pages.tsv", index);
 
+// Every term with a page, as the address its permanent identifier forwards to. A measure is the
+// top of its own page; every other term is its anchor on the page that holds it.
+const wikiUrl = (page: string) => WIKI + encodeURI(page.replace(/ /g, "_"));
+const addresses: Record<string, string> = {};
+for (const t of [...new Set(m.store.getSubjects(null, null, null).map((s: any) => s.value as string))].filter(s => /^WFM-\d{4}$/.test(id(s))).sort()) {
+  const p = pageOf(t); if (!p) continue;
+  addresses[id(t)] = has(t, "Measure") ? wikiUrl(p) : `${wikiUrl(p)}#${id(t)}`;
+}
+const ADDR = "docs/addresses.json";
+const addrJson = JSON.stringify({ hub: wikiUrl(HUB), terms: addresses }, null, 2) + "\n";
+
 if (process.argv.includes("--check")) {
   const existing = existsSync("dist/wiki") ? readdirSync("dist/wiki").map(f => `dist/wiki/${f}`) : [];
   const stale = [...files].filter(([f, w]) => !existsSync(f) || readFileSync(f, "utf8") !== w).map(([f]) => f);
   const extra = existing.filter(f => !files.has(f));
+  if (!existsSync(ADDR) || readFileSync(ADDR, "utf8") !== addrJson) { console.error(`${ADDR} is out of date. Run: bun run wiki`); process.exit(1); }
+  if (!existsSync("dist/wiki")) { console.log(`✓ ${ADDR} is up to date (${Object.keys(addresses).length} terms); dist/wiki not built`); process.exit(0); }
   if (stale.length || extra.length) { console.error(`dist/wiki is out of date (${[...stale, ...extra].join(", ")}). Run: bun run wiki`); process.exit(1); }
   console.log(`✓ dist/wiki is up to date (${pages.size} pages)`);
 } else {
   rmSync("dist/wiki", { recursive: true, force: true });
   mkdirSync("dist/wiki", { recursive: true });
   for (const [f, w] of files) writeFileSync(f, w);
-  console.log(`✓ dist/wiki: ${pages.size} pages from source ${commit}`);
+  writeFileSync(ADDR, addrJson);
+  console.log(`✓ dist/wiki: ${pages.size} pages from source ${commit}; ${ADDR}: ${Object.keys(addresses).length} terms`);
 }
