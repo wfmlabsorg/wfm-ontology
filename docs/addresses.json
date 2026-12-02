@@ -213,6 +213,17 @@
     "WFM-0210": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Shift_bid_preference_attainment#WFM-0210",
     "WFM-0211": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0211",
     "WFM-0212": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0212",
-    "WFM-0213": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0213"
+    "WFM-0213": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0213",
+    "WFM-0215": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0215",
+    "WFM-0216": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0216",
+    "WFM-0217": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0217",
+    "WFM-0218": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0218",
+    "WFM-0219": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0219",
+    "WFM-0220": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0220",
+    "WFM-0221": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Headcount_gap",
+    "WFM-0222": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Headcount_gap#WFM-0222",
+    "WFM-0223": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Headcount_gap#WFM-0223",
+    "WFM-0224": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0224",
+    "WFM-0225": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0225"
   }
 }
