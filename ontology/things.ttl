@@ -210,3 +210,18 @@ wfm:WFM-0134 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" 
     skos:definition "The staffing requirement is computed from the forecast."@en ;
     schema:domainIncludes wfm:WFM-0117 ; schema:rangeIncludes wfm:WFM-0116 ;
     dct:source <https://wiki.wfmlabs.org/wiki/Interval_Level_Staffing_Requirements> .
+
+# ---- Regions -------------------------------------------------------------------
+
+wfm:WFM-0174 a wfm:EntityType ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "Region"@en ;
+    skos:altLabel "Geographic region"@en , "Sub-region"@en ;
+    skos:definition "A geographic grouping of queues and sites, used for planning and reporting. A region can sit inside a larger one."@en ;
+    skos:scopeNote "Different from a site, which is a place agents are attached to. Regions are drawn by the organization and are redrawn when it reorganizes, so a figure by region names the version of the grouping it used."@en ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Sourcing_Design_Axes:_Node_and_Client_Ownership> .
+
+wfm:WFM-0175 a wfm:Relationship ; skos:inScheme wfm:things ; wfm:status "draft" ;
+    skos:prefLabel "is in region"@en ;
+    skos:definition "The queue, site or smaller region belongs to the region."@en ;
+    schema:domainIncludes wfm:WFM-0108 , wfm:WFM-0106 , wfm:WFM-0174 ; schema:rangeIncludes wfm:WFM-0174 ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Sourcing_Design_Axes:_Node_and_Client_Ownership> .

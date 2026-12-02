@@ -170,6 +170,11 @@
     "WFM-0167": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Containment_rate",
     "WFM-0168": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Containment_rate#WFM-0168",
     "WFM-0169": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Containment_rate#WFM-0169",
-    "WFM-0170": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0170"
+    "WFM-0170": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0170",
+    "WFM-0171": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0171",
+    "WFM-0172": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Average_handle_time#WFM-0172",
+    "WFM-0173": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Service_level#WFM-0173",
+    "WFM-0174": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Things_and_relationships#WFM-0174",
+    "WFM-0175": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Things_and_relationships#WFM-0175"
   }
 }

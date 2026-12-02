@@ -87,7 +87,21 @@ wfm:WFM-0065 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
     skos:definition "Contacts answered within the service threshold, divided by offered contacts. Every abandoned contact counts against the result."@en ;
     wfm:numeratorIncludes wfm:WFM-0056 ;
     wfm:denominatorIncludes wfm:WFM-0054 ;
-    wfm:rollUp wfm:RatioOfSums ;
+    wfm:rollUp wfm:RatioOfSums ; wfm:countingRule wfm:CreditToArrival ;
+    dct:source <https://wiki.wfmlabs.org/wiki/Service_Level> .
+
+wfm:WFM-0173 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:unit wfm:Proportion ;
+    wfm:dependsOn wfm:WFM-0062 ;
+    wfm:variantOf wfm:WFM-0064 ;
+    skos:prefLabel "Service level: abandons counted as misses, credited to completion"@en ;
+    skos:altLabel "Service level on contacts finished in the interval"@en ;
+    skos:definition "Contacts answered within the service threshold, divided by answered and abandoned contacts, each counted in the interval in which it was answered or abandoned rather than the one in which it arrived."@en ;
+    wfm:numeratorIncludes wfm:WFM-0056 ;
+    wfm:denominatorIncludes wfm:WFM-0054 ;
+    wfm:rollUp wfm:RatioOfSums ; wfm:countingRule wfm:CreditToCompletion ;
+    skos:scopeNote "Over a day that starts and ends with an empty queue it gives the same figure as crediting to arrival. Interval by interval it does not: contacts still waiting at the end of an interval are left out of that interval and counted in a later one, so an interval where the queue builds reads better than it was, and the interval where it clears reads worse."@en ;
+    skos:scopeNote "Common in platform interval reports. No published definition read so far states the crediting rule; the parts are those of WFM-0065."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Service_Level> .
 
 wfm:WFM-0066 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
