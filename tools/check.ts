@@ -223,7 +223,8 @@ for (const v of variants) {
     if (os.length > 1) fail(v, `has more than one ${p}`);
     const o = os[0];
     if (!o) return undefined;
-    if (o.termType !== "Literal" || !Number.isFinite(Number(o.value))) { fail(v, `${p} must be a number`); return undefined; }
+    const XSD = "http://www.w3.org/2001/XMLSchema#", numeric = [XSD + "integer", XSD + "decimal"];
+    if (o.termType !== "Literal" || !numeric.includes(o.datatype.value) || !/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(o.value)) { fail(v, `${p} must be a plain number, such as 0 or 1`); return undefined; }
     return Number(o.value);
   };
   const lo = bound("minValue"), hi = bound("maxValue"), ranged = lo !== undefined || hi !== undefined;
