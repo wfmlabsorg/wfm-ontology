@@ -367,20 +367,23 @@ Part of: [Employee separations](#wfm-0071).
 
 The mean of the number of employees at the start of the period and the number at the end.  
 Note: Both numbers are headcount (WFM-0215), taken at the period's first and last dates.  
-Note: A level over a period, not a flow: it does not add up across periods.
+Note: A level over a period, not a flow: it does not add up across periods.  
+Time basis: at a moment.
 
 ### <a id="wfm-0090"></a><a id="WFM-0090"></a>Average headcount, monthly `WFM-0090`
 
 The mean of the month-end numbers of employees across the period.  
 Note: Each month-end number is headcount (WFM-0215) at that date.  
-Note: A level over a period, not a flow: it does not add up across periods. Used where headcount swings through the year.
+Note: A level over a period, not a flow: it does not add up across periods. Used where headcount swings through the year.  
+Time basis: at a moment.
 
 ### <a id="wfm-0153"></a><a id="WFM-0153"></a>Contacts in queue `WFM-0153`
 
 Contacts that have entered a queue and, at the moment of counting, are neither answered nor abandoned.  
 Also called: Calls in queue, Calls waiting, Contacts waiting, Queue size.  
 Note: Taken at a moment, unlike the other contact counts, so it is not part of offered contacts and does not add up over time. Across queues at one moment it is summed, counting a contact waiting for several queues at once only once. A figure for an interval must say which statistic of the snapshots it is, such as the average or the largest.  
-Counts: [Contact](#wfm-0109).
+Counts: [Contact](#wfm-0109).  
+Time basis: at a moment.
 
 ### <a id="wfm-0162"></a><a id="WFM-0162"></a>Self-service contacts `WFM-0162`
 
@@ -424,6 +427,7 @@ Note: Without a service level target, as for people supervising AI agent convers
 Note: It counts agents open for the queue's contacts, so it is before shrinkage: the agents to schedule are more. It is usually worked out with Erlang C, or with Erlang A where abandonment matters, and raised where needed so that occupancy stays at or below the maximum occupancy. Erlang A also depends on average patience (WFM-0186).  
 Note: A level, not a flow: it is not summed across intervals. For a group of queues it is worked out for the group, not summed across queues: queues served by the same agents need fewer agents together than apart.  
 Counts: [Human agent](#wfm-0176).  
+Time basis: at a moment.  
 Depends on: [Service threshold](#wfm-0062), [Service level target](#wfm-0184), [Supervision concurrency limit](#wfm-0191), [Maximum occupancy](#wfm-0185).
 
 ### <a id="wfm-0181"></a><a id="WFM-0181"></a>Scheduled agents `WFM-0181`
@@ -431,21 +435,24 @@ Depends on: [Service threshold](#wfm-0062), [Service level target](#wfm-0184), [
 The human agents the schedule has open for a queue's contacts in an interval: scheduled time in activities that handle the queue's contacts during the interval, divided by the interval's length.  
 Also called: Scheduled open agents, Scheduled staff.  
 Note: Breaks, meals, training and other activities off the queue are taken out. An agent scheduled for half the interval counts as one half, and an agent scheduled on several queues counts on each. It is the scheduled side of net staffing (WFM-0158).  
-Counts: [Human agent](#wfm-0176).
+Counts: [Human agent](#wfm-0176).  
+Time basis: at a moment.
 
 ### <a id="wfm-0182"></a><a id="WFM-0182"></a>Staffed agents `WFM-0182`
 
 The human agents actually open for a queue's contacts in an interval: time spent available for or handling the queue's contacts during the interval, divided by the interval's length.  
 Also called: Actual staff, Open agents.  
 Note: An agent is open whether rostered or on unscheduled overtime. It is the staffed side of net staffing (WFM-0159), and differs from scheduled agents by absence, lateness, early finishes, adherence and overtime decided on the day.  
-Counts: [Human agent](#wfm-0176).
+Counts: [Human agent](#wfm-0176).  
+Time basis: at a moment.
 
 ### <a id="wfm-0183"></a><a id="WFM-0183"></a>Agents handling contacts `WFM-0183`
 
 The human agents in an in-work state, handling contacts, at a moment.  
 Also called: Agents in work, Agents on contacts.  
 Note: An agent holding several contacts at once counts once. Across queues each agent is counted once. It is never summed over time: a figure for an interval is a stated statistic of the snapshots, such as their average.  
-Counts: [Human agent](#wfm-0176).
+Counts: [Human agent](#wfm-0176).  
+Time basis: at a moment.
 
 ### <a id="wfm-0192"></a><a id="WFM-0192"></a>Forecast contacts `WFM-0192`
 
@@ -461,6 +468,7 @@ The low end of the range a forecast gives for offered contacts in a queue and pe
 Also called: Lower forecast bound.  
 Note: Ranges grow with the horizon. The low end for a day is not the sum of the low ends for its intervals: low outcomes rarely happen in every interval together.  
 Counts: [Contact](#wfm-0109).  
+Time basis: not additive across periods.  
 Depends on: [Forecast horizon](#wfm-0170), [Forecast range coverage](#wfm-0193).
 
 ### <a id="wfm-0195"></a><a id="WFM-0195"></a>Forecast contacts, high `WFM-0195`
@@ -469,13 +477,15 @@ The high end of the range a forecast gives for offered contacts in a queue and p
 Also called: Upper forecast bound.  
 Note: As with the low end, the high end for a day is not the sum of the high ends for its intervals.  
 Counts: [Contact](#wfm-0109).  
+Time basis: not additive across periods.  
 Depends on: [Forecast horizon](#wfm-0170), [Forecast range coverage](#wfm-0193).
 
 ### <a id="wfm-0215"></a><a id="WFM-0215"></a>Headcount `WFM-0215`
 
 The number of employees in the agent workforce at a stated date, counted as people.  
 Also called: Agents on the books, Headcount at a date.  
-Note: Includes people in training and on leave. A figure for a period is a stated statistic of headcount at dates within it, such as the two averages recorded here (WFM-0074, WFM-0090). Stated as full-time equivalents it is a different figure and must be labelled so.
+Note: Includes people in training and on leave. A figure for a period is a stated statistic of headcount at dates within it, such as the two averages recorded here (WFM-0074, WFM-0090). Stated as full-time equivalents it is a different figure and must be labelled so.  
+Time basis: at a moment.
 
 ### <a id="wfm-0216"></a><a id="WFM-0216"></a>Headcount requirement `WFM-0216`
 
@@ -483,6 +493,7 @@ The employees an agent group needs in a planning period: forecast handling hours
 Also called: FTE requirement, Required FTE, Required headcount.  
 Note: Stated in full-time equivalents when the hours per full-time equivalent are used, and in people when the hours of the actual mix of full- and part-time employees are used; which one must be stated. People in training who do not yet handle contacts are not part of it.  
 Note: A level for the period, not a flow: it is not summed across periods, and a figure for a year is worked out from the year's hours, not added up from months.  
+Time basis: at a moment.  
 Depends on: [Forecast horizon](#wfm-0170), [Planned shrinkage](#wfm-0217), [Hours per full-time equivalent](#wfm-0218), [Planned occupancy](#wfm-0225).
 
 ### <a id="wfm-0219"></a><a id="WFM-0219"></a>Effective headcount `WFM-0219`
@@ -490,6 +501,7 @@ Depends on: [Forecast horizon](#wfm-0170), [Planned shrinkage](#wfm-0217), [Hour
 Headcount at a date with each employee still ramping counted at their share of a proficient agent's output, and people in training who do not yet handle contacts left out.  
 Also called: Productive headcount, Ramp-adjusted headcount.  
 Note: It is what a headcount requirement is compared against, because the requirement assumes proficient agents.  
+Time basis: at a moment.  
 Depends on: [New-hire ramp curve](#wfm-0220).
 
 ### <a id="wfm-0224"></a><a id="WFM-0224"></a>New hires `WFM-0224`
@@ -1317,6 +1329,7 @@ Also called: Annualized attrition, Annualized turnover.
 Note: The source counts every exit from the job, including moves to other work inside the organization, so it can exceed a count of people leaving the organization. It does not say how the average headcount is taken. A short period scaled to a year assumes the rest of the year looks the same.  
 Formula: (agents leaving the job in the period, divided by average headcount over the period), times 12, divided by months in the period.  
 Unit: proportion.  
+Range: at least 0, no upper limit.  
 Published definitions: none recorded.
 
 ### <a id="wfm-0077"></a><a id="WFM-0077"></a>Schedule adherence `WFM-0077`
@@ -1333,6 +1346,7 @@ Note: The size of the time unit is not fixed by the source, which speaks both of
 Recommended because: Time in adherence over scheduled time is the form most sources give, and it covers both how much was worked and when. The other variant gives the same figure when every scheduled minute is classed as in or out of adherence. Basis: [1](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf), [2](https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm).  
 Formula: sum over t of a(t), divided by T; a(t) is 1 when the actual activity in time unit t matches the scheduled activity and 0 otherwise; T is the number of scheduled time units in the period.  
 Unit: proportion.  
+Range: from 0 to 1.  
 Published definitions: 0 exact, 5 close, 0 possible.
 
 #### <a id="wfm-0097"></a><a id="WFM-0097"></a>Schedule adherence: in-adherence time over in- and out-of-adherence time `WFM-0097`
@@ -1340,6 +1354,7 @@ Published definitions: 0 exact, 5 close, 0 possible.
 Time in adherence divided by time in adherence plus time out of adherence. Scheduled time is not the base, so time that is neither does not count.  
 Formula: A divided by (A + N); A is time in adherence and N is time out of adherence.  
 Unit: proportion.  
+Range: from 0 to 1.  
 Published definitions: 1 exact, 1 close, 0 possible.
 
 ### <a id="wfm-0079"></a><a id="WFM-0079"></a>Schedule conformance `WFM-0079`
@@ -1354,6 +1369,7 @@ Direction: best within a range. Basis: [1](https://www.assembled.com/blog/confor
 For each scheduled activity, the lesser of scheduled and actual time; summed, and divided by total scheduled time.  
 Formula: sum over activities a of min(S(a), R(a)), divided by sum over a of S(a); S is scheduled time and R is actual time in the activity.  
 Unit: proportion.  
+Range: from 0 to 1.  
 Direction: higher is better.  
 Published definitions: none recorded.
 
@@ -1362,6 +1378,7 @@ Published definitions: none recorded.
 Total actual time divided by total scheduled time, capped at one. Extra time in one activity can make up for a shortfall in another.  
 Formula: min(1, sum over a of R(a) divided by sum over a of S(a)); S is scheduled time and R is actual time in the activity.  
 Unit: proportion.  
+Range: from 0 to 1.  
 Direction: higher is better.  
 Published definitions: 0 exact, 0 close, 1 possible.
 
@@ -1371,6 +1388,7 @@ Total actual working time divided by total scheduled time. It exceeds 100 percen
 Recommended because: Sources divide time worked by time scheduled with no cap, and show results above 100 percent. No source was found for capping the figure. Basis: [1](https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm), [2](https://www.nice.com/glossary/schedule-conformance).  
 Formula: sum over a of R(a) divided by sum over a of S(a); S is scheduled time and R is actual time in the activity.  
 Unit: proportion.  
+Range: at least 0, no upper limit.  
 Published definitions: 1 exact, 4 close, 1 possible.
 
 ### <a id="wfm-0082"></a><a id="WFM-0082"></a>Forecast accuracy `WFM-0082`
@@ -1405,6 +1423,7 @@ Also called: MAPE.
 Note: Undefined when an actual is zero and unstable when actuals are small.  
 Formula: sum over t of |e(t) / y(t)|, divided by n.  
 Unit: proportion.  
+Range: at least 0, no upper limit.  
 Depends on: [Forecast horizon](#wfm-0170).  
 Published definitions: none recorded.
 
@@ -1414,6 +1433,7 @@ The average of each period's error as a share of the mean of that period's actua
 Also called: sMAPE.  
 Formula: sum over t of |e(t)| / ((|y(t)| + |f(t)|) / 2), divided by n.  
 Unit: proportion.  
+Range: from 0 to 2.  
 Depends on: [Forecast horizon](#wfm-0170).  
 Published definitions: none recorded.
 
@@ -1423,6 +1443,7 @@ Mean absolute error divided by the mean absolute error of a seasonal naive forec
 Also called: MASE.  
 Formula: (sum over t of |e(t)| divided by n), divided by (sum over t from m+1 to T of |y(t) - y(t-m)| divided by (T - m)); m is the seasonal period and T the length of the training data.  
 Unit: proportion.  
+Range: at least 0, no upper limit.  
 Depends on: [Forecast horizon](#wfm-0170).  
 Published definitions: none recorded.
 
@@ -1443,6 +1464,7 @@ Also called: WAPE.
 Recommended because: Low-volume periods distort it less than they distort the mean absolute percentage error, and it follows the cost of intraday error more closely. It says nothing about direction, so it is reported with the mean error. Hyndman prefers the mean absolute scaled error when comparing across series; Call Centre Helper recommends the mean absolute percentage error. Basis: [1](https://arxiv.org/abs/2101.10122), [2](https://otexts.com/fpp3/accuracy.html).  
 Formula: sum over t of |e(t)|, divided by sum over t of y(t).  
 Unit: proportion.  
+Range: at least 0, no upper limit.  
 Depends on: [Forecast horizon](#wfm-0170).  
 Published definitions: none recorded.
 
@@ -1453,6 +1475,7 @@ Also called: Forecast variance, Percent variance.
 Note: The sign runs the other way from e(t): a positive figure means the forecast was high. Undefined when an actual is zero.  
 Formula: (f(t) - y(t)) / y(t), for each period t.  
 Unit: proportion.  
+Range: at least -1, no upper limit.  
 Direction: best near zero.  
 Depends on: [Forecast horizon](#wfm-0170).  
 Published definitions: none recorded.
@@ -1464,6 +1487,7 @@ Also called: Forecast bias percentage, PBIAS.
 Note: The signed partner of the weighted absolute percentage error. Its sign is the opposite of the mean error's, which subtracts the forecast from the actual.  
 Formula: sum over t of (f(t) - y(t)), divided by sum over t of y(t).  
 Unit: proportion.  
+Range: at least -1, no upper limit.  
 Direction: best near zero.  
 Depends on: [Forecast horizon](#wfm-0170).  
 Published definitions: none recorded.
@@ -1548,6 +1572,7 @@ The number of scheduled shifts not worked at all for unplanned reasons, divided 
 Note: Counts shifts, not hours, so a missed short shift weighs the same as a missed long one. One WFM Labs wiki page gave this form in its prose and the hours form in its formula until it was corrected on 1 December 2026.  
 Formula: M divided by S; M is the number of scheduled shifts in the period the agent did not work at all for unplanned reasons, and S is the number of scheduled shifts in the period.  
 Unit: proportion.  
+Range: from 0 to 1.  
 Roll-up: Ratio of sums.  
 Published definitions: 0 exact, 0 close, 2 possible.
 
@@ -1566,6 +1591,7 @@ Hours worked as overtime in the period, divided by all hours worked in the perio
 Note: The source reads it weekly and treats a high share held over several weeks as a structural staffing gap rather than a passing one.  
 Formula: O divided by H; O is the hours worked as overtime in the period and H is all hours worked in the period, overtime included and paid absence excluded.  
 Unit: proportion.  
+Range: from 0 to 1.  
 Roll-up: Ratio of sums.  
 Published definitions: 0 exact, 1 close, 0 possible.
 
@@ -1643,6 +1669,7 @@ Also called: Staffing variance percentage.
 Note: Undefined when the requirement is zero, and unstable when it is small: one agent over a requirement of two reads as fifty percent.  
 Formula: (a(t) - r(t)) / r(t), with a(t) as in the staffed form.  
 Unit: proportion.  
+Range: at least -1, no upper limit.  
 Published definitions: 1 exact, 0 close, 0 possible.
 
 ### <a id="wfm-0167"></a><a id="WFM-0167"></a>Containment rate `WFM-0167`
@@ -1688,6 +1715,7 @@ Direction: higher is better. Basis: [1](https://www.copc.com/service-level-are-y
 The number of intervals in which service level was at or above the service level target, divided by the number of intervals.  
 Formula: number of intervals t with SL(t) at or above the target, divided by the number of intervals; intervals with no offered contacts are left out of both parts.  
 Unit: proportion.  
+Range: from 0 to 1.  
 Depends on: [Service threshold](#wfm-0062), [Service level target](#wfm-0184).  
 Published definitions: none recorded.
 
@@ -1723,15 +1751,17 @@ Note: The same as one less understaffed agents over required agents, summed acro
 Recommended because: Taking the smaller of scheduled and required in each interval stops a surplus in a quiet interval hiding a shortfall in a busy one, and weighing each interval by its requirement makes a ten-agent shortfall count for more than a one-agent one. The share of intervals covered (WFM-0232) treats those two the same. Basis: [1](https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html).  
 Formula: sum over t of min(s(t), r(t)), divided by sum over t of r(t); s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours.  
 Unit: proportion.  
+Range: from 0 to 1.  
 Published definitions: none recorded.
 
 #### <a id="wfm-0232"></a><a id="WFM-0232"></a>Schedule coverage: share of intervals covered `WFM-0232`
 
-The number of intervals in which scheduled agents are at or above required agents, divided by the number of intervals that have a requirement.  
+Of the intervals that have a requirement, the number in which scheduled agents are at or above required agents, divided by the number of intervals that have a requirement.  
 Also called: Interval coverage rate, Staffing feasibility rate.  
 Note: Easy to read but blind to size: an interval one agent short and one ten agents short count the same. Some tools report the complement, the share of staffed intervals that are understaffed, beside the share overstaffed.  
-Formula: number of intervals t with s(t) at or above r(t), divided by the number of intervals with r(t) above zero; s(t) is scheduled agents (WFM-0181) and r(t) required agents (WFM-0180).  
+Formula: number of intervals t with r(t) above zero and s(t) at or above r(t), divided by the number of intervals with r(t) above zero; s(t) is scheduled agents (WFM-0181) and r(t) required agents (WFM-0180).  
 Unit: proportion.  
+Range: from 0 to 1.  
 Published definitions: none recorded.
 
 ### <a id="wfm-0200"></a><a id="WFM-0200"></a>Understaffed time `WFM-0200`
@@ -1778,6 +1808,7 @@ Note: It falls below zero when the total mismatch exceeds the total requirement.
 Recommended because: The only form recorded, and the one vendor documentation and Call Centre Helper both give. Basis: [1](https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html), [2](https://www.callcentrehelper.com/how-to-calculate-schedule-efficiency-86216.htm).  
 Formula: 1 - (sum over t of |s(t) - r(t)|) / (sum over t of r(t)); s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours.  
 Unit: proportion.  
+Range: at most 1, no lower limit.  
 Published definitions: none recorded.
 
 ### <a id="wfm-0208"></a><a id="WFM-0208"></a>Shift bid preference attainment `WFM-0208`
@@ -1793,6 +1824,7 @@ Direction: higher is better. Basis: [1](https://wiki.wfmlabs.org/wiki/Schedule_B
 Agents awarded the bid shift pattern they ranked first, divided by agents who bid.  
 Formula: agents awarded their first choice, divided by agents who submitted a bid.  
 Unit: proportion.  
+Range: from 0 to 1.  
 Published definitions: none recorded.
 
 #### <a id="wfm-0210"></a><a id="WFM-0210"></a>Shift bid preference attainment: top three `WFM-0210`
@@ -1800,6 +1832,7 @@ Published definitions: none recorded.
 Agents awarded one of the three bid shift patterns they ranked highest, divided by agents who bid.  
 Formula: agents awarded one of their first three choices, divided by agents who submitted a bid.  
 Unit: proportion.  
+Range: from 0 to 1.  
 Published definitions: none recorded.
 
 ### <a id="wfm-0221"></a><a id="WFM-0221"></a>Headcount gap `WFM-0221`
@@ -1822,6 +1855,7 @@ Published definitions: none recorded.
 Effective headcount less the headcount requirement, divided by the requirement, usually shown as a percentage.  
 Formula: (H - N) / N, with H and N as in the form in employees.  
 Unit: proportion.  
+Range: at least -1, no upper limit.  
 Published definitions: none recorded.
 
 ### <a id="wfm-0227"></a><a id="WFM-0227"></a>Transfer rate `WFM-0227`

@@ -114,6 +114,22 @@ for (const c of new Set(m.store.getSubjects(WFM + "counts", null, null).map(s =>
   for (const t of what) { if (!isThing.has(t)) fail(c, `counts ${short(t)}, which is not a kind of thing`); else linked.add(t); }
 }
 for (const t of things) if (!linked.has(t)) fail(t, "is not linked to anything by a relationship or a count");
+
+// Time basis: stated only on a whole count, and on every count whose notes say it does not add up across periods.
+const bases = new Set(m.ofType("TimeBasis"));
+for (const q of m.store.getQuads(null, WFM + "timeBasis", null, null)) {
+  const c = q.subject.value;
+  if (!m.isCount.has(c)) fail(c, "states a time basis but is not a count");
+  else if (parent.has(c)) fail(c, "states a time basis but is part of another count; state it on the whole count only");
+  if (q.object.termType !== "NamedNode" || !bases.has(q.object.value)) fail(c, `time basis ${short(q.object.value)} is not a time basis`);
+}
+const NOT_ADDITIVE = /not add up|not the sum/i;
+for (const c of counts) {
+  const tb = refs(c, WFM + "timeBasis");
+  if (tb.length > 1) fail(c, "has more than one time basis");
+  const additive = !tb.length || tb[0] === WFM + "OverAPeriod";
+  if (additive && values(c, SKOS + "scopeNote").some(n => NOT_ADDITIVE.test(n))) fail(c, "has a note saying it does not add up across periods, so it must state a time basis that does not add up");
+}
 for (const p of ["domainIncludes", "rangeIncludes"]) for (const q of m.store.getQuads(null, SCHEMA + p, null, null))
   if (!relationships.includes(q.subject.value)) fail(q.subject.value, `uses ${p} but is not a relationship`);
 
@@ -201,11 +217,26 @@ for (const v of variants) {
       if (outside.length) fail(v, `numerator holds what is not in the denominator: ${outside.map(short).join(", ")}`);
     }
   }
+  // A range is stated only where a formula hides the arithmetic, and every proportion given by a formula states one.
+  const bound = (p: string) => {
+    const os = m.store.getObjects(v, WFM + p, null);
+    if (os.length > 1) fail(v, `has more than one ${p}`);
+    const o = os[0];
+    if (!o) return undefined;
+    const XSD = "http://www.w3.org/2001/XMLSchema#", numeric = [XSD + "integer", XSD + "decimal"];
+    if (o.termType !== "Literal" || !numeric.includes(o.datatype.value) || !/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(o.value)) { fail(v, `${p} must be a plain number, such as 0 or 1`); return undefined; }
+    return Number(o.value);
+  };
+  const lo = bound("minValue"), hi = bound("maxValue"), ranged = lo !== undefined || hi !== undefined;
+  if (structured && ranged) fail(v, "states a range, but its numerator and denominator already give it");
+  if (lo !== undefined && hi !== undefined && lo >= hi) fail(v, `lowest value ${lo} is not below highest value ${hi}`);
+  if (!structured && unit[0] === WFM + "Proportion" && !ranged) fail(v, "is a proportion given by a formula, so it must state a lowest value, a highest value or both");
   // Two variants of one measure with the same arithmetic and the same rules are one variant.
   const key = [of[0], [...s.numLeaves].sort().join(" "), [...s.denLeaves].sort().join(" "), s.formula.join(" ").toLowerCase().replace(/\s+/g, " "), roll.sort().join(" "), counting.sort().join(" "), chan.join(" ")].join(" | ");
   if (signature.has(key)) fail(v, `computes the same thing as ${short(signature.get(key)!)}`);
   signature.set(key, v);
 }
+for (const p of ["minValue", "maxValue"]) for (const q of m.store.getQuads(null, WFM + p, null, null)) if (!isVariant.has(q.subject.value)) fail(q.subject.value, `states a ${p} but is not a measure variant`);
 for (const p of ["recommended", "recommendedReason", "recommendedBasis"]) for (const q of m.store.getQuads(null, WFM + p, null, null)) if (!isVariant.has(q.subject.value)) fail(q.subject.value, "carries a recommendation but is not a measure variant");
 for (const me of measures) {
   if (!variantCount.get(me)) fail(me, "has no variants");

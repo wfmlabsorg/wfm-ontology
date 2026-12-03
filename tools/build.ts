@@ -43,6 +43,7 @@ const tree = (title: string, kind: "time" | "count") => {
     out.push(head(q), "", ...body(q));
     const p = m.parent.get(q); if (p) out.push(`Part of: ${link(p)}.`);
     const cw = kind === "count" ? m.countsWhat(q) : undefined; if (cw) out.push(`Counts: ${link(cw)}.`);
+    const tb = m.refs(q, WFM + "timeBasis"); if (tb.length) out.push(`Time basis: ${m.label(tb[0]).toLowerCase()}.`);
     const qc = m.refs(q, WFM + "channel"); if (qc.length) out.push(`Channel: ${link(qc[0])}.`);
     const dep = m.refs(q, WFM + "dependsOn"); if (dep.length) out.push(`Depends on: ${dep.map(link).join(", ")}.`);
     out.push("");
@@ -93,6 +94,8 @@ for (const me of m.ofType("Measure")) {
     const ch = m.refs(v, WFM + "channel"), own = m.refs(v, WFM + "direction");
     if (ch.length) out.push(`Channel: ${link(ch[0])}.`);
     out.push(`Unit: ${m.label(m.refs(v, WFM + "unit")[0]).toLowerCase()}.`);
+    const lo = one(v, WFM + "minValue"), hi = one(v, WFM + "maxValue");
+    if (lo || hi) out.push(`Range: ${lo && hi ? `from ${lo} to ${hi}` : lo ? `at least ${lo}, no upper limit` : `at most ${hi}, no lower limit`}.`);
     const ownBasis = m.store.getObjects(v, WFM + "directionBasis", null).filter(o => o.termType === "NamedNode").map((o, i) => `[${i + 1}](${o.value})`);
     if (own.length) out.push(`Direction: ${m.label(own[0]).toLowerCase()}.${ownBasis.length ? ` Basis: ${ownBasis.join(", ")}.` : ""}`);
     const roll = m.refs(v, WFM + "rollUp"), cr = m.refs(v, WFM + "countingRule");

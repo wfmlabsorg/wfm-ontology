@@ -107,6 +107,14 @@ wfm:formula a rdf:Property ;
     rdfs:label "formula"@en ;
     rdfs:comment "The computation in words and symbols, for a variant that cannot be stated as one sum of quantities over another."@en .
 
+wfm:minValue a rdf:Property ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range xsd:decimal ; rdfs:label "lowest value"@en ;
+    rdfs:comment "The lowest value the variant's result can take, stated only where the arithmetic guarantees it. Stated on a variant given by a formula; one given as a numerator over a denominator gets its range from them: a part over its whole lies between 0 and 1, any other ratio of quantities is at least 0. Every proportion given by a formula states a lowest value, a highest value or both."@en .
+
+wfm:maxValue a rdf:Property ;
+    rdfs:domain wfm:MeasureVariant ; rdfs:range xsd:decimal ; rdfs:label "highest value"@en ;
+    rdfs:comment "The highest value the variant's result can take, stated only where the arithmetic guarantees it. Not stated where the result has no upper limit, as with a ratio that exceeds one when more time is worked than scheduled."@en .
+
 wfm:RollUpRule a rdfs:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Roll-up rule"@en ;
     rdfs:comment "How a measure is combined across intervals, queues, agents or sites."@en .
 
@@ -288,7 +296,7 @@ wfm:counts a rdf:Property ;
 # ---- Added with the queue, staffing and self-service terms -----------------
 
 wfm:TimeBasis a rdfs:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Time basis"@en ;
-    rdfs:comment "Whether a count adds up what happened over a period or what is true at one moment."@en .
+    rdfs:comment "Whether counts for the parts of a period add up to the count for the whole: they do for a count of what happened over a period, and they do not for a count taken at one moment or for a figure worked out for the whole period at once."@en .
 
 wfm:OverAPeriod a wfm:TimeBasis ;
     skos:prefLabel "Over a period"@en ;
@@ -298,9 +306,13 @@ wfm:AtAMoment a wfm:TimeBasis ;
     skos:prefLabel "At a moment"@en ;
     skos:definition "The count is taken at one moment, such as contacts waiting now. Counts taken at different moments do not add up: a figure for a longer period is a stated statistic of the snapshots, such as their average or their largest."@en .
 
+wfm:NotAdditive a wfm:TimeBasis ;
+    skos:prefLabel "Not additive across periods"@en ;
+    skos:definition "The count describes a whole period, but is worked out for that period as a whole, such as the low end of a forecast range. The counts for the parts of a period do not add up to the count for the whole: each period's figure is worked out again."@en .
+
 wfm:timeBasis a rdf:Property ;
     rdfs:domain wfm:Count ; rdfs:range wfm:TimeBasis ; rdfs:label "time basis"@en ;
-    rdfs:comment "Stated where a count is taken at a moment. A count that does not state it is counted over a period."@en .
+    rdfs:comment "Stated on every count that does not add up across periods: one taken at a moment, or one worked out for a whole period at once. A count that does not state it is counted over a period, and adds up."@en .
 
 wfm:Maximum a wfm:RollUpRule ;
     skos:prefLabel "Maximum"@en ;
