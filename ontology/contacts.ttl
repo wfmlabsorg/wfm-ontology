@@ -486,7 +486,7 @@ wfm:WFM-0187 a wfm:Measure ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
     skos:scopeNote "No variant is recommended: COPC prefers judging the share of days or intervals inside a target band, so that overshooting counts against the figure as well, and the band needs two settings not yet recorded."@en .
 
 wfm:WFM-0188 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ; wfm:maxValue 1 ;
     wfm:dependsOn wfm:WFM-0062 , wfm:WFM-0184 ;
     wfm:variantOf wfm:WFM-0187 ;
     skos:prefLabel "Intervals meeting the service level target: at or above target"@en ;

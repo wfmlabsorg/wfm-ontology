@@ -24,6 +24,7 @@ These are the rules the ontology is built by. They apply to people and to softwa
 - Parts of one parent do not overlap and together make up all of it. Each part has one parent (checked).
 - Write each definition so that no minute, and no contact, could fit two siblings. Where two could apply, say in a note which one takes it.
 - A leaf of paid time outside productive time says whether it is planned or unplanned (checked).
+- A count that does not add up across periods states its time basis: at a moment, or not additive (checked). Without one, a count is taken to add up.
 
 ## Measures and variants
 
@@ -33,6 +34,7 @@ These are the rules the ontology is built by. They apply to people and to softwa
 - Two variants of one measure may not have the same arithmetic and rules (checked).
 - State what a result depends on: thresholds as parameters, the roll-up rule, and the counting rule where the source gives one.
 - Give every variant a unit. Where the variant is one sum of quantities over another, the unit must agree with them (checked).
+- A proportion given by a formula states the lowest value, the highest value, or both, that its arithmetic guarantees (checked). A variant given as a numerator over a denominator states neither: its range follows from them.
 - Give every measure a direction. A variant states its own only where it differs. Link the published guidance the direction rests on (checked). Judge by what is best for the operation as a whole: a figure that can be over-achieved at a cost elsewhere is best within a range, not higher or lower.
 - A kind of thing needs a source and at least one relationship or count that links it to the rest (checked). A relationship says which kinds of thing it runs from and to.
 - Borrow before inventing: where a standard vocabulary already has the idea, link to it with a SKOS match instead of redefining it.

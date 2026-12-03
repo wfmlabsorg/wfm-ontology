@@ -29,12 +29,14 @@ wfm:WFM-0073 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     skos:definition "Separations the employer chose."@en .
 
 wfm:WFM-0074 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:timeBasis wfm:AtAMoment ;
     skos:prefLabel "Average headcount, start and end"@en ;
     skos:definition "The mean of the number of employees at the start of the period and the number at the end."@en ;
     skos:scopeNote "Both numbers are headcount (WFM-0215), taken at the period's first and last dates."@en ;
     skos:scopeNote "A level over a period, not a flow: it does not add up across periods."@en .
 
 wfm:WFM-0090 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:timeBasis wfm:AtAMoment ;
     skos:prefLabel "Average headcount, monthly"@en ;
     skos:definition "The mean of the month-end numbers of employees across the period."@en ;
     skos:scopeNote "Each month-end number is headcount (WFM-0215) at that date."@en ;
@@ -72,7 +74,7 @@ wfm:WFM-0091 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Annual_Attrition> .
 
 wfm:WFM-0137 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ;
     wfm:variantOf wfm:WFM-0075 ;
     skos:prefLabel "Attrition: annualized"@en ;
     skos:altLabel "Annualized attrition"@en , "Annualized turnover"@en ;
@@ -92,7 +94,7 @@ wfm:WFM-0077 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     skos:definition "Whether agents were in the scheduled activity at the scheduled time."@en .
 
 wfm:WFM-0078 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ; wfm:maxValue 1 ;
     wfm:variantOf wfm:WFM-0077 ; wfm:recommended true ;
     wfm:recommendedReason "Time in adherence over scheduled time is the form most sources give, and it covers both how much was worked and when. The other variant gives the same figure when every scheduled minute is classed as in or out of adherence."@en ;
     wfm:recommendedBasis <https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm> , <https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf> ;
@@ -103,7 +105,7 @@ wfm:WFM-0078 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance> .
 
 wfm:WFM-0097 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ; wfm:maxValue 1 ;
     wfm:variantOf wfm:WFM-0077 ;
     skos:prefLabel "Schedule adherence: in-adherence time over in- and out-of-adherence time"@en ;
     skos:definition "Time in adherence divided by time in adherence plus time out of adherence. Scheduled time is not the base, so time that is neither does not count."@en ;
@@ -119,7 +121,7 @@ wfm:WFM-0079 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     skos:definition "Whether agents spent the scheduled amount of time in scheduled activities, regardless of when."@en .
 
 wfm:WFM-0080 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ; wfm:direction wfm:HigherIsBetter ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ; wfm:maxValue 1 ; wfm:direction wfm:HigherIsBetter ;
     wfm:variantOf wfm:WFM-0079 ;
     skos:prefLabel "Schedule conformance: by activity, each capped at its schedule"@en ;
     skos:definition "For each scheduled activity, the lesser of scheduled and actual time; summed, and divided by total scheduled time."@en ;
@@ -127,7 +129,7 @@ wfm:WFM-0080 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance> .
 
 wfm:WFM-0081 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ; wfm:direction wfm:HigherIsBetter ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ; wfm:maxValue 1 ; wfm:direction wfm:HigherIsBetter ;
     wfm:variantOf wfm:WFM-0079 ;
     skos:prefLabel "Schedule conformance: total time, capped at 100 percent"@en ;
     skos:definition "Total actual time divided by total scheduled time, capped at one. Extra time in one activity can make up for a shortfall in another."@en ;
@@ -135,7 +137,7 @@ wfm:WFM-0081 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance> .
 
 wfm:WFM-0098 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ;
     wfm:variantOf wfm:WFM-0079 ; wfm:recommended true ;
     wfm:recommendedReason "Sources divide time worked by time scheduled with no cap, and show results above 100 percent. No source was found for capping the figure."@en ;
     wfm:recommendedBasis <https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm> , <https://www.nice.com/glossary/schedule-conformance> ;
@@ -171,7 +173,7 @@ wfm:WFM-0084 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Forecast_Accuracy_Metrics> .
 
 wfm:WFM-0085 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ;
     wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Mean absolute percentage error"@en ; skos:altLabel "MAPE"@en ;
     skos:definition "The average of each period's error as a share of that period's actual, usually shown as a percentage. Every period weighs the same, however small its volume."@en ;
@@ -180,7 +182,7 @@ wfm:WFM-0085 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Forecast_Accuracy_Metrics> .
 
 wfm:WFM-0086 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ; wfm:maxValue 2 ;
     wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Symmetric mean absolute percentage error"@en ; skos:altLabel "sMAPE"@en ;
     skos:definition "The average of each period's error as a share of the mean of that period's actual and forecast. Bounded between 0 and 2, or 0 and 200 percent."@en ;
@@ -188,7 +190,7 @@ wfm:WFM-0086 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Forecast_Accuracy_Metrics> .
 
 wfm:WFM-0087 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ;
     wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Mean absolute scaled error"@en ; skos:altLabel "MASE"@en ;
     skos:definition "Mean absolute error divided by the mean absolute error of a seasonal naive forecast on the training data. Below one beats the naive forecast."@en ;
@@ -204,7 +206,7 @@ wfm:WFM-0088 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Forecast_Accuracy_Metrics> .
 
 wfm:WFM-0089 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ;
     wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ; wfm:recommended true ;
     wfm:recommendedReason "Low-volume periods distort it less than they distort the mean absolute percentage error, and it follows the cost of intraday error more closely. It says nothing about direction, so it is reported with the mean error. Hyndman prefers the mean absolute scaled error when comparing across series; Call Centre Helper recommends the mean absolute percentage error."@en ;
     wfm:recommendedBasis <https://arxiv.org/abs/2101.10122> , <https://otexts.com/fpp3/accuracy.html> ;
@@ -214,7 +216,7 @@ wfm:WFM-0089 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/MAPE_WAPE_and_Forecast_Bias> .
 
 wfm:WFM-0197 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ; wfm:direction wfm:BestNearZero ;
+    wfm:unit wfm:Proportion ; wfm:minValue -1 ; wfm:direction wfm:BestNearZero ;
     wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Percentage bias"@en ;
     skos:altLabel "PBIAS"@en , "Forecast bias percentage"@en ;
@@ -224,7 +226,7 @@ wfm:WFM-0197 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/MAPE_WAPE_and_Forecast_Bias> .
 
 wfm:WFM-0138 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ; wfm:direction wfm:BestNearZero ;
+    wfm:unit wfm:Proportion ; wfm:minValue -1 ; wfm:direction wfm:BestNearZero ;
     wfm:dependsOn wfm:WFM-0170 ; wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Percentage error by interval"@en ; skos:altLabel "Percent variance"@en , "Forecast variance"@en ;
     skos:definition "Each interval's forecast less its actual, as a share of the actual, with the sign kept, usually shown as a percentage. It is reported interval by interval and not averaged."@en ;
@@ -268,7 +270,7 @@ wfm:WFM-0147 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://www.callcentrehelper.com/calculate-absenteeism-132266.htm> , <https://wiki.wfmlabs.org/wiki/Agent_Time_Accounting_Model> .
 
 wfm:WFM-0148 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ; wfm:maxValue 1 ;
     wfm:variantOf wfm:WFM-0145 ;
     skos:prefLabel "Absenteeism rate: missed shifts over scheduled shifts"@en ;
     skos:definition "The number of scheduled shifts not worked at all for unplanned reasons, divided by the number of scheduled shifts."@en ;
@@ -294,7 +296,7 @@ wfm:WFM-0149 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     skos:scopeNote "In the partition of paid time, overtime worked on the day and never rostered is the component WFM-0152, under off-schedule paid time. Overtime rostered in advance is part of scheduled time."@en .
 
 wfm:WFM-0150 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ; wfm:maxValue 1 ;
     wfm:variantOf wfm:WFM-0149 ;
     skos:prefLabel "Overtime rate: overtime hours over total hours"@en ;
     skos:definition "Hours worked as overtime in the period, divided by all hours worked in the period, overtime included. Paid absence, such as leave and holidays, is in neither part."@en ;
@@ -348,7 +350,7 @@ wfm:WFM-0159 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://help.nicecxone.com/content/metrics/wfmmetrics.htm> .
 
 wfm:WFM-0160 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue -1 ;
     wfm:variantOf wfm:WFM-0157 ;
     skos:prefLabel "Net staffing: staffed less required, as a share of required"@en ;
     skos:altLabel "Staffing variance percentage"@en ;
@@ -375,7 +377,7 @@ wfm:WFM-0193 a wfm:Parameter ; skos:inScheme wfm:workforce ; wfm:status "draft" 
     dct:source <https://otexts.com/fpp3/prediction-intervals.html> .
 
 wfm:WFM-0194 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:counts wfm:WFM-0109 ; wfm:dependsOn wfm:WFM-0170 , wfm:WFM-0193 ;
+    wfm:counts wfm:WFM-0109 ; wfm:timeBasis wfm:NotAdditive ; wfm:dependsOn wfm:WFM-0170 , wfm:WFM-0193 ;
     skos:prefLabel "Forecast contacts, low"@en ;
     skos:altLabel "Lower forecast bound"@en ;
     skos:definition "The low end of the range a forecast gives for offered contacts in a queue and period, at a stated coverage."@en ;
@@ -383,7 +385,7 @@ wfm:WFM-0194 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     dct:source <https://otexts.com/fpp3/prediction-intervals.html> .
 
 wfm:WFM-0195 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:counts wfm:WFM-0109 ; wfm:dependsOn wfm:WFM-0170 , wfm:WFM-0193 ;
+    wfm:counts wfm:WFM-0109 ; wfm:timeBasis wfm:NotAdditive ; wfm:dependsOn wfm:WFM-0170 , wfm:WFM-0193 ;
     skos:prefLabel "Forecast contacts, high"@en ;
     skos:altLabel "Upper forecast bound"@en ;
     skos:definition "The high end of the range a forecast gives for offered contacts in a queue and period, at a stated coverage."@en ;
@@ -463,7 +465,7 @@ wfm:WFM-0198 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     skos:scopeNote "It cannot pass 100 percent, so it says nothing about overstaffing; it is read with overstaffed time or schedule efficiency."@en .
 
 wfm:WFM-0199 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ; wfm:maxValue 1 ;
     wfm:variantOf wfm:WFM-0198 ; wfm:recommended true ;
     wfm:recommendedReason "Taking the smaller of scheduled and required in each interval stops a surplus in a quiet interval hiding a shortfall in a busy one, and weighing each interval by its requirement makes a ten-agent shortfall count for more than a one-agent one. The share of intervals covered (WFM-0232) treats those two the same."@en ;
     wfm:recommendedBasis <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> ;
@@ -474,12 +476,12 @@ wfm:WFM-0199 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> .
 
 wfm:WFM-0232 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ; wfm:maxValue 1 ;
     wfm:variantOf wfm:WFM-0198 ;
     skos:prefLabel "Schedule coverage: share of intervals covered"@en ;
     skos:altLabel "Interval coverage rate"@en , "Staffing feasibility rate"@en ;
-    skos:definition "The number of intervals in which scheduled agents are at or above required agents, divided by the number of intervals that have a requirement."@en ;
-    wfm:formula "number of intervals t with s(t) at or above r(t), divided by the number of intervals with r(t) above zero; s(t) is scheduled agents (WFM-0181) and r(t) required agents (WFM-0180)" ;
+    skos:definition "Of the intervals that have a requirement, the number in which scheduled agents are at or above required agents, divided by the number of intervals that have a requirement."@en ;
+    wfm:formula "number of intervals t with r(t) above zero and s(t) at or above r(t), divided by the number of intervals with r(t) above zero; s(t) is scheduled agents (WFM-0181) and r(t) required agents (WFM-0180)" ;
     skos:scopeNote "Easy to read but blind to size: an interval one agent short and one ten agents short count the same. Some tools report the complement, the share of staffed intervals that are understaffed, beside the share overstaffed."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Schedule_Efficiency_and_Coverage_Metrics> , <https://help.nicecxone.com/content/workforcemanagement/netstaffingandsimulation.htm> .
 
@@ -528,7 +530,7 @@ wfm:WFM-0204 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     skos:scopeNote "Some tools publish a composite score that also charges for premium-rate hours; that is a different figure and not recorded here."@en .
 
 wfm:WFM-0205 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:maxValue 1 ;
     wfm:variantOf wfm:WFM-0204 ; wfm:recommended true ;
     wfm:recommendedReason "The only form recorded, and the one vendor documentation and Call Centre Helper both give."@en ;
     wfm:recommendedBasis <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> , <https://www.callcentrehelper.com/how-to-calculate-schedule-efficiency-86216.htm> ;
@@ -550,7 +552,7 @@ wfm:WFM-0208 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     skos:scopeNote "No variant is recommended: the first-choice form shows how often the top preference was met, and the top-three form how often agents got something they wanted."@en .
 
 wfm:WFM-0209 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ; wfm:maxValue 1 ;
     wfm:variantOf wfm:WFM-0208 ;
     skos:prefLabel "Shift bid preference attainment: first choice"@en ;
     skos:definition "Agents awarded the bid shift pattern they ranked first, divided by agents who bid."@en ;
@@ -558,7 +560,7 @@ wfm:WFM-0209 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://help.genesys.com/cic/mergedProjects/wh_io/desktop/bid_outcome_statistics.htm> .
 
 wfm:WFM-0210 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue 0 ; wfm:maxValue 1 ;
     wfm:variantOf wfm:WFM-0208 ;
     skos:prefLabel "Shift bid preference attainment: top three"@en ;
     skos:definition "Agents awarded one of the three bid shift patterns they ranked highest, divided by agents who bid."@en ;
@@ -671,7 +673,7 @@ wfm:WFM-0222 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     dct:source <https://wiki.wfmlabs.org/wiki/Capacity_Planning_Methods> .
 
 wfm:WFM-0223 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ;
+    wfm:unit wfm:Proportion ; wfm:minValue -1 ;
     wfm:variantOf wfm:WFM-0221 ;
     skos:prefLabel "Headcount gap: as a share of the requirement"@en ;
     skos:definition "Effective headcount less the headcount requirement, divided by the requirement, usually shown as a percentage."@en ;
