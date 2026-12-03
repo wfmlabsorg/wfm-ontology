@@ -418,12 +418,13 @@ Depends on: [Repeat-contact window](#wfm-0161).
 
 ### <a id="wfm-0180"></a><a id="WFM-0180"></a>Required agents `WFM-0180`
 
-The human agents a queue needs open in an interval to meet its service level target, worked out from the forecast contacts and average handle time for that interval.  
+The human agents a queue or other pool of work needs open in an interval to meet its staffing standard, worked out from the forecast workload for that interval. Where contacts wait in a queue, the standard is the service level target; where they do not, it is the workload one person can carry at a stated limit.  
 Also called: Net staffing requirement, Required agents per interval.  
+Note: Without a service level target, as for people supervising AI agent conversations, the requirement is the forecast workload divided by what one person can carry: concurrent conversations over the supervision concurrency limit (WFM-0191), or handling time at the maximum occupancy (WFM-0185). Which sizing rule was used must be stated with the figure, and figures sized by different rules are not added together without saying so.  
 Note: It counts agents open for the queue's contacts, so it is before shrinkage: the agents to schedule are more. It is usually worked out with Erlang C, or with Erlang A where abandonment matters, and raised where needed so that occupancy stays at or below the maximum occupancy. Erlang A also depends on average patience (WFM-0186).  
 Note: A level, not a flow: it is not summed across intervals. For a group of queues it is worked out for the group, not summed across queues: queues served by the same agents need fewer agents together than apart.  
 Counts: [Human agent](#wfm-0176).  
-Depends on: [Service threshold](#wfm-0062), [Service level target](#wfm-0184), [Maximum occupancy](#wfm-0185).
+Depends on: [Service threshold](#wfm-0062), [Service level target](#wfm-0184), [Supervision concurrency limit](#wfm-0191), [Maximum occupancy](#wfm-0185).
 
 ### <a id="wfm-0181"></a><a id="WFM-0181"></a>Scheduled agents `WFM-0181`
 
