@@ -936,6 +936,24 @@ The occupancy a capacity plan assumes agents will work at when it turns workload
 Also called: Occupancy assumption.  
 Note: Usually set at or below the maximum occupancy (WFM-0185); interval staffing works out occupancy from the queue instead of assuming it.
 
+### <a id="wfm-0233"></a><a id="WFM-0233"></a>Forecast quantity `WFM-0233`
+
+Which quantity a forecast predicts and is scored on: contacts, handle time, or the workload that is their product.  
+Also called: Forecast target, Forecast variable.  
+Note: An accuracy figure is in the unit of this quantity, or is a share of it. Figures for different quantities are not compared: a volume forecast and a handle time forecast err for different reasons.
+
+### <a id="wfm-0234"></a><a id="WFM-0234"></a>Forecast level of detail `WFM-0234`
+
+What one period t is when a forecast is scored: the length of the period, such as an interval, a day or a week, and the grouping, such as one queue or all queues together.  
+Also called: Forecast granularity, Scoring level.  
+Note: Errors offset inside a period, so the same forecast scores better at a coarser level: a day can be right while its intervals are wrong. Figures compare only at the same level of detail.
+
+### <a id="wfm-0235"></a><a id="WFM-0235"></a>Headcount basis `WFM-0235`
+
+Whether a number of employees counts people or full-time equivalents.  
+Also called: People or full-time equivalents.  
+Note: The unit Employees allows either and asks for it to be stated. Two headcount figures compare, and may be subtracted, only on the same basis.
+
 ## Measures
 
 ### <a id="wfm-0035"></a><a id="WFM-0035"></a>Occupancy `WFM-0035`
@@ -1305,7 +1323,7 @@ Direction: lower is better. Basis: [1](https://www.icmi.com/resources/2017/the-t
 #### <a id="wfm-0076"></a><a id="WFM-0076"></a>Attrition: separations over start-and-end average headcount `WFM-0076`
 
 Employee separations in the period divided by the mean of the start and end headcount.  
-Note: Whether agents who leave during training are counted, and whether a part-year figure is annualized, are not stated.  
+Note: Whether agents who leave during training are counted is not stated. The source does not say whether a part-year figure is annualized; here it is not: the figure is the rate for the period as it stands, and the annualized form (WFM-0137) is the one to use for a figure scaled to a year.  
 Numerator: [Employee separations](#wfm-0071).  
 Denominator: [Average headcount, start and end](#wfm-0074).  
 Unit: proportion.  
@@ -1315,7 +1333,7 @@ Published definitions: 1 exact, 1 close, 1 possible.
 #### <a id="wfm-0091"></a><a id="WFM-0091"></a>Attrition: separations over monthly average headcount `WFM-0091`
 
 Employee separations in the period divided by the mean of the month-end headcounts across the period.  
-Note: Whether agents who leave during training are counted, and whether a part-year figure is annualized, are not stated.  
+Note: Whether agents who leave during training are counted is not stated. The source does not say whether a part-year figure is annualized; here it is not: the figure is the rate for the period as it stands, and the annualized form (WFM-0137) is the one to use for a figure scaled to a year.  
 Numerator: [Employee separations](#wfm-0071).  
 Denominator: [Average headcount, monthly](#wfm-0090).  
 Unit: proportion.  
@@ -1395,7 +1413,7 @@ Published definitions: 1 exact, 4 close, 1 possible.
 
 How close a forecast was to what happened, stated as an error statistic.  
 Also called: Forecast error.  
-Note: In every variant y(t) is the actual, f(t) the forecast and e(t) = y(t) - f(t), over n periods. A figure quoted as forecast accuracy means nothing until the statistic, the horizon and the level of detail are named.  
+Note: In every variant y(t) is the actual, f(t) the forecast and e(t) = y(t) - f(t), over n periods. The quantity forecast (WFM-0233) and what one period is (WFM-0234) are parameters of every variant. A figure quoted as forecast accuracy means nothing until the statistic, the horizon and the level of detail are named.  
 Direction: lower is better. Basis: [1](https://otexts.com/fpp3/accuracy.html).
 
 #### <a id="wfm-0083"></a><a id="WFM-0083"></a>Mean absolute error `WFM-0083`
@@ -1404,7 +1422,7 @@ The average size of the error, in the units of the thing forecast.
 Also called: MAE.  
 Formula: sum over t of |e(t)|, divided by n.  
 Unit: unit of the forecast quantity.  
-Depends on: [Forecast horizon](#wfm-0170).  
+Depends on: [Forecast horizon](#wfm-0170), [Forecast quantity](#wfm-0233), [Forecast level of detail](#wfm-0234).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0084"></a><a id="WFM-0084"></a>Root mean squared error `WFM-0084`
@@ -1413,7 +1431,7 @@ The square root of the average squared error. Large errors weigh more than small
 Also called: RMSE.  
 Formula: square root of (sum over t of e(t) squared, divided by n).  
 Unit: unit of the forecast quantity.  
-Depends on: [Forecast horizon](#wfm-0170).  
+Depends on: [Forecast horizon](#wfm-0170), [Forecast quantity](#wfm-0233), [Forecast level of detail](#wfm-0234).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0085"></a><a id="WFM-0085"></a>Mean absolute percentage error `WFM-0085`
@@ -1421,30 +1439,33 @@ Published definitions: none recorded.
 The average of each period's error as a share of that period's actual, usually shown as a percentage. Every period weighs the same, however small its volume.  
 Also called: MAPE.  
 Note: Undefined when an actual is zero and unstable when actuals are small.  
+Note: Periods whose actual is zero are left out of both the sum and n, and the number left out is reported with the figure.  
 Formula: sum over t of |e(t) / y(t)|, divided by n.  
 Unit: proportion.  
 Range: at least 0, no upper limit.  
-Depends on: [Forecast horizon](#wfm-0170).  
+Depends on: [Forecast horizon](#wfm-0170), [Forecast quantity](#wfm-0233), [Forecast level of detail](#wfm-0234).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0086"></a><a id="WFM-0086"></a>Symmetric mean absolute percentage error `WFM-0086`
 
 The average of each period's error as a share of the mean of that period's actual and forecast. Bounded between 0 and 2, or 0 and 200 percent.  
 Also called: sMAPE.  
+Note: Periods in which the actual and the forecast are both zero are left out of both the sum and n, and the number left out is reported with the figure.  
 Formula: sum over t of |e(t)| / ((|y(t)| + |f(t)|) / 2), divided by n.  
 Unit: proportion.  
 Range: from 0 to 2.  
-Depends on: [Forecast horizon](#wfm-0170).  
+Depends on: [Forecast horizon](#wfm-0170), [Forecast quantity](#wfm-0233), [Forecast level of detail](#wfm-0234).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0087"></a><a id="WFM-0087"></a>Mean absolute scaled error `WFM-0087`
 
 Mean absolute error divided by the mean absolute error of a seasonal naive forecast on the training data. Below one beats the naive forecast.  
 Also called: MASE.  
+Note: Each series, such as one queue, is scaled by its own naive error. A figure for several series is the mean of their scaled errors, not one error scaled by a pooled naive error.  
 Formula: (sum over t of |e(t)| divided by n), divided by (sum over t from m+1 to T of |y(t) - y(t-m)| divided by (T - m)); m is the seasonal period and T the length of the training data.  
 Unit: proportion.  
 Range: at least 0, no upper limit.  
-Depends on: [Forecast horizon](#wfm-0170).  
+Depends on: [Forecast horizon](#wfm-0170), [Forecast quantity](#wfm-0233), [Forecast level of detail](#wfm-0234).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0088"></a><a id="WFM-0088"></a>Mean error `WFM-0088`
@@ -1454,7 +1475,7 @@ Also called: Bias, Forecast bias, ME.
 Formula: sum over t of e(t), divided by n.  
 Unit: unit of the forecast quantity.  
 Direction: best near zero.  
-Depends on: [Forecast horizon](#wfm-0170).  
+Depends on: [Forecast horizon](#wfm-0170), [Forecast quantity](#wfm-0233), [Forecast level of detail](#wfm-0234).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0089"></a><a id="WFM-0089"></a>Weighted absolute percentage error `WFM-0089` (recommended)
@@ -1465,7 +1486,7 @@ Recommended because: Low-volume periods distort it less than they distort the me
 Formula: sum over t of |e(t)|, divided by sum over t of y(t).  
 Unit: proportion.  
 Range: at least 0, no upper limit.  
-Depends on: [Forecast horizon](#wfm-0170).  
+Depends on: [Forecast horizon](#wfm-0170), [Forecast quantity](#wfm-0233), [Forecast level of detail](#wfm-0234).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0138"></a><a id="WFM-0138"></a>Percentage error by interval `WFM-0138`
@@ -1477,7 +1498,7 @@ Formula: (f(t) - y(t)) / y(t), for each period t.
 Unit: proportion.  
 Range: at least -1, no upper limit.  
 Direction: best near zero.  
-Depends on: [Forecast horizon](#wfm-0170).  
+Depends on: [Forecast horizon](#wfm-0170), [Forecast quantity](#wfm-0233), [Forecast level of detail](#wfm-0234).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0197"></a><a id="WFM-0197"></a>Percentage bias `WFM-0197`
@@ -1489,7 +1510,7 @@ Formula: sum over t of (f(t) - y(t)), divided by sum over t of y(t).
 Unit: proportion.  
 Range: at least -1, no upper limit.  
 Direction: best near zero.  
-Depends on: [Forecast horizon](#wfm-0170).  
+Depends on: [Forecast horizon](#wfm-0170), [Forecast quantity](#wfm-0233), [Forecast level of detail](#wfm-0234).  
 Published definitions: none recorded.
 
 ### <a id="wfm-0140"></a><a id="WFM-0140"></a>Average speed of answer `WFM-0140`
@@ -1649,17 +1670,21 @@ Direction: best near zero. Basis: [1](https://help.nicecxone.com/content/workfor
 Agents scheduled to be open for the queue's contacts in the interval, less the staffing requirement. Breaks, meals, training and other activities off the queue are taken out of the scheduled figure.  
 Also called: Planned net staffing.  
 Note: Read before the day, from the schedule. It does not see absence, lateness or overtime decided on the day.  
+Note: Over several intervals the figure is the mean of the interval figures, which is net agent time divided by elapsed time. It nets surpluses against shortfalls; understaffed and overstaffed time show them apart.  
 Formula: s(t) - r(t), where s(t) is scheduled agents (WFM-0181) for interval t.  
 Unit: agents.  
+Roll-up: Mean across intervals.  
 Published definitions: none recorded.
 
 #### <a id="wfm-0159"></a><a id="WFM-0159"></a>Net staffing: staffed less required `WFM-0159`
 
 Agents actually open for the queue's contacts in the interval, less the staffing requirement. An agent is open while available for or handling the queue's contacts, whether rostered or on unscheduled overtime.  
 Also called: Actual net staffing.  
+Note: Over several intervals the figure is the mean of the interval figures, which is net agent time divided by elapsed time. It nets surpluses against shortfalls; understaffed and overstaffed time show them apart.  
 Note: The figure intraday teams act on. It differs from the scheduled form by absence, lateness, early finishes, adherence and overtime decided on the day.  
 Formula: a(t) - r(t), where a(t) is staffed agents (WFM-0182) for interval t.  
 Unit: agents.  
+Roll-up: Mean across intervals.  
 Published definitions: none recorded.
 
 #### <a id="wfm-0160"></a><a id="WFM-0160"></a>Net staffing: staffed less required, as a share of required `WFM-0160`
@@ -1667,9 +1692,11 @@ Published definitions: none recorded.
 Staffed less required, divided by the staffing requirement, usually shown as a percentage. It lets queues of different sizes be compared.  
 Also called: Staffing variance percentage.  
 Note: Undefined when the requirement is zero, and unstable when it is small: one agent over a requirement of two reads as fifty percent.  
+Note: Over several intervals: the sum of staffed less required, divided by the sum of required. The interval shares are not averaged.  
 Formula: (a(t) - r(t)) / r(t), with a(t) as in the staffed form.  
 Unit: proportion.  
 Range: at least -1, no upper limit.  
+Roll-up: Ratio of sums.  
 Published definitions: 1 exact, 0 close, 0 possible.
 
 ### <a id="wfm-0167"></a><a id="WFM-0167"></a>Containment rate `WFM-0167`
@@ -1846,8 +1873,10 @@ Direction: best near zero. Basis: [1](https://wiki.wfmlabs.org/wiki/Capacity_Pla
 #### <a id="wfm-0222"></a><a id="WFM-0222"></a>Headcount gap: in employees `WFM-0222`
 
 Effective headcount less the headcount requirement.  
+Note: A level: it is reported for each planning period and never summed across periods. Across sites in one period the gaps add up only where each site has its own requirement.  
 Formula: H - N, where H is effective headcount (WFM-0219) and N the headcount requirement (WFM-0216) for the period.  
 Unit: employees.  
+Depends on: [Headcount basis](#wfm-0235).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0223"></a><a id="WFM-0223"></a>Headcount gap: as a share of the requirement `WFM-0223`
@@ -1856,6 +1885,8 @@ Effective headcount less the headcount requirement, divided by the requirement, 
 Formula: (H - N) / N, with H and N as in the form in employees.  
 Unit: proportion.  
 Range: at least -1, no upper limit.  
+Roll-up: Ratio of sums across groups, recomputed across periods.  
+Depends on: [Headcount basis](#wfm-0235).  
 Published definitions: none recorded.
 
 ### <a id="wfm-0227"></a><a id="WFM-0227"></a>Transfer rate `WFM-0227`

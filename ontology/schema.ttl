@@ -318,6 +318,10 @@ wfm:Maximum a wfm:RollUpRule ;
     skos:prefLabel "Maximum"@en ;
     skos:definition "Take the largest value across intervals, queues or sites. Never sum or average the values."@en .
 
+wfm:MeanAcrossIntervals a wfm:RollUpRule ;
+    skos:prefLabel "Mean across intervals"@en ;
+    skos:definition "Across intervals of equal length, take the mean of the interval values: a level over a longer period is its average over time. Never sum the values. The rule does not say how to combine queues."@en .
+
 wfm:Duration a wfm:Unit ;
     skos:prefLabel "Duration"@en ;
     skos:definition "A length of time that belongs to no particular contact or employee, stated in seconds or minutes."@en .
