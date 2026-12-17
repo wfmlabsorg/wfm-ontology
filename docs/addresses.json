@@ -231,6 +231,9 @@
     "WFM-0229": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0229",
     "WFM-0230": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Repeat_contact_rate",
     "WFM-0231": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Repeat_contact_rate#WFM-0231",
-    "WFM-0232": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Schedule_coverage#WFM-0232"
+    "WFM-0232": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Schedule_coverage#WFM-0232",
+    "WFM-0233": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0233",
+    "WFM-0234": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0234",
+    "WFM-0235": "https://wiki.wfmlabs.org/wiki/WFM_Ontology/Counts_and_parameters#WFM-0235"
   }
 }
