@@ -283,6 +283,9 @@ Channel: [Asynchronous work](#wfm-0101).
 - [New hires](#wfm-0224) `WFM-0224`
 - [Contacts transferred by an agent](#wfm-0226) `WFM-0226`
 - [Repeat contacts](#wfm-0229) `WFM-0229`
+- [Scheduled shifts](#wfm-0236) `WFM-0236`
+- [Missed shifts](#wfm-0237) `WFM-0237`
+- [Seasonal naive forecast](#wfm-0238) `WFM-0238`
 
 ### <a id="wfm-0034"></a><a id="WFM-0034"></a>Handled contacts `WFM-0034`
 
@@ -524,6 +527,28 @@ Also called: Recontacts, Repeat calls.
 Note: Some operations count a repeat only when it is about the same issue as the earlier contact, which needs contact reasons recorded on both; others count any further contact. Which rule is used must be stated.  
 Counts: [Contact](#wfm-0109).  
 Depends on: [Repeat-contact window](#wfm-0161).
+
+### <a id="wfm-0236"></a><a id="WFM-0236"></a>Scheduled shifts `WFM-0236`
+
+The number of shifts agents were scheduled to work in the period.  
+Also called: Rostered shifts.  
+Note: A shift counts in the period it starts in. A shift removed from the schedule before the day, for approved leave for example, is not counted.  
+Counts: [Shift](#wfm-0113).
+
+### <a id="wfm-0237"></a><a id="WFM-0237"></a>Missed shifts `WFM-0237`
+
+The number of scheduled shifts not worked at all, for unplanned reasons.  
+Also called: Unplanned absent shifts.  
+Note: Every missed shift is a scheduled shift (WFM-0236). A shift worked in part, with a late start or an early finish, is not missed: the time lost is counted in hours by the other absenteeism variants.  
+Counts: [Shift](#wfm-0113).
+
+### <a id="wfm-0238"></a><a id="WFM-0238"></a>Seasonal naive forecast `WFM-0238`
+
+The actual offered contacts for the same queue in the matching period one seasonal period earlier, used as the forecast for this period.  
+Also called: Same period last season, Seasonal naive contacts.  
+Note: A benchmark, not a planning forecast: a method earns its place by beating it. It has no value until one full seasonal period of actuals exists.  
+Counts: [Contact](#wfm-0109).  
+Depends on: [Seasonal period](#wfm-0239).
 
 ## Things
 
@@ -953,6 +978,18 @@ Note: Errors offset inside a period, so the same forecast scores better at a coa
 Whether a number of employees counts people or full-time equivalents.  
 Also called: People or full-time equivalents.  
 Note: The unit Employees allows either and asks for it to be stated. Two headcount figures compare, and may be subtracted, only on the same basis.
+
+### <a id="wfm-0239"></a><a id="WFM-0239"></a>Seasonal period `WFM-0239`
+
+The number of periods after which a pattern in demand repeats: with half-hour intervals, 48 for a daily pattern and 336 for a weekly one.  
+Also called: Season length, Seasonal lag.  
+Note: Contact demand usually repeats by time of day and by day of week at once. A figure that depends on the seasonal period must say which was used; a week is the usual choice for interval data.
+
+### <a id="wfm-0240"></a><a id="WFM-0240"></a>Interval length `WFM-0240`
+
+The length of one interval (WFM-0110), commonly 15, 30 or 60 minutes.  
+Also called: Interval duration.  
+Note: A count of agents in an interval is agent time divided by this length, so agent counts turn into agent hours only through it. Figures built on intervals of different lengths are not added or averaged together without converting first.
 
 ## Measures
 
@@ -1462,10 +1499,10 @@ Published definitions: none recorded.
 Mean absolute error divided by the mean absolute error of a seasonal naive forecast on the training data. Below one beats the naive forecast.  
 Also called: MASE.  
 Note: Each series, such as one queue, is scaled by its own naive error. A figure for several series is the mean of their scaled errors, not one error scaled by a pooled naive error.  
-Formula: (sum over t of |e(t)| divided by n), divided by (sum over t from m+1 to T of |y(t) - y(t-m)| divided by (T - m)); m is the seasonal period and T the length of the training data.  
+Formula: (sum over t of |e(t)| divided by n), divided by (sum over t from m+1 to T of |y(t) - y(t-m)| divided by (T - m)); m is the seasonal period (WFM-0239), y(t-m) the seasonal naive forecast (WFM-0238) and T the length of the training data.  
 Unit: proportion.  
 Range: at least 0, no upper limit.  
-Depends on: [Forecast horizon](#wfm-0170), [Forecast quantity](#wfm-0233), [Forecast level of detail](#wfm-0234).  
+Depends on: [Forecast horizon](#wfm-0170), [Forecast quantity](#wfm-0233), [Forecast level of detail](#wfm-0234), [Seasonal period](#wfm-0239).  
 Published definitions: none recorded.
 
 #### <a id="wfm-0088"></a><a id="WFM-0088"></a>Mean error `WFM-0088`
@@ -1591,7 +1628,7 @@ Published definitions: 0 exact, 1 close, 3 possible.
 
 The number of scheduled shifts not worked at all for unplanned reasons, divided by the number of scheduled shifts.  
 Note: Counts shifts, not hours, so a missed short shift weighs the same as a missed long one. One WFM Labs wiki page gave this form in its prose and the hours form in its formula until it was corrected on 1 December 2026.  
-Formula: M divided by S; M is the number of scheduled shifts in the period the agent did not work at all for unplanned reasons, and S is the number of scheduled shifts in the period.  
+Formula: M divided by S; M is missed shifts (WFM-0237) and S is scheduled shifts (WFM-0236) in the period.  
 Unit: proportion.  
 Range: from 0 to 1.  
 Roll-up: Ratio of sums.  
@@ -1802,8 +1839,9 @@ Direction: lower is better. Basis: [1](https://wiki.wfmlabs.org/wiki/Schedule_Ef
 
 The sum over intervals of required less scheduled agents, where scheduled is lower, times the interval's length.  
 Recommended because: The only form recorded. Stated in hours it compares across operations with different interval lengths; some tools sum the agents short per interval instead, which equals hours only when intervals are an hour long. Basis: [1](https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html).  
-Formula: sum over t of max(r(t) - s(t), 0) times L; s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours.  
+Formula: sum over t of max(r(t) - s(t), 0) times L; s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the interval length (WFM-0240) in hours.  
 Unit: duration.  
+Depends on: [Interval length](#wfm-0240).  
 Published definitions: none recorded.
 
 ### <a id="wfm-0202"></a><a id="WFM-0202"></a>Overstaffed time `WFM-0202`
@@ -1817,8 +1855,9 @@ Direction: lower is better. Basis: [1](https://wiki.wfmlabs.org/wiki/Schedule_Ef
 
 The sum over intervals of scheduled less required agents, where scheduled is higher, times the interval's length.  
 Recommended because: The only form recorded, stated in hours for the same reason as understaffed time. Basis: [1](https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html).  
-Formula: sum over t of max(s(t) - r(t), 0) times L; s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours.  
+Formula: sum over t of max(s(t) - r(t), 0) times L; s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the interval length (WFM-0240) in hours.  
 Unit: duration.  
+Depends on: [Interval length](#wfm-0240).  
 Published definitions: none recorded.
 
 ### <a id="wfm-0204"></a><a id="WFM-0204"></a>Schedule efficiency `WFM-0204`

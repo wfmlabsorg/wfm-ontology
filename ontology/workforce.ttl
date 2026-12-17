@@ -193,10 +193,10 @@ wfm:WFM-0086 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
 
 wfm:WFM-0087 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
     wfm:unit wfm:Proportion ; wfm:minValue 0 ;
-    wfm:dependsOn wfm:WFM-0170 , wfm:WFM-0233 , wfm:WFM-0234 ; wfm:variantOf wfm:WFM-0082 ;
+    wfm:dependsOn wfm:WFM-0170 , wfm:WFM-0233 , wfm:WFM-0234 , wfm:WFM-0239 ; wfm:variantOf wfm:WFM-0082 ;
     skos:prefLabel "Mean absolute scaled error"@en ; skos:altLabel "MASE"@en ;
     skos:definition "Mean absolute error divided by the mean absolute error of a seasonal naive forecast on the training data. Below one beats the naive forecast."@en ;
-    wfm:formula "(sum over t of |e(t)| divided by n), divided by (sum over t from m+1 to T of |y(t) - y(t-m)| divided by (T - m)); m is the seasonal period and T the length of the training data" ;
+    wfm:formula "(sum over t of |e(t)| divided by n), divided by (sum over t from m+1 to T of |y(t) - y(t-m)| divided by (T - m)); m is the seasonal period (WFM-0239), y(t-m) the seasonal naive forecast (WFM-0238) and T the length of the training data" ;
     dct:source <https://wiki.wfmlabs.org/wiki/Forecast_Accuracy_Metrics> ;
     skos:scopeNote "Each series, such as one queue, is scaled by its own naive error. A figure for several series is the mean of their scaled errors, not one error scaled by a pooled naive error."@en .
 
@@ -277,7 +277,7 @@ wfm:WFM-0148 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:variantOf wfm:WFM-0145 ;
     skos:prefLabel "Absenteeism rate: missed shifts over scheduled shifts"@en ;
     skos:definition "The number of scheduled shifts not worked at all for unplanned reasons, divided by the number of scheduled shifts."@en ;
-    wfm:formula "M divided by S; M is the number of scheduled shifts in the period the agent did not work at all for unplanned reasons, and S is the number of scheduled shifts in the period" ;
+    wfm:formula "M divided by S; M is missed shifts (WFM-0237) and S is scheduled shifts (WFM-0236) in the period" ;
     wfm:rollUp wfm:RatioOfSums ;
     skos:scopeNote "Counts shifts, not hours, so a missed short shift weighs the same as a missed long one. One WFM Labs wiki page gave this form in its prose and the hours form in its formula until it was corrected on 1 December 2026."@en ;
     dct:source <https://wiki.wfmlabs.org/w/index.php?title=Contact_Center_Metrics_Glossary&oldid=2298> .
@@ -521,7 +521,8 @@ wfm:WFM-0201 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:recommendedBasis <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> ;
     skos:prefLabel "Understaffed time: in agent hours"@en ;
     skos:definition "The sum over intervals of required less scheduled agents, where scheduled is lower, times the interval's length."@en ;
-    wfm:formula "sum over t of max(r(t) - s(t), 0) times L; s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours" ;
+    wfm:formula "sum over t of max(r(t) - s(t), 0) times L; s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the interval length (WFM-0240) in hours" ;
+    wfm:dependsOn wfm:WFM-0240 ;
     dct:source <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> , <https://help.nicecxone.com/content/metrics/wfmmetrics.htm> .
 
 wfm:WFM-0202 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
@@ -539,7 +540,8 @@ wfm:WFM-0203 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:recommendedBasis <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> ;
     skos:prefLabel "Overstaffed time: in agent hours"@en ;
     skos:definition "The sum over intervals of scheduled less required agents, where scheduled is higher, times the interval's length."@en ;
-    wfm:formula "sum over t of max(s(t) - r(t), 0) times L; s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the length of an interval in hours" ;
+    wfm:formula "sum over t of max(s(t) - r(t), 0) times L; s(t) is scheduled agents (WFM-0181), r(t) required agents (WFM-0180) and L the interval length (WFM-0240) in hours" ;
+    wfm:dependsOn wfm:WFM-0240 ;
     dct:source <https://docs.infor.com/wfm/2026/en-us/wfmclolh/reporting_birst_user_cloud/lnj1614975615197.html> , <https://help.nicecxone.com/content/metrics/wfmmetrics.htm> .
 
 wfm:WFM-0204 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
@@ -709,3 +711,42 @@ wfm:WFM-0223 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:formula "(H - N) / N, with H and N as in the form in employees" ;
     dct:source <https://wiki.wfmlabs.org/wiki/Capacity_Planning_Methods> ;
     wfm:dependsOn wfm:WFM-0235 ; wfm:rollUp wfm:RecomputeOverPeriods .
+
+# ---- Inputs that measures named in words but no term held ------------------
+# Each of these was a quantity or a setting that a variant's formula described in words. A schema
+# that stores it had no term to point at. None changes what any variant computes.
+
+wfm:WFM-0236 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:counts wfm:WFM-0113 ;
+    skos:prefLabel "Scheduled shifts"@en ;
+    skos:altLabel "Rostered shifts"@en ;
+    skos:definition "The number of shifts agents were scheduled to work in the period."@en ;
+    skos:scopeNote "A shift counts in the period it starts in. A shift removed from the schedule before the day, for approved leave for example, is not counted."@en .
+
+wfm:WFM-0237 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:counts wfm:WFM-0113 ;
+    skos:prefLabel "Missed shifts"@en ;
+    skos:altLabel "Unplanned absent shifts"@en ;
+    skos:definition "The number of scheduled shifts not worked at all, for unplanned reasons."@en ;
+    skos:scopeNote "Every missed shift is a scheduled shift (WFM-0236). A shift worked in part, with a late start or an early finish, is not missed: the time lost is counted in hours by the other absenteeism variants."@en .
+
+wfm:WFM-0238 a wfm:Count ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:counts wfm:WFM-0109 ; wfm:dependsOn wfm:WFM-0239 ;
+    skos:prefLabel "Seasonal naive forecast"@en ;
+    skos:altLabel "Seasonal naive contacts"@en , "Same period last season"@en ;
+    skos:definition "The actual offered contacts for the same queue in the matching period one seasonal period earlier, used as the forecast for this period."@en ;
+    skos:scopeNote "A benchmark, not a planning forecast: a method earns its place by beating it. It has no value until one full seasonal period of actuals exists."@en ;
+    dct:source <https://otexts.com/fpp3/simple-methods.html> , <https://otexts.com/fpp3/accuracy.html> .
+
+wfm:WFM-0239 a wfm:Parameter ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    skos:prefLabel "Seasonal period"@en ;
+    skos:altLabel "Seasonal lag"@en , "Season length"@en ;
+    skos:definition "The number of periods after which a pattern in demand repeats: with half-hour intervals, 48 for a daily pattern and 336 for a weekly one."@en ;
+    skos:scopeNote "Contact demand usually repeats by time of day and by day of week at once. A figure that depends on the seasonal period must say which was used; a week is the usual choice for interval data."@en ;
+    dct:source <https://otexts.com/fpp3/simple-methods.html> .
+
+wfm:WFM-0240 a wfm:Parameter ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    skos:prefLabel "Interval length"@en ;
+    skos:altLabel "Interval duration"@en ;
+    skos:definition "The length of one interval (WFM-0110), commonly 15, 30 or 60 minutes."@en ;
+    skos:scopeNote "A count of agents in an interval is agent time divided by this length, so agent counts turn into agent hours only through it. Figures built on intervals of different lengths are not added or averaged together without converting first."@en .
