@@ -34,7 +34,7 @@ const PAGES = { time: `${HUB}/Time components`, counts: `${HUB}/Counts and param
 const has = (t: string, type: string) => m.store.has({ subject: { termType: "NamedNode", value: t }, predicate: { termType: "NamedNode", value: "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" }, object: { termType: "NamedNode", value: WFM + type } } as any);
 const pageOf = (t: string): string | undefined => {
   if (m.isComponent.has(t)) return PAGES.time;
-  if (m.isCount.has(t) || has(t, "Parameter")) return PAGES.counts;
+  if (m.isCount.has(t) || m.isDuration.has(t) || has(t, "Parameter")) return PAGES.counts;
   if (has(t, "EntityType") || has(t, "Relationship")) return PAGES.things;
   if (has(t, "Channel")) return PAGES.channels;
   if (has(t, "Measure")) return measurePage(t);
@@ -171,8 +171,8 @@ function measureWiki(me: string): string {
 // ---- Layer pages -------------------------------------------------------------
 function quantityWiki(here: string, kind: "time" | "count", intro: string): string {
   const L = linker(here), R = refs();
-  const out: string[] = [banner(here), "", intro, "", kind === "time" ? "== The partition ==" : "== The counts ==", ""];
-  const all = m.quantities.filter(q => m.kind(q) === kind);
+  const out: string[] = [banner(here), "", intro, ""];
+  const groups = kind === "time" ? [["time", "== The partition =="]] : [["count", "== The counts =="], ["duration", "== Duration totals =="]];
   const order: string[] = [];
   const walk = (q: string, depth: number) => {
     order.push(q);
@@ -180,8 +180,13 @@ function quantityWiki(here: string, kind: "time" | "count", intro: string): stri
     out.push(`${"*".repeat(depth + 1)} ${L(q)} ${code(q)}${plan ? ` <small>(${lower(plan)})</small>` : ""}`);
     for (const k of (m.children.get(q) ?? []).sort()) walk(k, depth + 1);
   };
-  for (const r of all.filter(q => !m.parent.has(q)).sort()) walk(r, 0);
-  out.push("", "== Definitions ==", "");
+  for (const [k, heading] of groups) {
+    out.push(heading, "");
+    if (k === "duration") out.push("Totals of time that are not parts of paid time: time measured on contacts, and agent time cut a second way. They are never added to a time component.", "");
+    for (const r of m.quantities.filter(q => m.kind(q) === k && !m.parent.has(q)).sort()) walk(r, 0);
+    out.push("");
+  }
+  out.push("== Definitions ==", "");
   for (const q of order) {
     out.push(`=== ${anchor(q)}${m.label(q)} ===`, "", `${one(q, SKOS + "definition")} ${code(q)}`, "");
     const facts: string[] = [];
@@ -189,6 +194,7 @@ function quantityWiki(here: string, kind: "time" | "count", intro: string): stri
     const p = m.parent.get(q); if (p) facts.push(`Part of: ${L(p)}.`);
     const kids = m.children.get(q); if (kids?.length) facts.push(`Made of: ${kids.sort().map(k => L(k)).join(", ")}.`);
     const cw = kind === "count" ? m.countsWhat(q) : undefined; if (cw) facts.push(`Counts: ${L(cw)}.`);
+    const over = m.refs(q, WFM + "totalOver"); if (over.length) facts.push(`A total over: ${L(over[0])}.`);
     const ch = m.refs(q, WFM + "channel"); if (ch.length) facts.push(`Channel: ${L(ch[0])}.`);
     const dep = m.refs(q, WFM + "dependsOn"); if (dep.length) facts.push(`Depends on: ${dep.map(t => L(t)).join(", ")}.`);
     const used = variants.filter(v => ["numeratorIncludes", "denominatorIncludes", "numeratorExcludes", "denominatorExcludes"].some(pr => m.refs(v, WFM + pr).includes(q)));
@@ -256,7 +262,7 @@ function hubWiki(): string {
   }
   out.push("|}", "", "== Layers ==", "", `{| class="wikitable" style="font-size:92%"`, `! Layer !! Contents !! Terms`,
     `|-`, `| [[${PAGES.time}]] || The partition of paid time that time-based measures are built from || ${m.components.length}`,
-    `|-`, `| [[${PAGES.counts}]] || Contact counts and the thresholds that split them || ${m.counts.length + n("Parameter")}`,
+    `|-`, `| [[${PAGES.counts}]] || Contact counts and the thresholds that split them || ${m.counts.length + m.durations.length + n("Parameter")}`,
     `|-`, `| [[${PAGES.things}]] || Agent, queue, skill, interval, schedule and how they relate || ${n("EntityType") + n("Relationship")}`,
     `|-`, `| [[${PAGES.channels}]] || Voice, chat and asynchronous work || ${n("Channel")}`,
     `|-`, `| Measures (above) || Measures and their variants || ${measures.length + variants.length}`,

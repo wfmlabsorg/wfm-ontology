@@ -100,16 +100,17 @@ wfm:WFM-0078 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:recommendedBasis <https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm> , <https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf> ;
     skos:prefLabel "Schedule adherence: share of the shift in the scheduled activity"@en ;
     skos:definition "The share of the time units in a shift in which the agent's actual activity matched the scheduled activity."@en ;
-    wfm:formula "sum over t of a(t), divided by T; a(t) is 1 when the actual activity in time unit t matches the scheduled activity and 0 otherwise; T is the number of scheduled time units in the period" ;
+    wfm:formula "sum over t of a(t), divided by T; a(t) is 1 when the actual activity in time unit t matches the scheduled activity and 0 otherwise, so the sum is in-adherence time (WFM-0246); T is the number of scheduled time units in the period" ;
     skos:scopeNote "The size of the time unit is not fixed by the source, which speaks both of intervals and of minutes. Counting by minute and counting by interval give different results."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance> .
 
 wfm:WFM-0097 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
-    wfm:unit wfm:Proportion ; wfm:minValue 0 ; wfm:maxValue 1 ;
+    wfm:unit wfm:Proportion ; wfm:rollUp wfm:RatioOfSums ;
     wfm:variantOf wfm:WFM-0077 ;
     skos:prefLabel "Schedule adherence: in-adherence time over in- and out-of-adherence time"@en ;
     skos:definition "Time in adherence divided by time in adherence plus time out of adherence. Scheduled time is not the base, so time that is neither does not count."@en ;
-    wfm:formula "A divided by (A + N); A is time in adherence and N is time out of adherence" ;
+    wfm:numeratorIncludes wfm:WFM-0246 ;
+    wfm:denominatorIncludes wfm:WFM-0246 , wfm:WFM-0247 ;
     dct:source <https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html> .
 
 wfm:WFM-0079 a wfm:Measure ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
@@ -125,7 +126,7 @@ wfm:WFM-0080 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:variantOf wfm:WFM-0079 ;
     skos:prefLabel "Schedule conformance: by activity, each capped at its schedule"@en ;
     skos:definition "For each scheduled activity, the lesser of scheduled and actual time; summed, and divided by total scheduled time."@en ;
-    wfm:formula "sum over activities a of min(S(a), R(a)), divided by sum over a of S(a); S is scheduled time and R is actual time in the activity" ;
+    wfm:formula "sum over activities a of min(S(a), R(a)), divided by sum over a of S(a); S is scheduled time and R is actual time in the activity (WFM-0248)" ;
     dct:source <https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance> .
 
 wfm:WFM-0081 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
@@ -133,7 +134,7 @@ wfm:WFM-0081 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:variantOf wfm:WFM-0079 ;
     skos:prefLabel "Schedule conformance: total time, capped at 100 percent"@en ;
     skos:definition "Total actual time divided by total scheduled time, capped at one. Extra time in one activity can make up for a shortfall in another."@en ;
-    wfm:formula "min(1, sum over a of R(a) divided by sum over a of S(a)); S is scheduled time and R is actual time in the activity" ;
+    wfm:formula "min(1, sum over a of R(a) divided by sum over a of S(a)); S is scheduled time and R is actual time in the activity (WFM-0248)" ;
     dct:source <https://wiki.wfmlabs.org/wiki/Adherence_and_Conformance> .
 
 wfm:WFM-0098 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
@@ -143,7 +144,7 @@ wfm:WFM-0098 a wfm:MeasureVariant ; skos:inScheme wfm:workforce ; wfm:status "dr
     wfm:recommendedBasis <https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm> , <https://www.nice.com/glossary/schedule-conformance> ;
     skos:prefLabel "Schedule conformance: total time, not capped"@en ;
     skos:definition "Total actual working time divided by total scheduled time. It exceeds 100 percent when more time is worked than was scheduled."@en ;
-    wfm:formula "sum over a of R(a) divided by sum over a of S(a); S is scheduled time and R is actual time in the activity" ;
+    wfm:formula "sum over a of R(a) divided by sum over a of S(a); S is scheduled time and R is actual time in the activity (WFM-0248)" ;
     dct:source <https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm> .
 
 # ---- Forecast accuracy ----------------------------------------------------
@@ -750,3 +751,28 @@ wfm:WFM-0240 a wfm:Parameter ; skos:inScheme wfm:workforce ; wfm:status "draft" 
     skos:altLabel "Interval duration"@en ;
     skos:definition "The length of one interval (WFM-0110), commonly 15, 30 or 60 minutes."@en ;
     skos:scopeNote "A count of agents in an interval is agent time divided by this length, so agent counts turn into agent hours only through it. Figures built on intervals of different lengths are not added or averaged together without converting first."@en .
+
+# ---- Agent time cut a second way --------------------------------------------
+# Adherence and conformance compare what an agent did with what was scheduled. That is a second
+# cut of the same scheduled time, so these are duration totals, not parts of the partition.
+
+wfm:WFM-0246 a wfm:DurationTotal ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:totalOver wfm:WFM-0007 ;
+    skos:prefLabel "In-adherence time"@en ;
+    skos:altLabel "Time in adherence"@en ;
+    skos:definition "Scheduled time in which the agent's actual activity matched the scheduled activity."@en ;
+    skos:scopeNote "What counts as a match, and any grace period around a change of activity, is set by the operation and must be stated with the figure."@en .
+
+wfm:WFM-0247 a wfm:DurationTotal ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:totalOver wfm:WFM-0007 ;
+    skos:prefLabel "Out-of-adherence time"@en ;
+    skos:altLabel "Time out of adherence"@en ;
+    skos:definition "Scheduled time in which the agent's actual activity did not match the scheduled activity."@en ;
+    skos:scopeNote "In- and out-of-adherence time need not add up to scheduled time: some tools leave out time they cannot judge, such as an approved exception."@en .
+
+wfm:WFM-0248 a wfm:DurationTotal ; skos:inScheme wfm:workforce ; wfm:status "draft" ;
+    wfm:totalOver wfm:WFM-0111 ;
+    skos:prefLabel "Actual time in scheduled activities"@en ;
+    skos:altLabel "Actual time in the activity"@en ;
+    skos:definition "The time the agent spent in an activity that was scheduled for them, whether or not at the scheduled moment, added over the activities."@en ;
+    skos:scopeNote "It differs from in-adherence time in ignoring when: an hour of work done an hour late is all actual time in the activity and no in-adherence time."@en .

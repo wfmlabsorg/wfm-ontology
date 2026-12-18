@@ -10,7 +10,7 @@
 wfm:Quantity a rdfs:Class ;
     rdfs:subClassOf skos:Concept ;
     rdfs:label "Quantity"@en ;
-    rdfs:comment "Something a measure adds up: a time component or a count."@en .
+    rdfs:comment "Something a measure adds up: a time component, a count or a duration total."@en .
 
 wfm:TimeComponent a rdfs:Class ;
     rdfs:subClassOf wfm:Quantity ;
@@ -22,7 +22,7 @@ wfm:partOf a rdf:Property ;
     rdfs:domain wfm:Quantity ;
     rdfs:range wfm:Quantity ;
     rdfs:label "part of"@en ;
-    rdfs:comment "This quantity is contained in the other. The quantities that are part of one parent do not overlap, and together they make up the whole of it. A time component is part of a time component; a count is part of a count."@en .
+    rdfs:comment "This quantity is contained in the other. The quantities that are part of one parent do not overlap, and together they make up the whole of it. A quantity is part of a quantity of its own kind only."@en .
 
 wfm:tier a rdf:Property ;
     rdfs:domain wfm:TimeComponent ;
@@ -69,6 +69,16 @@ wfm:Count a rdfs:Class ;
     rdfs:label "Count"@en ;
     rdfs:comment "A number of things, such as handled contacts or employees."@en .
 
+wfm:DurationTotal a rdfs:Class ;
+    rdfs:subClassOf wfm:Quantity ;
+    rdfs:label "Duration total"@en ;
+    rdfs:comment "An amount of time added up over contacts, or over agent time cut a second way, such as the queue wait of answered contacts or time in adherence. It is not a part of paid time: it has no place in the partition, and is never added to a time component."@en .
+
+wfm:totalOver a rdf:Property ;
+    rdfs:domain wfm:DurationTotal ;
+    rdfs:label "total over"@en ;
+    rdfs:comment "What the time is added up over: a kind of thing, such as contacts, or the time component the total cuts a second way, such as scheduled time. Stated exactly once."@en .
+
 wfm:Parameter a rdfs:Class ;
     rdfs:subClassOf skos:Concept ;
     rdfs:label "Parameter"@en ;
@@ -87,7 +97,7 @@ wfm:variantOf a rdf:Property ;
 wfm:numeratorIncludes a rdf:Property ;
     rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:Quantity ;
     rdfs:label "numerator includes"@en ;
-    rdfs:comment "A quantity summed into the numerator. Listed quantities must not overlap, and must all be time or all be counts."@en .
+    rdfs:comment "A quantity summed into the numerator. Listed quantities must not overlap, and must all be time components, all counts or all duration totals."@en .
 
 wfm:numeratorExcludes a rdf:Property ;
     rdfs:domain wfm:MeasureVariant ; rdfs:range wfm:Quantity ;

@@ -241,7 +241,8 @@ wfm:WFM-0141 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
     wfm:recommendedBasis <https://www.icmi.com/files/StudentResourcePage/CCF/CCMetricsKPIs.pdf> , <https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf> ;
     skos:prefLabel "Average speed of answer: queue wait of answered contacts over answered contacts"@en ;
     skos:definition "The total queue wait of answered contacts, counting a contact answered at once as zero, divided by answered contacts. The wait runs from entering the queue to being routed to an agent; menus and announcements before the queue, and any time the contact rings at the agent, are outside it."@en ;
-    wfm:formula "sum over answered contacts c of w(c), divided by the number of answered contacts; w(c) is the time from c entering the queue to c being routed to an agent" ;
+    wfm:numeratorIncludes wfm:WFM-0241 ;
+    wfm:denominatorIncludes wfm:WFM-0055 ;
     wfm:rollUp wfm:RatioOfSums ;
     skos:scopeNote "Sources say connected to an agent; it is read here as routed, because the sources that count ringing at the agent add it as an extra part. Abandoned contacts are in neither part. Where a contact overflows from one queue to another, the wait runs from the first queue it entered. ICMI advises reading it by interval: a figure for a whole day averages away the intervals that matter."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Average_Speed_of_Answer_(ASA)> , <https://www.icmi.com/files/StudentResourcePage/CCF/CCMetricsKPIs.pdf> .
@@ -251,7 +252,8 @@ wfm:WFM-0142 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
     wfm:variantOf wfm:WFM-0140 ;
     skos:prefLabel "Average speed of answer: ring time included"@en ;
     skos:definition "The queue wait of answered contacts plus the time each rang at the agent before being picked up, divided by answered contacts. It differs from the queue-wait form only where contacts ring at the agent; with automatic answer the two are equal."@en ;
-    wfm:formula "sum over answered contacts c of w(c), divided by the number of answered contacts; w(c) is the time from c entering the queue to the agent picking up, including the time it rings at the agent" ;
+    wfm:numeratorIncludes wfm:WFM-0241 , wfm:WFM-0242 ;
+    wfm:denominatorIncludes wfm:WFM-0055 ;
     wfm:rollUp wfm:RatioOfSums ;
     dct:source <https://www.talkdesk.com/blog/an-overview-of-average-speed-of-answer-in-the-call-center/> , <https://www.dialpad.com/blog/call-asa-average-speed-of-answer/> .
 
@@ -260,7 +262,8 @@ wfm:WFM-0143 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
     wfm:variantOf wfm:WFM-0140 ;
     skos:prefLabel "Average speed of answer: measured from the start of the contact"@en ;
     skos:definition "The time from the contact arriving, including any menu or announcement before the queue, to its being routed to an agent, over answered contacts."@en ;
-    wfm:formula "sum over answered contacts c of w(c), divided by the number of answered contacts; w(c) is the time from c arriving to c being routed to an agent, including time in menus before the queue" ;
+    wfm:numeratorIncludes wfm:WFM-0243 , wfm:WFM-0241 ;
+    wfm:denominatorIncludes wfm:WFM-0055 ;
     wfm:rollUp wfm:RatioOfSums ;
     skos:scopeNote "Usually reported where the customer's whole wait matters more than the queue alone. It is longer than the queue-wait form by the time spent in the menu, which the staffing plan does not control."@en ;
     dct:source <https://wiki.wfmlabs.org/wiki/Average_Speed_of_Answer_(ASA)> .
@@ -271,7 +274,8 @@ wfm:WFM-0144 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
     skos:prefLabel "Average speed of answer: all offered contacts, time to abandon included"@en ;
     skos:altLabel "Average wait including abandons"@en ;
     skos:definition "The queue wait of answered contacts plus the time abandoned contacts waited before leaving, divided by offered contacts."@en ;
-    wfm:formula "(sum over answered contacts c of w(c) plus sum over abandoned contacts d of v(d)), divided by the number of offered contacts; w(c) is the time from c entering the queue to being routed to an agent, v(d) the time from d entering the queue to leaving it" ;
+    wfm:numeratorIncludes wfm:WFM-0241 , wfm:WFM-0244 ;
+    wfm:denominatorIncludes wfm:WFM-0054 ;
     wfm:rollUp wfm:RatioOfSums ;
     skos:scopeNote "Koole presents this as one of the choices an average wait must make about abandons. It is shorter than the answered-only form when abandoned contacts leave, on average, sooner than answered contacts are routed, and longer when they leave later."@en ;
     dct:source <https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf> .
@@ -493,3 +497,33 @@ wfm:WFM-0188 a wfm:MeasureVariant ; skos:inScheme wfm:contacts ; wfm:status "dra
     skos:definition "The number of intervals in which service level was at or above the service level target, divided by the number of intervals."@en ;
     wfm:formula "number of intervals t with SL(t) at or above the target, divided by the number of intervals; intervals with no offered contacts are left out of both parts" ;
     dct:source <https://www.copc.com/service-level-are-you-measuring-it-the-wrong-way/> , <https://www.parloa.com/knowledge-hub/call-center-service-level-agreement/> .
+
+# ---- Time measured on contacts ---------------------------------------------
+# Totals of time that belong to contacts, not to an agent's paid time. The speed-of-answer variants
+# are built from them.
+
+wfm:WFM-0241 a wfm:DurationTotal ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:totalOver wfm:WFM-0109 ;
+    skos:prefLabel "Queue wait of answered contacts"@en ;
+    skos:altLabel "Answered wait time"@en , "Total delay of answered contacts"@en ;
+    skos:definition "The time each answered contact spent in the queue, from entering it to being routed to an agent, added together. A contact answered at once adds zero."@en ;
+    skos:scopeNote "Menus and announcements before the queue, and ringing at the agent, are outside it; each has its own total. Where a contact overflows from one queue to another, the wait runs from the first queue it entered."@en .
+
+wfm:WFM-0242 a wfm:DurationTotal ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:totalOver wfm:WFM-0109 ;
+    skos:prefLabel "Ring time of answered contacts"@en ;
+    skos:altLabel "Alerting time"@en ;
+    skos:definition "The time each answered contact rang at the agent, from being routed to the agent to being picked up, added together."@en ;
+    skos:scopeNote "Zero where contacts are connected automatically. The agent's side of the same seconds is paid time and sits in the partition; this is the customer's clock."@en .
+
+wfm:WFM-0243 a wfm:DurationTotal ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:totalOver wfm:WFM-0109 ;
+    skos:prefLabel "Pre-queue time of answered contacts"@en ;
+    skos:altLabel "Menu time of answered contacts"@en ;
+    skos:definition "The time each answered contact spent in menus and announcements, from arriving to entering the queue, added together."@en .
+
+wfm:WFM-0244 a wfm:DurationTotal ; skos:inScheme wfm:contacts ; wfm:status "draft" ;
+    wfm:totalOver wfm:WFM-0109 ;
+    skos:prefLabel "Queue wait of abandoned contacts"@en ;
+    skos:altLabel "Time to abandon, total"@en ;
+    skos:definition "The time each abandoned contact spent in the queue, from entering it to leaving it, added together."@en .
