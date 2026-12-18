@@ -3,14 +3,14 @@
 import { load, sides, short, WFM, SKOS } from "./model";
 
 const m = load();
-const { fail, values, refs, components, counts, quantities, parent, children, ancestors, within } = m;
+const { fail, values, refs, components, counts, durations, quantities, parent, children, ancestors, within } = m;
 const ID = /^WFM-\d{4}$/;
 const errors = m.problems;
 
 const measures = m.ofType("Measure"), variants = m.ofType("MeasureVariant"), parameters = m.ofType("Parameter");
 const channels = m.ofType("Channel");
 const things = m.ofType("EntityType"), relationships = m.ofType("Relationship");
-const terms = [...components, ...measures, ...variants, ...counts, ...parameters, ...channels, ...things, ...relationships];
+const terms = [...components, ...measures, ...variants, ...counts, ...durations, ...parameters, ...channels, ...things, ...relationships];
 const isParameter = new Set(parameters);
 
 // Every content term: identifier, one preferred label, one definition, a status, and names that are its own.
@@ -113,6 +113,13 @@ for (const c of new Set(m.store.getSubjects(WFM + "counts", null, null).map(s =>
   if (what.length > 1) fail(c, "counts more than one kind of thing");
   for (const t of what) { if (!isThing.has(t)) fail(c, `counts ${short(t)}, which is not a kind of thing`); else linked.add(t); }
 }
+// Duration totals: each says what it is a total over, a kind of thing or the time component it cuts a second way.
+for (const d of durations) {
+  const over = refs(d, WFM + "totalOver");
+  if (over.length !== 1) fail(d, `says it is a total over ${over.length} things; exactly one is required`);
+  for (const t of over) { if (!isThing.has(t) && !m.isComponent.has(t)) fail(d, `is a total over ${short(t)}, which is not a kind of thing or a time component`); else linked.add(t); }
+}
+for (const q of m.store.getQuads(null, WFM + "totalOver", null, null)) if (!m.isDuration.has(q.subject.value)) fail(q.subject.value, "says what it is a total over, but is not a duration total");
 for (const t of things) if (!linked.has(t)) fail(t, "is not linked to anything by a relationship or a count");
 
 // Time basis: stated only on a whole count, and on every count whose notes say it does not add up across periods.
@@ -178,7 +185,7 @@ for (const v of variants) {
 
   const side = (name: string, inc: string[], exc: string[]) => {
     for (const c of [...inc, ...exc]) if (m.kind(c) === "none") fail(v, `${name} refers to ${short(c)}, which is not a quantity`);
-    if (new Set([...inc, ...exc].map(m.kind)).size > 1) fail(v, `${name} mixes time and counts`);
+    if (new Set([...inc, ...exc].map(m.kind)).size > 1) fail(v, `${name} mixes kinds of quantity; a side is all time components, all counts or all duration totals`);
     for (const a of inc) for (const b of inc) if (a !== b && within(a, b)) fail(v, `${name} includes ${short(a)} and ${short(b)}, which overlap`);
     for (const e of exc) if (!inc.some(i => e !== i && within(e, i))) fail(v, `${name} excludes ${short(e)}, which is not inside anything it includes`);
   };
@@ -192,7 +199,7 @@ for (const v of variants) {
     // The unit follows from the quantities: like over like is a proportion, time over a count is time per contact.
     const kinds = (ls: Set<string>) => [...new Set([...ls].map(m.kind))].join();
     const nk = kinds(s.numLeaves), dk = kinds(s.denLeaves);
-    const expected = nk === dk ? "Proportion" : nk === "time" && dk === "count" ? "TimePerContact" : null;
+    const expected = nk === dk ? "Proportion" : (nk === "time" || nk === "duration") && dk === "count" ? "TimePerContact" : null;
     if (nk && dk && !expected) fail(v, `divides ${nk} by ${dk}, which has no recorded unit`);
     if (expected && unit.length === 1 && unit[0] !== WFM + expected) fail(v, `divides ${nk} by ${dk}, so its unit must be wfm:${expected}`);
     // The channel follows from the numerator: time that all lies on one channel makes a variant of that channel.
@@ -277,4 +284,4 @@ for (const d of definitions) {
 
 const leafCount = components.filter(c => !children.has(c)).length;
 if (errors.length) { console.error(errors.map(e => "✗ " + e).join("\n")); console.error(`\n${errors.length} problem(s)`); process.exit(1); }
-console.log(`✓ ${m.store.size} statements · ${components.length} time components (${leafCount} leaves) · ${counts.length} counts · ${parameters.length} parameters · ${channels.length} channels · ${things.length} kinds of thing · ${relationships.length} relationships · ${measures.length} measures · ${variants.length} variants · ${definitions.length} published definitions · ${labelOwner.size} distinct labels · 0 problems`);
+console.log(`✓ ${m.store.size} statements · ${components.length} time components (${leafCount} leaves) · ${counts.length} counts · ${durations.length} duration totals · ${parameters.length} parameters · ${channels.length} channels · ${things.length} kinds of thing · ${relationships.length} relationships · ${measures.length} measures · ${variants.length} variants · ${definitions.length} published definitions · ${labelOwner.size} distinct labels · 0 problems`);

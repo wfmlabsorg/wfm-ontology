@@ -550,6 +550,71 @@ Note: A benchmark, not a planning forecast: a method earns its place by beating 
 Counts: [Contact](#wfm-0109).  
 Depends on: [Seasonal period](#wfm-0239).
 
+## Duration totals
+
+- [Queue wait of answered contacts](#wfm-0241) `WFM-0241`
+- [Ring time of answered contacts](#wfm-0242) `WFM-0242`
+- [Pre-queue time of answered contacts](#wfm-0243) `WFM-0243`
+- [Queue wait of abandoned contacts](#wfm-0244) `WFM-0244`
+- [Chat session time](#wfm-0245) `WFM-0245`
+- [In-adherence time](#wfm-0246) `WFM-0246`
+- [Out-of-adherence time](#wfm-0247) `WFM-0247`
+- [Actual time in scheduled activities](#wfm-0248) `WFM-0248`
+
+### <a id="wfm-0241"></a><a id="WFM-0241"></a>Queue wait of answered contacts `WFM-0241`
+
+The time each answered contact spent in the queue, from entering it to being routed to an agent, added together. A contact answered at once adds zero.  
+Also called: Answered wait time, Total delay of answered contacts.  
+Note: Menus and announcements before the queue, and ringing at the agent, are outside it; each has its own total. Where a contact overflows from one queue to another, the wait runs from the first queue it entered.  
+A total over: [Contact](#wfm-0109).
+
+### <a id="wfm-0242"></a><a id="WFM-0242"></a>Ring time of answered contacts `WFM-0242`
+
+The time each answered contact rang at the agent, from being routed to the agent to being picked up, added together.  
+Also called: Alerting time.  
+Note: Zero where contacts are connected automatically. The agent's side of the same seconds is paid time and sits in the partition; this is the customer's clock.  
+A total over: [Contact](#wfm-0109).
+
+### <a id="wfm-0243"></a><a id="WFM-0243"></a>Pre-queue time of answered contacts `WFM-0243`
+
+The time each answered contact spent in menus and announcements, from arriving to entering the queue, added together.  
+Also called: Menu time of answered contacts.  
+A total over: [Contact](#wfm-0109).
+
+### <a id="wfm-0244"></a><a id="WFM-0244"></a>Queue wait of abandoned contacts `WFM-0244`
+
+The time each abandoned contact spent in the queue, from entering it to leaving it, added together.  
+Also called: Time to abandon, total.  
+A total over: [Contact](#wfm-0109).
+
+### <a id="wfm-0245"></a><a id="WFM-0245"></a>Chat session time `WFM-0245`
+
+The time each handled chat session was open with an agent, from assignment to the agent until it ended, added together.  
+Also called: Chat elapsed time.  
+Note: An agent handling several chats at once is paid once for time that is counted here once per chat, so this total can exceed the agent's paid time. That is why it is not a part of it.  
+A total over: [Contact](#wfm-0109).
+
+### <a id="wfm-0246"></a><a id="WFM-0246"></a>In-adherence time `WFM-0246`
+
+Scheduled time in which the agent's actual activity matched the scheduled activity.  
+Also called: Time in adherence.  
+Note: What counts as a match, and any grace period around a change of activity, is set by the operation and must be stated with the figure.  
+A total over: [Scheduled time](#wfm-0007).
+
+### <a id="wfm-0247"></a><a id="WFM-0247"></a>Out-of-adherence time `WFM-0247`
+
+Scheduled time in which the agent's actual activity did not match the scheduled activity.  
+Also called: Time out of adherence.  
+Note: In- and out-of-adherence time need not add up to scheduled time: some tools leave out time they cannot judge, such as an approved exception.  
+A total over: [Scheduled time](#wfm-0007).
+
+### <a id="wfm-0248"></a><a id="WFM-0248"></a>Actual time in scheduled activities `WFM-0248`
+
+The time the agent spent in an activity that was scheduled for them, whether or not at the scheduled moment, added over the activities.  
+Also called: Actual time in the activity.  
+Note: It differs from in-adherence time in ignoring when: an hour of work done an hour late is all actual time in the activity and no in-adherence time.  
+A total over: [Scheduled activity](#wfm-0111).
+
 ## Things
 
 ### <a id="wfm-0104"></a><a id="WFM-0104"></a>Agent `WFM-0104`
@@ -1220,9 +1285,11 @@ Published definitions: 0 exact, 1 close, 0 possible.
 The time each handled chat session was open with an agent, from assignment to the agent until it ended, divided by handled chat sessions. Sessions overlap, so this is the customer's clock, not the agent's.  
 Also called: Chat session elapsed time, Contact handle time, chat.  
 Note: Longer than agent work time by roughly the concurrency actually worked: at two chats at once a session open for ten minutes holds about five minutes of the agent's time. Dividing by the limit, or by an average concurrency, only estimates agent work time; staffing from session length without that division overstates the agents needed.  
-Formula: sum over handled chat sessions c of (end of c - assignment of c to an agent), divided by the number of handled chat sessions.  
+Numerator: [Chat session time](#wfm-0245).  
+Denominator: [Handled contacts](#wfm-0034).  
 Channel: [Chat](#wfm-0100).  
 Unit: time per contact.  
+Roll-up: Ratio of sums.  
 Depends on: [Chat concurrency limit](#wfm-0171).  
 Published definitions: none recorded.
 
@@ -1399,7 +1466,7 @@ Direction: best within a range. Basis: [1](https://www.assembled.com/blog/schedu
 The share of the time units in a shift in which the agent's actual activity matched the scheduled activity.  
 Note: The size of the time unit is not fixed by the source, which speaks both of intervals and of minutes. Counting by minute and counting by interval give different results.  
 Recommended because: Time in adherence over scheduled time is the form most sources give, and it covers both how much was worked and when. The other variant gives the same figure when every scheduled minute is classed as in or out of adherence. Basis: [1](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf), [2](https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm).  
-Formula: sum over t of a(t), divided by T; a(t) is 1 when the actual activity in time unit t matches the scheduled activity and 0 otherwise; T is the number of scheduled time units in the period.  
+Formula: sum over t of a(t), divided by T; a(t) is 1 when the actual activity in time unit t matches the scheduled activity and 0 otherwise, so the sum is in-adherence time (WFM-0246); T is the number of scheduled time units in the period.  
 Unit: proportion.  
 Range: from 0 to 1.  
 Published definitions: 0 exact, 5 close, 0 possible.
@@ -1407,9 +1474,10 @@ Published definitions: 0 exact, 5 close, 0 possible.
 #### <a id="wfm-0097"></a><a id="WFM-0097"></a>Schedule adherence: in-adherence time over in- and out-of-adherence time `WFM-0097`
 
 Time in adherence divided by time in adherence plus time out of adherence. Scheduled time is not the base, so time that is neither does not count.  
-Formula: A divided by (A + N); A is time in adherence and N is time out of adherence.  
+Numerator: [In-adherence time](#wfm-0246).  
+Denominator: [In-adherence time](#wfm-0246) + [Out-of-adherence time](#wfm-0247).  
 Unit: proportion.  
-Range: from 0 to 1.  
+Roll-up: Ratio of sums.  
 Published definitions: 1 exact, 1 close, 0 possible.
 
 ### <a id="wfm-0079"></a><a id="WFM-0079"></a>Schedule conformance `WFM-0079`
@@ -1422,7 +1490,7 @@ Direction: best within a range. Basis: [1](https://www.assembled.com/blog/confor
 #### <a id="wfm-0080"></a><a id="WFM-0080"></a>Schedule conformance: by activity, each capped at its schedule `WFM-0080`
 
 For each scheduled activity, the lesser of scheduled and actual time; summed, and divided by total scheduled time.  
-Formula: sum over activities a of min(S(a), R(a)), divided by sum over a of S(a); S is scheduled time and R is actual time in the activity.  
+Formula: sum over activities a of min(S(a), R(a)), divided by sum over a of S(a); S is scheduled time and R is actual time in the activity (WFM-0248).  
 Unit: proportion.  
 Range: from 0 to 1.  
 Direction: higher is better.  
@@ -1431,7 +1499,7 @@ Published definitions: none recorded.
 #### <a id="wfm-0081"></a><a id="WFM-0081"></a>Schedule conformance: total time, capped at 100 percent `WFM-0081`
 
 Total actual time divided by total scheduled time, capped at one. Extra time in one activity can make up for a shortfall in another.  
-Formula: min(1, sum over a of R(a) divided by sum over a of S(a)); S is scheduled time and R is actual time in the activity.  
+Formula: min(1, sum over a of R(a) divided by sum over a of S(a)); S is scheduled time and R is actual time in the activity (WFM-0248).  
 Unit: proportion.  
 Range: from 0 to 1.  
 Direction: higher is better.  
@@ -1441,7 +1509,7 @@ Published definitions: 0 exact, 0 close, 1 possible.
 
 Total actual working time divided by total scheduled time. It exceeds 100 percent when more time is worked than was scheduled.  
 Recommended because: Sources divide time worked by time scheduled with no cap, and show results above 100 percent. No source was found for capping the figure. Basis: [1](https://www.callcentrehelper.com/how-do-i-calculate-schedule-adherence-113912.htm), [2](https://www.nice.com/glossary/schedule-conformance).  
-Formula: sum over a of R(a) divided by sum over a of S(a); S is scheduled time and R is actual time in the activity.  
+Formula: sum over a of R(a) divided by sum over a of S(a); S is scheduled time and R is actual time in the activity (WFM-0248).  
 Unit: proportion.  
 Range: at least 0, no upper limit.  
 Published definitions: 1 exact, 4 close, 1 possible.
@@ -1563,7 +1631,8 @@ Direction: best within a range. Basis: [1](https://www.copc.com/service-level-ar
 The total queue wait of answered contacts, counting a contact answered at once as zero, divided by answered contacts. The wait runs from entering the queue to being routed to an agent; menus and announcements before the queue, and any time the contact rings at the agent, are outside it.  
 Note: Sources say connected to an agent; it is read here as routed, because the sources that count ringing at the agent add it as an extra part. Abandoned contacts are in neither part. Where a contact overflows from one queue to another, the wait runs from the first queue it entered. ICMI advises reading it by interval: a figure for a whole day averages away the intervals that matter.  
 Recommended because: ICMI defines it this way in both its metrics tutorial and its guide to contact-centre metrics: the queue wait of every answered contact, including those answered at once, over answered contacts, with the clock starting when the contact enters the queue. Most other sources read agree. The ICMI tutorial's summary box divides by all calls, which its own text contradicts; some vendors add ring time or measure from the start of the contact. Basis: [1](https://www.bradcleveland.com/wp-content/uploads/2022/10/eBook-metrics.pdf), [2](https://www.icmi.com/files/StudentResourcePage/CCF/CCMetricsKPIs.pdf).  
-Formula: sum over answered contacts c of w(c), divided by the number of answered contacts; w(c) is the time from c entering the queue to c being routed to an agent.  
+Numerator: [Queue wait of answered contacts](#wfm-0241).  
+Denominator: [Answered contacts](#wfm-0055).  
 Unit: time per contact.  
 Roll-up: Ratio of sums.  
 Published definitions: 3 exact, 5 close, 1 possible.
@@ -1571,7 +1640,8 @@ Published definitions: 3 exact, 5 close, 1 possible.
 #### <a id="wfm-0142"></a><a id="WFM-0142"></a>Average speed of answer: ring time included `WFM-0142`
 
 The queue wait of answered contacts plus the time each rang at the agent before being picked up, divided by answered contacts. It differs from the queue-wait form only where contacts ring at the agent; with automatic answer the two are equal.  
-Formula: sum over answered contacts c of w(c), divided by the number of answered contacts; w(c) is the time from c entering the queue to the agent picking up, including the time it rings at the agent.  
+Numerator: [Queue wait of answered contacts](#wfm-0241) + [Ring time of answered contacts](#wfm-0242).  
+Denominator: [Answered contacts](#wfm-0055).  
 Unit: time per contact.  
 Roll-up: Ratio of sums.  
 Published definitions: 2 exact, 0 close, 0 possible.
@@ -1580,7 +1650,8 @@ Published definitions: 2 exact, 0 close, 0 possible.
 
 The time from the contact arriving, including any menu or announcement before the queue, to its being routed to an agent, over answered contacts.  
 Note: Usually reported where the customer's whole wait matters more than the queue alone. It is longer than the queue-wait form by the time spent in the menu, which the staffing plan does not control.  
-Formula: sum over answered contacts c of w(c), divided by the number of answered contacts; w(c) is the time from c arriving to c being routed to an agent, including time in menus before the queue.  
+Numerator: [Queue wait of answered contacts](#wfm-0241) + [Pre-queue time of answered contacts](#wfm-0243).  
+Denominator: [Answered contacts](#wfm-0055).  
 Unit: time per contact.  
 Roll-up: Ratio of sums.  
 Published definitions: none recorded.
@@ -1590,7 +1661,8 @@ Published definitions: none recorded.
 The queue wait of answered contacts plus the time abandoned contacts waited before leaving, divided by offered contacts.  
 Also called: Average wait including abandons.  
 Note: Koole presents this as one of the choices an average wait must make about abandons. It is shorter than the answered-only form when abandoned contacts leave, on average, sooner than answered contacts are routed, and longer when they leave later.  
-Formula: (sum over answered contacts c of w(c) plus sum over abandoned contacts d of v(d)), divided by the number of offered contacts; w(c) is the time from c entering the queue to being routed to an agent, v(d) the time from d entering the queue to leaving it.  
+Numerator: [Queue wait of answered contacts](#wfm-0241) + [Queue wait of abandoned contacts](#wfm-0244).  
+Denominator: [Offered contacts](#wfm-0054).  
 Unit: time per contact.  
 Roll-up: Ratio of sums.  
 Published definitions: 0 exact, 0 close, 1 possible.

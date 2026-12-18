@@ -27,7 +27,7 @@ const backing = (v: string) => {
 const out: string[] = ["# Terms", "", "Generated from `ontology/` by `bun tools/build.ts`. Do not edit by hand.", "",
   "Every term is draft until the first release. Identifiers are permanent once released.", ""];
 
-const tree = (title: string, kind: "time" | "count") => {
+const tree = (title: string, kind: "time" | "count" | "duration") => {
   out.push(`## ${title}`, "");
   const roots = m.quantities.filter(q => m.kind(q) === kind && !m.parent.has(q));
   const order: string[] = [];
@@ -43,6 +43,7 @@ const tree = (title: string, kind: "time" | "count") => {
     out.push(head(q), "", ...body(q));
     const p = m.parent.get(q); if (p) out.push(`Part of: ${link(p)}.`);
     const cw = kind === "count" ? m.countsWhat(q) : undefined; if (cw) out.push(`Counts: ${link(cw)}.`);
+    const over = m.refs(q, WFM + "totalOver"); if (over.length) out.push(`A total over: ${link(over[0])}.`);
     const tb = m.refs(q, WFM + "timeBasis"); if (tb.length) out.push(`Time basis: ${m.label(tb[0]).toLowerCase()}.`);
     const qc = m.refs(q, WFM + "channel"); if (qc.length) out.push(`Channel: ${link(qc[0])}.`);
     const dep = m.refs(q, WFM + "dependsOn"); if (dep.length) out.push(`Depends on: ${dep.map(link).join(", ")}.`);
@@ -51,6 +52,7 @@ const tree = (title: string, kind: "time" | "count") => {
 };
 tree("Time components", "time");
 tree("Counts", "count");
+tree("Duration totals", "duration");
 
 const SCHEMA = "https://schema.org/";
 const rels = m.ofType("Relationship"), ends = (r: string, p: string) => m.refs(r, SCHEMA + p);

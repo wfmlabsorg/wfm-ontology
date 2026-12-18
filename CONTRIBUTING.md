@@ -24,6 +24,7 @@ These are the rules the ontology is built by. They apply to people and to softwa
 - Parts of one parent do not overlap and together make up all of it. Each part has one parent (checked).
 - Write each definition so that no minute, and no contact, could fit two siblings. Where two could apply, say in a note which one takes it.
 - A leaf of paid time outside productive time says whether it is planned or unplanned (checked).
+- Time that is not a part of an agent's paid time is a duration total, not a time component: time measured on contacts (queue wait, ring time) and agent time cut a second way (time in adherence). Each says what it is a total over (checked). A side of a variant is all time components, all counts or all duration totals (checked).
 - A count that does not add up across periods states its time basis: at a moment, or not additive (checked). Without one, a count is taken to add up.
 
 ## Measures and variants
