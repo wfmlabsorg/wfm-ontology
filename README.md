@@ -31,13 +31,15 @@ The ontology does not pick one winning definition per term. It records the varia
 | Path | What |
 |---|---|
 | `ontology/` | The ontology, as Turtle files. `schema.ttl` holds the kinds of thing and relationships; `time.ttl` holds the time components; `channels.ttl` the channels; `things.ttl` the things measures are taken on (agent, queue, skill, shift and so on) and the relationships between them; `measures.ttl` the measures built on them; `contacts.ttl` the contact counts with service level and abandonment; `workforce.ttl` attrition, adherence, conformance and forecast accuracy; `mappings.ttl` the published definitions and how each maps: to one variant, to several candidates, or to none |
-| `docs/` | `terms.md`, the readable index of every term (generated); the competency questions |
+| `docs/` | `terms.md`, the readable index of every term (generated); `taxonomy.md`, every term's place in a tree of broader and narrower terms (generated); the competency questions |
 | `harvest/` | Raw material gathered from public sources. Not the ontology |
 | `tools/` | Scripts, run with [bun](https://bun.sh) |
 
 ## Reading it
 
 [docs/terms.md](docs/terms.md) lists every term with its definition, its other names and, for each measure variant, its numerator, denominator and how many published definitions back it. `bun run build` regenerates it and writes the whole ontology as one Turtle file and one JSON-LD file in `dist/`.
+
+[docs/taxonomy.md](docs/taxonomy.md) places every term once in a tree of broader and narrower terms. It is derived, not written: `bun run taxonomy` reads the tree from the ontology's own statements (is part of, is a variant of, is a kind of) and also writes it as plain SKOS in `dist/taxonomy.ttl`, which any taxonomy tool can read, and as a tree in `dist/taxonomy.json`. The check fails if a term has no place or has two.
 
 The rules for adding or changing terms are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
