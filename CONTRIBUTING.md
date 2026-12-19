@@ -59,7 +59,7 @@ These are the rules the ontology is built by. They apply to people and to softwa
 
 1. Branch from `main`. Never commit to `main`.
 2. Edit the Turtle files in `ontology/`.
-3. Run `bun run check` and `bun run questions`, then `bun run build` to refresh `docs/terms.md`.
+3. Run `bun run check` and `bun run questions`, then `bun run build` to refresh `docs/terms.md` and `bun run taxonomy` to refresh `docs/taxonomy.md`.
 4. Open a pull request. Say what you added, what you read, and which calls were judgement.
 5. Both checks must pass. A maintainer merges.
 
