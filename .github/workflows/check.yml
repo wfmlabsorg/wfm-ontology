@@ -14,3 +14,4 @@ jobs:
       - run: bun tools/questions.ts
       - run: bun tools/build.ts --check
       - run: bun tools/wiki.ts --check
+      - run: bun tools/taxonomy.ts --check
