@@ -10,6 +10,8 @@ import { load, sides, WFM, SKOS } from "./model";
 
 const m = load();
 const REPO = "https://github.com/wfmlabsorg/wfm-ontology";
+// The browser tool that builds a local model on this ontology. Linked from See also, as a way to use a term and never as a source for one.
+const BUILDER = "https://ontobuilder.wfmlabs.com/";
 const WIKI = "https://wiki.wfmlabs.org/wiki/";
 const HUB = "WFM Ontology";
 const DCT = "http://purl.org/dc/terms/";
@@ -163,7 +165,8 @@ function measureWiki(me: string): string {
   const background = [...new Set([me, ...vs].flatMap(wikiSources))].map(u => decodeURIComponent(u.slice(WIKI.length)).replace(/_/g, " "));
   out.push("== See also ==", "", `* [[${HUB}]]: every measure and layer`,
     ...background.map(t => `* [[${t}]]`),
-    `* [${REPO}/blob/main/docs/terms.md#${id(me)} ${m.label(me)} in the term index on GitHub]`);
+    `* [${REPO}/blob/main/docs/terms.md#${id(me)} ${m.label(me)} in the term index on GitHub]`,
+    `* [${BUILDER} WFM Ontology Builder]: choose the variant your operation computes, or record a calculation of your own beside these, in the browser`);
   out.push(...footer(m.label(me)));
   return out.join("\n") + "\n";
 }
@@ -271,6 +274,7 @@ function hubWiki(): string {
     `Pre-release. Every term is a draft until version 0.1 is tagged; identifiers become permanent at that point. These pages were generated from source hash <code>${commit}</code>.`, "",
     "== See also ==", "", "* [[Ontology]]", "* [[Taxonomy]]", "* [[Knowledge Graph]]", "* [[Ontology Tools and Standards]]",
     `* [${REPO} wfmlabsorg/wfm-ontology on GitHub]: source files, checks, Turtle and JSON-LD downloads`,
+    `* [${BUILDER} WFM Ontology Builder]: a browser tool for adopting these terms, choosing the variant your operation computes for each measure, and exporting the result as files`,
     "", `[[Category:WFM Ontology| ]]`);
   return out.join("\n") + "\n";
 }
