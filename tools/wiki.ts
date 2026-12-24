@@ -245,6 +245,23 @@ function channelsWiki(): string {
   return out.join("\n") + "\n";
 }
 
+// A figure on the hub page: the four occupancy variants applied to one invented week. The image is drawn by the
+// WFM Ontology Builder's figure generator (scripts/figures in wfm-ontology-builder) and uploaded to the wiki by hand;
+// it names the occupancy variants by identifier, so redraw and upload it again if those variants change.
+const HUB_FIGURE: string[] = [
+  "<div style=\"clear:both; overflow-x:auto; margin:1em 0 0.25em;\">",
+  "<imagemap>",
+  "File:WFM Ontology Builder figure 04-same-week-four-answers.png|880px|alt=Same week, same name, four different numbers. The WFM Ontology records four published ways to compute occupancy. They differ only in which time is counted. The builder is where an operation records the one it uses.",
+  "rect 56 596 2344 764 [[WFM Ontology/Occupancy|Read about the occupancy calculations on the wiki]]",
+  "rect 56 780 2344 948 [[WFM Ontology/Occupancy|Read about the occupancy calculations on the wiki]]",
+  "rect 56 964 2344 1132 [[WFM Ontology/Occupancy|Read about the occupancy calculations on the wiki]]",
+  "rect 56 1148 2344 1316 [[WFM Ontology/Occupancy|Read about the occupancy calculations on the wiki]]",
+  "desc none",
+  "</imagemap>",
+  "</div>",
+  "<div style=\"font-size:90%; margin:0 0 1em;\">''The four published calculations of occupancy applied to the same invented week. Areas marked with an arrow are links.'' ([[:File:WFM Ontology Builder figure 04-same-week-four-answers.png|full size]])</div>",
+];
+
 function hubWiki(): string {
   const L = linker(HUB);
   const n = (t: string) => m.ofType(t).length;
@@ -257,6 +274,7 @@ function hubWiki(): string {
     `* '''Identifiers are permanent.''' <code>WFM-0036</code> will always mean occupancy as in-work time over productive time. A replaced term is deprecated, never reused. Each has an address under <code>${WFM}</code>.`,
     `* '''Published definitions are evidence.''' Each measure page shows how glossaries and guides define the term, read in our own words, and which variant each matches.`,
     `* '''The source is GitHub.''' These pages are generated. To propose a change, open an issue or pull request on [${REPO} GitHub].`, "",
+    ...HUB_FIGURE, "",
     "== Measures ==", "",
     `{| class="wikitable sortable" style="font-size:92%"`, `! Identifier !! Measure !! What it answers !! Variants !! Recommended variant !! Direction`];
   for (const me of measures) {
